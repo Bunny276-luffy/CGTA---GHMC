@@ -7,10 +7,14 @@
     "prebuild": "tsx scripts/download-assets.ts",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "node scripts/lint.js",
     "db:migrate": "tsx scripts/migrate.ts",
     "preflight": "tsx scripts/preflight.ts",
     "db:seed": "tsx scripts/seed-accounts.ts"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^15.0.0"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.0.0",

@@ -1,23 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import MobileBottomBar from "../components/MobileBottomBar";
 import PWARegister from "../components/PWARegister";
 import { ErrorBoundary } from "../components/ErrorBoundary";
-
-
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-heading",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-body",
-});
 
 export const viewport: Viewport = {
   themeColor: "#1e3a8a",
@@ -49,6 +34,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="light" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -92,7 +83,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body suppressHydrationWarning className={`${plusJakarta.variable} ${inter.variable} antialiased min-h-screen bg-slate-100 text-slate-900 selection:bg-blue-600/20 selection:text-blue-900 relative overflow-x-hidden pb-16 md:pb-0`}>
+      <body suppressHydrationWarning className="antialiased min-h-screen bg-slate-100 text-slate-900 selection:bg-blue-600/20 selection:text-blue-900 relative overflow-x-hidden pb-16 md:pb-0 font-sans">
         {/* Accessibility: skip navigation for keyboard and screen-reader users */}
         <a
           href="#main-content"

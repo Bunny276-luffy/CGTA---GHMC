@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { ShieldCheck, Mail, Lock, User, AlertCircle, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
+import { TurnstileWidget } from "./TurnstileWidget";
 
 interface RoleAuthConfig {
   role: "CITIZEN" | "OFFICER" | "ADMIN" | "DEPT_HEAD";
@@ -62,6 +63,7 @@ export function RoleAuthPage({ roleKey }: { roleKey: string }) {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
 
   useEffect(() => {
     if (pathname === "/register") {
@@ -84,8 +86,8 @@ export function RoleAuthPage({ roleKey }: { roleKey: string }) {
     try {
       const endpoint = isLogin ? "/api/auth/login" : "/api/auth/register";
       const payload = isLogin
-        ? { email, password }
-        : { email, password, name, role: config.role };
+        ? { email, password, captchaToken }
+        : { email, password, name, role: config.role, captchaToken };
 
       const res = await fetch(endpoint, {
         method: "POST",
@@ -215,6 +217,13 @@ export function RoleAuthPage({ roleKey }: { roleKey: string }) {
             </div>
           </div>
 
+          <TurnstileWidget
+            action={isLogin ? "login" : "register"}
+            onVerify={(token) => setCaptchaToken(token)}
+            onExpire={() => setCaptchaToken(null)}
+            onError={() => setCaptchaToken(null)}
+          />
+
           <button
             type="submit"
             disabled={loading}
@@ -228,7 +237,7 @@ export function RoleAuthPage({ roleKey }: { roleKey: string }) {
         {config.allowRegistration && (
           <div className="text-center pt-2 border-t border-slate-200">
             <button
-              onClick={() => { setIsLogin(!isLogin); setError(null); }}
+              onClick={() => { setIsLogin(!isLogin); setError(null); setCaptchaToken(null); }}
               className="text-xs font-bold text-blue-700 hover:underline"
             >
               {isLogin ? "Don't have an account? Register here" : "Already registered? Sign in"}

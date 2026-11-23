@@ -105,11 +105,12 @@ if (fs.existsSync(modelsDir)) {
 
 // 6. Security & Auth Check
 console.log("\nChecking Security Configuration...");
-if (!process.env.NEXTAUTH_SECRET) {
-  console.log("❌ NEXTAUTH_SECRET is missing. Authentication will fail closed.");
+if (!process.env.AUTH_SECRET && !process.env.NEXTAUTH_SECRET) {
+  console.log("❌ AUTH_SECRET (or NEXTAUTH_SECRET) is missing. Authentication will fail closed.");
   hasErrors = true;
 } else {
-  console.log("✅ NEXTAUTH_SECRET is configured.");
+  const secretSource = process.env.AUTH_SECRET ? "AUTH_SECRET" : "NEXTAUTH_SECRET";
+  console.log(`✅ Session secret is configured via ${secretSource}.`);
 }
 
 console.log("\n=== Preflight Check Summary ===");

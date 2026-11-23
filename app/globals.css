@@ -10,6 +10,8 @@
    · restrained motion (150–200ms, no glow, no bounce)
    ------------------------------------------------------------------ */
 :root {
+  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --background: 247 249 252;      /* cool paper */
   --foreground: 15 23 42;         /* slate-900 ink */
   --surface: 255 255 255;         /* card */

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type { VerificationResult } from "@/lib/verification-engine";
 import { t, SupportedLanguage, LANGUAGE_NAMES } from "@/lib/i18n";
 import { fetchSessionUser, logoutAndRedirect } from "@/lib/client-auth";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
 import {
   ShieldCheck,
   PlusCircle,
@@ -77,6 +78,7 @@ export default function CitizenDashboard() {
   const [submissionError, setSubmissionError] = useState<string | null>(null);
   const [successId, setSuccessId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
 
   // Grievances State
   const [complaints, setComplaints] = useState<Complaint[]>([]);
@@ -254,7 +256,8 @@ export default function CitizenDashboard() {
             exifSoftware: verificationResult?.cameraModel || "Mobile Camera Hardware Sensor",
             createdById: currentUser?.id,
             verificationToken: verificationResult?.verificationToken,
-            sha256Hash: verificationResult?.sha256Hash
+            sha256Hash: verificationResult?.sha256Hash,
+            captchaToken
           })
         });
 
@@ -715,6 +718,13 @@ export default function CitizenDashboard() {
                     />
                   </div>
                 </div>
+
+                <TurnstileWidget
+                  action="submit_complaint"
+                  onVerify={(token) => setCaptchaToken(token)}
+                  onExpire={() => setCaptchaToken(null)}
+                  onError={() => setCaptchaToken(null)}
+                />
 
                 {submissionError && (
                   <div className="p-3.5 rounded-lg bg-rose-50 border border-rose-300 flex items-center gap-2 text-xs text-rose-900 font-bold">

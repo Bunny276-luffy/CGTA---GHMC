@@ -47,6 +47,10 @@ export async function verifyCaptchaToken(
     };
   }
 
+  if (!isProduction && token === "dev-turnstile-simulated-token") {
+    return { ok: true, score: 1.0, provider: "turnstile" };
+  }
+
   if (!token || typeof token !== "string" || token.trim().length === 0) {
     return {
       ok: false,
