@@ -1,0 +1,31 @@
+
+name: CivicTrust SLA Escalation
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+jobs:
+  escalate:
+    name: Check overdue complaints
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+
+    steps:
+      - name: Trigger CivicTrust SLA escalation
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "CRON_SECRET is not configured."
+            exit 1
+          fi
+
+          curl --fail --silent --show-error \
+            --max-time 30 \
+            -X POST \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            https://civictrust-9v8b.onrender.com/api/cron/escalate
+
+          echo "CivicTrust SLA escalation request completed."
