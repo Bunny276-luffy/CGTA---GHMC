@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { execSync } from 'child_process';
 
-const DB_PATH = path.join(process.cwd(), 'data', 'civictrust.db');
+const DB_PATH = path.join(process.cwd(), 'database', 'civictrust.db');
 const BACKUP_PATH = path.join(process.cwd(), 'data', 'civictrust.db.backup');
 
 console.log("--- Starting Persistence Test ---");

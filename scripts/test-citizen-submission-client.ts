@@ -19,7 +19,7 @@ import {
   processSubmissionOutcome,
   processStatusUpdateOutcome,
   applySubmissionOutcome
-} from "../lib/citizen-submission";
+} from "../src/backend/lib/citizen-submission";
 
 let passedCount = 0;
 

@@ -39,11 +39,15 @@ postgres_data/
 # AI Models and OCR data
 data/models/
 data/ocr/
+ml/models/
+ml/ocr/
 
 
 # SQLite WAL artifacts
 data/*.db-shm
 data/*.db-wal
+database/*.db-shm
+database/*.db-wal
 
 # Large raw curated training dataset (keep ml/dataset_samples/, ml/dataset_contact_sheet.jpg, and JSON model tracked)
 ml/dataset/

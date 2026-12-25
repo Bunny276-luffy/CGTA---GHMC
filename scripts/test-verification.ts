@@ -11,7 +11,7 @@ import {
   cacheVerificationResult,
   getCachedVerificationResult,
   clearVerificationCache
-} from "../lib/verification-engine";
+} from "../src/backend/lib/verification-engine";
 import { Jimp } from "jimp";
 import * as crypto from "crypto";
 import * as fs from "fs";

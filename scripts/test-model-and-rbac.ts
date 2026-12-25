@@ -15,11 +15,11 @@ import path from "node:path";
 import { loadEnvConfig } from "@next/env";
 import { Jimp } from "jimp";
 loadEnvConfig(process.cwd());
-import { runCivicForensicsModel, loadCivicForensicsModel } from "../lib/civic-forensics-model";
-import { getRepository } from "../lib/db";
-import { POST as registerHandler } from "../app/api/auth/register/route";
-import { GET as listComplaintsHandler } from "../app/api/complaints/route";
-import { signSession, SESSION_COOKIE } from "../lib/session";
+import { runCivicForensicsModel, loadCivicForensicsModel } from "../src/backend/lib/civic-forensics-model";
+import { getRepository } from "../src/backend/lib/db";
+import { POST as registerHandler } from "../src/app/api/auth/register/route";
+import { GET as listComplaintsHandler } from "../src/app/api/complaints/route";
+import { signSession, SESSION_COOKIE } from "../src/backend/lib/session";
 
 async function main() {
   console.log("=== CivicTrust Trained Model & RBAC Isolation Test Suite ===\n");
@@ -49,8 +49,8 @@ async function main() {
   const reportPath = path.join(process.cwd(), "ml", "calibration_report.json");
   assert.ok(fs.existsSync(reportPath), "ml/calibration_report.json must exist");
   const report = JSON.parse(fs.readFileSync(reportPath, "utf-8"));
-  assert.strictEqual(report.total_verified_real_images, 360, "Expected 360 verified real RGB images");
-  assert.ok(report.defect_classifier_metrics.macro_f1 >= 0.65, `Expected honest unseen macro_f1 >= 0.65, got ${report.defect_classifier_metrics.macro_f1}`);
+  assert.strictEqual(report.total_verified_real_images, 342, "Expected 342 verified real RGB images (after purging 18 noisy OPEN_MANHOLE tiles)");
+  assert.ok(report.defect_classifier_metrics.macro_f1 >= 0.70, `Expected honest unseen macro_f1 >= 0.70, got ${report.defect_classifier_metrics.macro_f1}`);
   assert.ok(report.defect_classifier_metrics.macro_roc_auc_ovr >= 0.90, `Expected honest unseen ROC-AUC >= 0.90, got ${report.defect_classifier_metrics.macro_roc_auc_ovr}`);
   console.log(`[PASS] Calibration report verified: ${report.total_verified_real_images} verified real images, Acc=${report.defect_classifier_metrics.accuracy}, Macro-F1=${report.defect_classifier_metrics.macro_f1}, ROC-AUC=${report.defect_classifier_metrics.macro_roc_auc_ovr}`);
 
@@ -181,7 +181,7 @@ async function main() {
   } finally {
     // Cleanup temporary test records
     const Database = require("better-sqlite3");
-    const db = new Database(path.join(process.cwd(), "data", "civictrust.db"));
+    const db = new Database(path.join(process.cwd(), "database", "civictrust.db"));
     for (const cid of createdComplaintIds) {
       db.prepare("DELETE FROM complaints WHERE id = ?").run(cid);
     }

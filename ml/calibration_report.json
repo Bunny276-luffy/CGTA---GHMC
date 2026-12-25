@@ -1,9 +1,11 @@
 {
-  "model_version": "civic-forensics-india-v5.1",
-  "generated_at": "2026-12-25T09:28:03.725192+00:00",
+  "model_version": "civic-forensics-india-v5.2",
+  "generated_at": "2026-12-25T09:46:25.580739+00:00",
   "split_strategy": "grouped-by-base-image stratified 80/20 (zero train/test leakage; augmentation applied ONLY to train split)",
   "dataset_root": "F:\\FIXPROJECT\\CGTA---GHMC-main\\ml\\dataset",
-  "dataset_size_mb": 29.27,
+  "dataset_size_mb": 28.75,
+  "feature_count": 32,
+  "feature_notes": "26 global color/HSV/Sobel/Laplacian/patch/ELA features + 6 spatial bottom-half road-surface ROI features",
   "samples_dir": "ml/dataset_samples",
   "dataset_citations": [
     {
@@ -67,11 +69,11 @@
     "POTHOLE_ROAD_DAMAGE": 60,
     "GARBAGE_OVERFLOW": 60,
     "WATERLOGGING": 60,
-    "OPEN_MANHOLE": 60,
+    "OPEN_MANHOLE": 42,
     "STREETLIGHT_OUTAGE": 60,
     "CLEAN_REPAIRED_ROAD": 60
   },
-  "total_verified_real_images": 360,
+  "total_verified_real_images": 342,
   "rejected_by_integrity_filter": {
     "POTHOLE_ROAD_DAMAGE": {
       "white_studio_bg": 1,
@@ -89,7 +91,8 @@
     "OPEN_MANHOLE": {
       "flat_graphic": 125,
       "white_studio_bg": 1,
-      "binary_or_bw_mask": 1
+      "binary_or_bw_mask": 1,
+      "manual_visual_audit_purged": 18
     },
     "STREETLIGHT_OUTAGE": {
       "flat_graphic": 3,
@@ -100,32 +103,32 @@
       "flat_graphic": 2
     }
   },
-  "train_base_count": 288,
-  "train_augmented_count": 576,
-  "test_unseen_real_count": 72,
+  "train_base_count": 273,
+  "train_augmented_count": 546,
+  "test_unseen_real_count": 69,
   "defect_classifier_metrics": {
     "model_type": "CalibratedClassifierCV(RandomForestClassifier, sigmoid, cv=3, class_weight=balanced)",
-    "accuracy": 0.6944,
-    "macro_precision": 0.7126,
-    "macro_recall": 0.6944,
-    "macro_f1": 0.6713,
-    "macro_roc_auc_ovr": 0.9183,
-    "conformal_q90": 0.8802,
+    "accuracy": 0.7391,
+    "macro_precision": 0.7266,
+    "macro_recall": 0.75,
+    "macro_f1": 0.734,
+    "macro_roc_auc_ovr": 0.9098,
+    "conformal_q90": 0.8298,
     "confusion_matrix": [
       [
+        4,
         2,
-        1,
-        6,
+        3,
         0,
         0,
         3
       ],
       [
         0,
-        8,
-        2,
+        10,
         1,
         1,
+        0,
         0
       ],
       [
@@ -140,76 +143,74 @@
         0,
         0,
         0,
-        11,
-        1,
+        9,
+        0,
         0
       ],
       [
         0,
         0,
-        1,
         0,
-        11,
+        0,
+        12,
         0
       ],
       [
-        1,
-        0,
-        1,
+        4,
         0,
         0,
-        10
+        0,
+        0,
+        8
       ]
     ],
     "per_class": {
       "POTHOLE_ROAD_DAMAGE": {
-        "precision": 0.6667,
-        "recall": 0.1667,
-        "f1-score": 0.2667,
+        "precision": 0.5,
+        "recall": 0.3333,
+        "f1-score": 0.4,
         "support": 12.0
       },
       "GARBAGE_OVERFLOW": {
-        "precision": 0.8,
-        "recall": 0.6667,
-        "f1-score": 0.7273,
+        "precision": 0.7692,
+        "recall": 0.8333,
+        "f1-score": 0.8,
         "support": 12.0
       },
       "WATERLOGGING": {
-        "precision": 0.4444,
+        "precision": 0.6667,
         "recall": 0.6667,
-        "f1-score": 0.5333,
+        "f1-score": 0.6667,
         "support": 12.0
       },
       "OPEN_MANHOLE": {
-        "precision": 0.9167,
-        "recall": 0.9167,
-        "f1-score": 0.9167,
-        "support": 12.0
+        "precision": 0.9,
+        "recall": 1.0,
+        "f1-score": 0.9474,
+        "support": 9.0
       },
       "STREETLIGHT_OUTAGE": {
-        "precision": 0.7333,
-        "recall": 0.9167,
-        "f1-score": 0.8148,
+        "precision": 0.8571,
+        "recall": 1.0,
+        "f1-score": 0.9231,
         "support": 12.0
       },
       "CLEAN_REPAIRED_ROAD": {
-        "precision": 0.7143,
-        "recall": 0.8333,
-        "f1-score": 0.7692,
+        "precision": 0.6667,
+        "recall": 0.6667,
+        "f1-score": 0.6667,
         "support": 12.0
       }
     }
   },
   "ela_tamper_classifier_metrics": {
     "model_type": "RandomForestClassifier (grouped base-image split, 32 features)",
-    "accuracy": 0.7292,
-    "precision": 0.7037,
-    "recall": 0.7917,
-    "f1": 0.7451,
-    "roc_auc": 0.8042
+    "accuracy": 0.7464,
+    "precision": 0.7361,
+    "recall": 0.7681,
+    "f1": 0.7518,
+    "roc_auc": 0.8055
   },
-  "training_seconds": 8.1,
-  "model_size_kb": 375.7,
-  "feature_count": 32,
-  "feature_notes": "26 global color/HSV/Sobel/Laplacian/patch/ELA features + 6 spatial bottom-half road-surface ROI features"
+  "training_seconds": 13.2,
+  "model_size_kb": 367.1
 }

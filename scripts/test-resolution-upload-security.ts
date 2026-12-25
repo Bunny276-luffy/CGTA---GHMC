@@ -1,8 +1,8 @@
 import assert from "assert";
-import { signSession } from "../lib/session";
-import { getRepository } from "../lib/db";
-import { PATCH as statusHandler } from "../app/api/complaints/[id]/status/route";
-import { Complaint, User } from "../lib/repositories/types";
+import { signSession } from "../src/backend/lib/session";
+import { getRepository } from "../src/backend/lib/db";
+import { PATCH as statusHandler } from "../src/app/api/complaints/[id]/status/route";
+import { Complaint, User } from "../src/backend/lib/repositories/types";
 
 // Ensure a consistent auth secret for token signing in tests
 process.env.AUTH_SECRET = "civictrust-test-auth-secret-32chars-minimum";

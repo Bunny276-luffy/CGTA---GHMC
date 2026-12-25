@@ -12,7 +12,7 @@ import {
   resolveLocationToJurisdiction,
   resolveTextLandmarkToJurisdiction,
   getSouthIndiaOfficeSummary,
-} from "../lib/jurisdiction-config";
+} from "../src/backend/lib/jurisdiction-config";
 import {
   encryptPII,
   decryptPII,
@@ -21,9 +21,9 @@ import {
   verifyPseudonym,
   redactComplaintForOfficer,
   redactForPublicFeed,
-} from "../lib/privacy-vault";
-import { verifyBeforeAfterRepair } from "../lib/verification-engine";
-import { getRepository } from "../lib/db";
+} from "../src/backend/lib/privacy-vault";
+import { verifyBeforeAfterRepair } from "../src/backend/lib/verification-engine";
+import { getRepository } from "../src/backend/lib/db";
 
 async function main() {
   console.log("=== CivicTrust South India & 18-Stage Anti-Fraud Test Suite ===\n");

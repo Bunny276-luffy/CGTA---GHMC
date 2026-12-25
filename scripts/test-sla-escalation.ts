@@ -2,11 +2,11 @@ import assert from "assert";
 import Database from "better-sqlite3";
 import path from "path";
 import { randomBytes } from "crypto";
-import { evaluateSla, getJurisdictionConfig, getSlaPolicy } from "../lib/config";
-import { runEscalationEvaluation } from "../lib/escalation";
-import { getRepository } from "../lib/db";
-import { signSession } from "../lib/session";
-import { GET as adminOverviewHandler } from "../app/api/admin/overview/route";
+import { evaluateSla, getJurisdictionConfig, getSlaPolicy } from "../src/backend/lib/config";
+import { runEscalationEvaluation } from "../src/backend/lib/escalation";
+import { getRepository } from "../src/backend/lib/db";
+import { signSession } from "../src/backend/lib/session";
+import { GET as adminOverviewHandler } from "../src/app/api/admin/overview/route";
 
 process.env.AUTH_SECRET = process.env.AUTH_SECRET || "civictrust-test-auth-secret-32chars-minimum";
 
@@ -83,7 +83,7 @@ async function runSlaTestSuite() {
   console.log("\n--- Part 2: Escalation Engine State Transitions & Persistence ---");
 
   const runId = randomBytes(4).toString("hex");
-  const dbPath = path.join(process.cwd(), "data", "civictrust.db");
+  const dbPath = path.join(process.cwd(), "database", "civictrust.db");
   const directDb = new Database(dbPath);
   const repo = getRepository();
 

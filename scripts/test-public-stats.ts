@@ -1,9 +1,9 @@
 import assert from "assert";
 import fs from "fs";
 import path from "path";
-import { GET as publicStatsHandler } from "../app/api/public/stats/route";
-import { getRepository, resetRepository } from "../lib/db";
-import { resetPool } from "../lib/repositories/postgres";
+import { GET as publicStatsHandler } from "../src/app/api/public/stats/route";
+import { getRepository, resetRepository } from "../src/backend/lib/db";
+import { resetPool } from "../src/backend/lib/repositories/postgres";
 import { Pool } from "pg";
 
 process.env.AUTH_SECRET = process.env.AUTH_SECRET || "civictrust-test-auth-secret-32chars-minimum";
@@ -29,7 +29,7 @@ async function runPublicStatsTestSuite() {
   // =========================================================================
   console.log("\n--- Part 1: Canonical Table Names & PostgreSQL Schema DDL ---");
 
-  const schemaPath = path.join(process.cwd(), "schema.sql");
+  const schemaPath = path.join(process.cwd(), "database", "schema.sql");
   assertTest(fs.existsSync(schemaPath), "schema.sql exists in project root");
 
   const schemaContent = fs.readFileSync(schemaPath, "utf8");

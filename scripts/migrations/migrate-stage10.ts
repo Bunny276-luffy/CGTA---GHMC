@@ -1,4 +1,4 @@
-import { db } from "../../lib/db";
+import { db } from "../../src/backend/lib/db";
 
 async function migrate() {
   const hasDbUrl = process.env.DATABASE_URL && process.env.DATABASE_URL.trim().length > 0;

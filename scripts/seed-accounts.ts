@@ -21,9 +21,9 @@
  *   SEED_OFFICER_PASSWORD=... SEED_DEPT_PASSWORD=... SEED_ADMIN_PASSWORD=... npm run db:seed
  */
 import path from "path";
-import { getRepository } from "../lib/db";
-import { hashPassword } from "../lib/crypto";
-import type { DatabaseRepository } from "../lib/repositories/types";
+import { getRepository } from "../src/backend/lib/db";
+import { hashPassword } from "../src/backend/lib/crypto";
+import type { DatabaseRepository } from "../src/backend/lib/repositories/types";
 
 export interface SeedAccountDefinition {
   name: string;

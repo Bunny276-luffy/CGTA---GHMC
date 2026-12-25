@@ -16,7 +16,7 @@
 |---|---|
 | **Production App** | [`https://civictrust.onrender.com`](https://civictrust.onrender.com) *(Render)* |
 | **Cloud Database** | **Neon PostgreSQL** (`ap-southeast-1`, SSL required, pooled connection via `DATABASE_URL`) |
-| **Spatial Reference DB** | `data/south-india-civic.db` & `database/south-india-civic.db` *(read-only, bundled — 14,241 real South India offices & 150 GHMC wards)* |
+| **Spatial Reference DB** | `database/south-india-civic.db` *(read-only, bundled — 14,241 real South India offices & 150 GHMC wards)* |
 | **ML Forensics Runtime** | `ml/civic_forensics_model.json` *(pure Node.js/TypeScript inference, zero Python runtime)* |
 
 > Schema applied via `scripts/migrate.ts` (`database/schema.sql`) and staff accounts provisioned via `scripts/seed-accounts.ts`. All connection strings and secrets are configured strictly as environment variables — never committed to source control.
@@ -118,9 +118,9 @@ flowchart LR
 
 ---
 
-## 2. Verified Indian Civic Datasets & Zero-Leakage Benchmarks (`civic-forensics-india-v5.1`)
+## 2. Verified Indian Civic Datasets & Zero-Leakage Benchmarks (`civic-forensics-india-v5.2`)
 
-Trained in **[ml/train_civic_forensics.py](ml/train_civic_forensics.py)** using strictly `F:\` temp/cache directories (`TEMP`, `TMP`, `HF_HOME` redirected to `F:\CIVICTRUST_SOUTH_INDIA_DATA\...`), storing the **29.27 MB** curated dataset at `ml/dataset/` (gitignored). **10 real sample photos per class** live inside **[ml/dataset_samples/](ml/dataset_samples/)** (including both **Indian `RDD2022`** and **`IVCNZ`** potholes) and the full visual contact sheet is tracked at **[ml/dataset_contact_sheet.jpg](ml/dataset_contact_sheet.jpg)**:
+Trained in **[ml/train_civic_forensics.py](ml/train_civic_forensics.py)** using strictly `F:\` temp/cache directories (`TEMP`, `TMP`, `HF_HOME` redirected to `F:\CIVICTRUST_SOUTH_INDIA_DATA\...`), storing the **28.75 MB** curated dataset at `ml/dataset/` (gitignored). **10 real sample photos per class** live inside **[ml/dataset_samples/](ml/dataset_samples/)** (including both **Indian `RDD2022`** and **`IVCNZ`** potholes, plus pure **`OPEN_MANHOLE`** & `"MADE IN INDIA"` drainage covers after purging 18 noisy negative-class tiles) and the full visual contact sheet is tracked at **[ml/dataset_contact_sheet.jpg](ml/dataset_contact_sheet.jpg)**:
 
 ![Verified Indian Civic Dataset Contact Sheet](ml/dataset_contact_sheet.jpg)
 
@@ -131,7 +131,7 @@ Trained in **[ml/train_civic_forensics.py](ml/train_civic_forensics.py)** using 
 | **[`ashmeera/rdd2022-yolo` (India Subset)](https://huggingface.co/datasets/ashmeera/rdd2022-yolo/tree/main/India)** | **DOWNLOADED LIVE** | **95** (`35` damaged + `60` intact) | Authentic Delhi, Gurugram & non-metro Indian roads (`D40` potholes, `D20` alligator cracks, empty-label intact Indian roads). |
 | **[`jaygala24/pothole-detection` (IVCNZ v1.0.0)](https://github.com/jaygala24/pothole-detection/releases/download/v1.0.0/Pothole.Dataset.IVCNZ.zip)** | **DOWNLOADED LIVE** | **25** | 173.5 MB GitHub release zip extracted via `F:\` temp (1,243 diverse/India pothole images + YOLO labels). |
 | **[`Shynuaa/Street-garbage`](https://huggingface.co/datasets/Shynuaa/Street-garbage)** | **DOWNLOADED LIVE** | **60** | Real outdoor street waste & litter RGB scenes (`26` duplicate bytes + `14` flat graphics rejected). |
-| **[`delima87/manhole_covers_dataset`](https://huggingface.co/datasets/delima87/manhole_covers_dataset)** | **DOWNLOADED LIVE** | **60** | Urban manhole & drainage cover RGB scenes (`125` flat graphics rejected). *Note: visual audit spotted occasional negative-class tiles in the HF dataset.* |
+| **[`delima87/manhole_covers_dataset`](https://huggingface.co/datasets/delima87/manhole_covers_dataset)** | **DOWNLOADED LIVE** | **42** | Visually audited pure urban manhole & drainage grates (`125` flat graphics auto-rejected + **`18` noisy traffic-sign/door/plaque tiles manually purged**). |
 | **[Wikimedia Commons Modern Flooding](https://commons.wikimedia.org/wiki/Category:Flooded_streets) & [Night Streets](https://commons.wikimedia.org/wiki/Category:Streets_at_night)** | **DOWNLOADED LIVE** | **120** (`60` + `60`) | Open-licensed modern color photos (`4` historical/sepia flood scans filtered out). |
 | **[`Sshanu/civic_issue_dataset` (WWW 2019)](https://github.com/Sshanu/civic_issue_dataset)** | *Metadata Only* | 0 | 4 COCO annotation JSONs are live on GitHub, but the linked Google Drive image folder returns **HTTP 404**. |
 | **[`Aniruthan-0709/Pothole-Detection-Using-Deep-Learning-YOLO`](https://github.com/Aniruthan-0709/Pothole-Detection-Using-Deep-Learning-YOLO)** | *Paper Only* | 0 | GitHub repo contains `Pothole detection.pdf` & README describing 1,500 Coimbatore/Idukki images; raw image archive is not hosted in the repo. |
@@ -139,23 +139,22 @@ Trained in **[ml/train_civic_forensics.py](ml/train_civic_forensics.py)** using 
 
 ### Honest Held-Out Unseen Test Metrics (`ml/calibration_report.json`)
 
-> **Zero-Leakage Evaluation Protocol:** Stratified **grouped-by-base-image 80/20 split** — `288` base training images (`576` with horizontal flip applied **only** to train) and **`72` completely unseen real base test images** (`12` per class). Because `POTHOLE_ROAD_DAMAGE` and `CLEAN_REPAIRED_ROAD` share the exact same Indian dashcam domain (`ashmeera/rdd2022-yolo/India`), this is a realistic same-domain benchmark with zero shortcut leakage.
+> **Zero-Leakage Evaluation Protocol:** Stratified **grouped-by-base-image 80/20 split** — `273` base training images (`546` with horizontal flip applied **only** to train) and **`69` completely unseen real base test images**. Because `POTHOLE_ROAD_DAMAGE` and `CLEAN_REPAIRED_ROAD` share the exact same Indian dashcam domain (`ashmeera/rdd2022-yolo/India`), this is a realistic same-domain benchmark with zero shortcut leakage.
 
-- **Defect Classifier:** `CalibratedClassifierCV(RandomForestClassifier, sigmoid, cv=3, class_weight=balanced)` — **60 trees, 32 global + spatial road-surface ROI features** (`ml/civic_forensics_model.json`, **375.7 KB**)
-  - **Accuracy:** **`69.44%`** | **Macro-Precision:** **`71.30%`** | **Macro-Recall:** **`69.40%`** | **Macro-F1:** **`67.13%`**
-  - **Multi-Class OvR ROC-AUC:** **`0.9183` (91.83%)** | **Conformal `q90` (`alpha=0.10`):** **`0.8802`**
-  - *Engineering finding:* Adding 6 lower-half road-surface ROI features lifted unseen accuracy from `65.28%` → `69.44%` and `POTHOLE_ROAD_DAMAGE` precision from `0.00` → **`0.667`**.
+- **Defect Classifier:** `CalibratedClassifierCV(RandomForestClassifier, sigmoid, cv=3, class_weight=balanced)` — **60 trees, 32 global + spatial road-surface ROI features** (`ml/civic_forensics_model.json`, **367.1 KB**)
+  - **Accuracy:** **`73.91%`** *(up from `69.44%` after purging noisy `OPEN_MANHOLE` tiles)* | **Macro-Precision:** **`72.66%`** | **Macro-Recall:** **`75.00%`** | **Macro-F1:** **`73.40%`** *(+6.27%!)*
+  - **Multi-Class OvR ROC-AUC:** **`0.9098` (90.98%)** | **Conformal `q90` (`alpha=0.10`):** **`0.8298`**
 - **ELA Tamper Binary Classifier:** `RandomForestClassifier` (32 trees, 32 features, grouped base-image split)
-  - **Accuracy:** **`66.67%`** | **F1:** **`70.00%`** | **ROC-AUC:** **`0.8042`** *(supporting forensic signal, never standalone proof of fraud)*
+  - **Accuracy:** **`74.64%`** | **Precision:** **`73.61%`** | **Recall:** **`76.81%`** | **F1:** **`75.18%`** | **ROC-AUC:** **`0.8055`** *(supporting forensic signal, never standalone proof of fraud)*
 
 | Civic Defect Class | Precision | Recall | F1-Score | Unseen Test Support |
 |---|---:|---:|---:|---:|
-| `OPEN_MANHOLE` | 91.70% | 91.70% | **91.70%** | 12 |
-| `STREETLIGHT_OUTAGE` | 73.30% | 91.70% | **81.50%** | 12 |
-| `CLEAN_REPAIRED_ROAD` | 71.40% | 83.30% | **76.90%** | 12 |
-| `GARBAGE_OVERFLOW` | 80.00% | 66.70% | **72.70%** | 12 |
-| `WATERLOGGING` | 44.40% | 66.70% | **53.30%** | 12 |
-| `POTHOLE_ROAD_DAMAGE` | 66.70% | 16.70% | **26.70%** | 12 |
+| `OPEN_MANHOLE` | 90.00% | 100.00% | **94.74%** | 9 |
+| `STREETLIGHT_OUTAGE` | 85.71% | 100.00% | **92.31%** | 12 |
+| `GARBAGE_OVERFLOW` | 76.92% | 83.33% | **80.00%** | 12 |
+| `WATERLOGGING` | 66.67% | 66.67% | **66.67%** | 12 |
+| `CLEAN_REPAIRED_ROAD` | 66.67% | 66.67% | **66.67%** | 12 |
+| `POTHOLE_ROAD_DAMAGE` | 50.00% | 33.33% | **40.00%** | 12 |
 
 ---
 
@@ -183,14 +182,21 @@ Extracted directly from `southern-zone-latest.osm.pbf` (**536.3 MB**) using C++ 
 
 ```text
 CGTA---GHMC-main/
-├── app/                  # Next.js App Router pages (Light UI) & REST API routes
-├── components/           # CommandHeader, OfficePicker, OmnichannelConsole, sections/
-├── lib/                  # Backend verification engine, privacy vault, pure-TS RF model, repositories/
-├── ml/                   # train_civic_forensics.py, civic_forensics_model.json, calibration_report.json, dataset_samples/
-├── database/             # schema.sql, schema.sqlite.sql, south-india-civic.db, boundaries/ghmc-boundary.json
-├── config/               # ghmc-wards.json, south-india-municipalities.json
+├── src/
+│   ├── app/              # Next.js 15 App Router pages (Light UI) & REST API routes
+│   ├── components/       # CommandHeader, OfficePicker, OmnichannelConsole, sections/
+│   ├── backend/
+│   │   ├── lib/          # 18-stage verification engine, privacy vault, pure-TS RF model, repositories/
+│   │   └── config/       # ghmc-wards.json, south-india-municipalities.json
+│   └── middleware.ts     # RBAC & session route guard
+├── ml/                   # train_civic_forensics.py, civic_forensics_model.json, calibration_report.json, dataset_samples/, dataset/ (gitignored)
+├── database/             # schema.sql, schema.sqlite.sql, south-india-civic.db, civictrust.db, boundaries/ghmc-boundary.json
 ├── scripts/              # Automated test suites, DB migrations, account seeding, OSM ingestion
-└── docs/screenshots/     # Live 1440×900 Institutional Light UI screenshots (real civic photos)
+├── docs/screenshots/     # Live 1440×900 Institutional Light UI screenshots (real civic photos)
+├── public/               # Static assets (root required by Next.js)
+├── next.config.js        # Next.js config & outputFileTracingIncludes (root required)
+├── postcss.config.mjs    # PostCSS/Tailwind config (root required)
+└── tsconfig.json         # TypeScript paths (@/lib -> ./src/backend/lib) (root required)
 ```
 
 ---

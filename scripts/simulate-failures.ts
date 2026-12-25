@@ -1,5 +1,5 @@
-import { runVerificationPipeline } from '../lib/verification-engine';
-import { getRepository } from '../lib/db';
+import { runVerificationPipeline } from "../src/backend/lib/verification-engine";
+import { getRepository } from "../src/backend/lib/db";
 
 async function main() {
   console.log("=== CivicTrust Failure Simulation Suite ===");

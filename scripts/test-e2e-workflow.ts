@@ -1,11 +1,11 @@
 import assert from "assert";
-import { signSession } from "../lib/session";
-import { getRepository } from "../lib/db";
-import { POST as submitHandler } from "../app/api/complaints/submit/route";
-import { GET as listHandler } from "../app/api/complaints/route";
-import { PATCH as statusHandler } from "../app/api/complaints/[id]/status/route";
-import { GET as trackHandler } from "../app/api/complaints/track/route";
-import { hashPassword } from "../lib/crypto";
+import { signSession } from "../src/backend/lib/session";
+import { getRepository } from "../src/backend/lib/db";
+import { POST as submitHandler } from "../src/app/api/complaints/submit/route";
+import { GET as listHandler } from "../src/app/api/complaints/route";
+import { PATCH as statusHandler } from "../src/app/api/complaints/[id]/status/route";
+import { GET as trackHandler } from "../src/app/api/complaints/track/route";
+import { hashPassword } from "../src/backend/lib/crypto";
 import { Jimp } from "jimp";
 import Database from "better-sqlite3";
 import path from "path";
@@ -68,7 +68,7 @@ async function createAuthHeaders(user: { id: string; email: string; name: string
   };
 }
 
-import { runVerificationPipeline, cacheVerificationResult } from "../lib/verification-engine";
+import { runVerificationPipeline, cacheVerificationResult } from "../src/backend/lib/verification-engine";
 
 async function createPatternImage(seed: number): Promise<{ buffer: Buffer; dataUrl: string }> {
   const image = new Jimp({ width: 100, height: 100 });
@@ -495,7 +495,7 @@ async function runE2EWorkflowTests() {
     // -------------------------------------------------------------------------
     console.log("\n[Cleanup] Cleaning up test database records...");
     try {
-      const dbPath = path.join(process.cwd(), "data", "civictrust.db");
+      const dbPath = path.join(process.cwd(), "database", "civictrust.db");
       const directDb = new Database(dbPath);
       try {
         if (createdComplaintId) {

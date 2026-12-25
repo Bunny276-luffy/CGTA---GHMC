@@ -13,25 +13,25 @@ interface AssetSpec {
 
 const REQUIRED_ASSETS: AssetSpec[] = [
   {
-    relativePath: path.join("data", "models", "yolos-tiny", "config.json"),
+    relativePath: path.join("ml", "models", "yolos-tiny", "config.json"),
     url: "https://huggingface.co/Xenova/yolos-tiny/raw/e2f9c7673f0fa61849efe2b56a0d7774779ebb9d/config.json",
     expectedSize: 4145,
     expectedSha256: "ce8640ba6bd97a7b36ccf2d0dba9a6ac233211e2dc0c5dc4c63d922e80338c08",
   },
   {
-    relativePath: path.join("data", "models", "yolos-tiny", "preprocessor_config.json"),
+    relativePath: path.join("ml", "models", "yolos-tiny", "preprocessor_config.json"),
     url: "https://huggingface.co/Xenova/yolos-tiny/raw/e2f9c7673f0fa61849efe2b56a0d7774779ebb9d/preprocessor_config.json",
     expectedSize: 457,
     expectedSha256: "b010730968cdbccf8767b61b0a8e903396d831fd97f3c44cc9f0c0437deb7b7f",
   },
   {
-    relativePath: path.join("data", "models", "yolos-tiny", "onnx", "model_quantized.onnx"),
+    relativePath: path.join("ml", "models", "yolos-tiny", "onnx", "model_quantized.onnx"),
     url: "https://huggingface.co/Xenova/yolos-tiny/resolve/e2f9c7673f0fa61849efe2b56a0d7774779ebb9d/onnx/model_quantized.onnx",
     expectedSize: 9661148,
     expectedSha256: "82b5c1de8aaaffd763c67d67b09b742a1c53628acfee3077af3fa59233e86b6b",
   },
   {
-    relativePath: path.join("data", "ocr", "eng.traineddata"),
+    relativePath: path.join("ml", "ocr", "eng.traineddata"),
     url: "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/923915d4ced2a7235221788285785a29c4a42d4a/eng.traineddata",
     expectedSize: 4113088,
     expectedSha256: "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",

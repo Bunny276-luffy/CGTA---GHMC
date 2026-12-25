@@ -1,5 +1,5 @@
 import { fork } from "child_process";
-import { getPool, resetPool } from "../lib/repositories/postgres";
+import { getPool, resetPool } from "../src/backend/lib/repositories/postgres";
 import { Pool } from "pg";
 
 if (!process.env.__CIVICTRUST_ISOLATED_TEST_WORKER__) {

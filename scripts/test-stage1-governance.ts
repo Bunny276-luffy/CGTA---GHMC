@@ -1,4 +1,4 @@
-import { getRepository } from "../lib/db";
+import { getRepository } from "../src/backend/lib/db";
 
 async function main() {
   console.log("Stage 1 governance smoke test");

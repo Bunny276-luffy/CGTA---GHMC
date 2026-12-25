@@ -2,8 +2,8 @@ import { loadEnvConfig } from "@next/env";
 loadEnvConfig(process.cwd());
 import Database from "better-sqlite3";
 import path from "path";
-import { getRepository } from "../lib/db";
-import { hashPassword } from "../lib/crypto";
+import { getRepository } from "../src/backend/lib/db";
+import { hashPassword } from "../src/backend/lib/crypto";
 
 const PW = process.env.LOCAL_TEST_PW || "CivicTest@2026";
 
@@ -18,7 +18,7 @@ const ACCOUNTS = [
 async function main() {
   const repo = getRepository();
   await repo.setupDatabase();
-  const db = new Database(path.join(process.cwd(), "data", "civictrust.db"));
+  const db = new Database(path.join(process.cwd(), "database", "civictrust.db"));
   const hash = hashPassword(PW);
   for (const a of ACCOUNTS) {
     const existing = await repo.getUserByEmail(a.email);

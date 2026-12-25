@@ -1,9 +1,9 @@
 import assert from "assert";
-import { verifyCaptchaToken } from "../lib/captcha";
-import { POST as registerHandler } from "../app/api/auth/register/route";
-import { POST as loginHandler } from "../app/api/auth/login/route";
-import { POST as submitHandler } from "../app/api/complaints/submit/route";
-import { signSession } from "../lib/session";
+import { verifyCaptchaToken } from "../src/backend/lib/captcha";
+import { POST as registerHandler } from "../src/app/api/auth/register/route";
+import { POST as loginHandler } from "../src/app/api/auth/login/route";
+import { POST as submitHandler } from "../src/app/api/complaints/submit/route";
+import { signSession } from "../src/backend/lib/session";
 
 // Helper to back up and restore process.env
 const originalEnv = { ...process.env };

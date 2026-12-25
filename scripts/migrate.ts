@@ -1,8 +1,8 @@
 import { loadEnvConfig } from "@next/env";
 loadEnvConfig(process.cwd());
 
-import { getRepository, validateDatabaseConfig } from "../lib/db";
-import { resetPool } from "../lib/repositories/postgres";
+import { getRepository, validateDatabaseConfig } from "../src/backend/lib/db";
+import { resetPool } from "../src/backend/lib/repositories/postgres";
 
 async function runMigrations() {
   console.log("=== CivicTrust Explicit Database Schema Setup ===");

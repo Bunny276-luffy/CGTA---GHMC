@@ -8,15 +8,13 @@ const nextConfig = {
   serverExternalPackages: ['@xenova/transformers', 'jimp', 'tesseract.js', 'better-sqlite3'],
   outputFileTracingIncludes: {
     '/api/**': [
-      './data/south-india-civic.db',
       './database/south-india-civic.db',
-      './data/boundaries/ghmc-boundary.json',
-      './config/ghmc-wards.json',
-      './config/south-india-municipalities.json',
+      './database/boundaries/ghmc-boundary.json',
+      './src/backend/config/jurisdiction.config.json',
+      './src/backend/config/ghmc-wards.json',
+      './src/backend/config/south-india-municipalities.json',
       './ml/civic_forensics_model.json',
       './ml/calibration_report.json',
-      './models/civic_forensics_model.json',
-      './models/calibration_report.json',
     ],
   },
   images: {

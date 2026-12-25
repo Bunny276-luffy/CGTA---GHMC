@@ -1,4 +1,4 @@
-import { getRepository } from '../lib/db';
+import { getRepository } from "../src/backend/lib/db";
 import fs from 'fs';
 
 async function main() {

@@ -6,9 +6,9 @@ import {
   SEED_ACCOUNT_DEFINITIONS,
   ValidatedSeedAccount
 } from "./seed-accounts";
-import { resetRepository } from "../lib/db";
-import { verifyPassword } from "../lib/crypto";
-import type { DatabaseRepository, User, AuditLog } from "../lib/repositories/types";
+import { resetRepository } from "../src/backend/lib/db";
+import { verifyPassword } from "../src/backend/lib/crypto";
+import type { DatabaseRepository, User, AuditLog } from "../src/backend/lib/repositories/types";
 
 console.log("=== CivicTrust Seed Accounts Security & Fail-Safe Test Suite ===");
 

@@ -3,7 +3,7 @@ import Database from "better-sqlite3";
 import path from "path";
 import { randomBytes } from "crypto";
 import { Jimp } from "jimp";
-import { SQLiteRepository } from "../lib/repositories/sqlite";
+import { SQLiteRepository } from "../src/backend/lib/repositories/sqlite";
 import {
   runVerificationPipeline,
   cacheVerificationResult,
@@ -11,10 +11,10 @@ import {
   clearVerificationCache,
   matchCachedVerification,
   generateFileHash
-} from "../lib/verification-engine";
-import { POST as verifyHandler } from "../app/api/complaints/verify/route";
-import { POST as submitHandler } from "../app/api/complaints/submit/route";
-import { signSession } from "../lib/session";
+} from "../src/backend/lib/verification-engine";
+import { POST as verifyHandler } from "../src/app/api/complaints/verify/route";
+import { POST as submitHandler } from "../src/app/api/complaints/submit/route";
+import { signSession } from "../src/backend/lib/session";
 
 // Configure test environment
 process.env.AUTH_SECRET = "civictrust-test-auth-secret-32chars-minimum";
@@ -67,7 +67,7 @@ async function runTokenReplayTests() {
 
   const testRunId = randomBytes(6).toString("hex");
   const sqliteRepo = new SQLiteRepository();
-  const dbPath = path.join(process.cwd(), "data", "civictrust.db");
+  const dbPath = path.join(process.cwd(), "database", "civictrust.db");
   const directDb = new Database(dbPath);
 
   let testUserId: string | null = null;

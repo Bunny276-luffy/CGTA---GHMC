@@ -1,6 +1,6 @@
-import { getRepository, resetRepository, validateDatabaseConfig } from "../lib/db";
-import { PostgresRepository } from "../lib/repositories/postgres";
-import { SQLiteRepository } from "../lib/repositories/sqlite";
+import { getRepository, resetRepository, validateDatabaseConfig } from "../src/backend/lib/db";
+import { PostgresRepository } from "../src/backend/lib/repositories/postgres";
+import { SQLiteRepository } from "../src/backend/lib/repositories/sqlite";
 
 console.log("=== CivicTrust Database Configuration Security & Fail-Safe Test Suite ===");
 

@@ -2,8 +2,8 @@ import assert from "assert";
 import Database from "better-sqlite3";
 import path from "path";
 import { randomBytes } from "crypto";
-import { SQLiteRepository } from "../lib/repositories/sqlite";
-import { PostgresRepository, resetPool } from "../lib/repositories/postgres";
+import { SQLiteRepository } from "../src/backend/lib/repositories/sqlite";
+import { PostgresRepository, resetPool } from "../src/backend/lib/repositories/postgres";
 import { Pool } from "pg";
 
 async function runRegressionTestSuite() {
@@ -29,7 +29,7 @@ async function runRegressionTestSuite() {
 
   const testRunId = randomBytes(6).toString("hex");
   const sqliteRepo = new SQLiteRepository();
-  const dbPath = path.join(process.cwd(), "data", "civictrust.db");
+  const dbPath = path.join(process.cwd(), "database", "civictrust.db");
   const directDb = new Database(dbPath);
 
   let createdUserId: string | null = null;

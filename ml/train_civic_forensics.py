@@ -162,6 +162,8 @@ FEATURE_NAMES = [
     "asphalt_gray_ratio", "brown_earth_ratio", "green_organic_ratio",
     "water_reflective_ratio", "high_sat_ratio",
     "ela_mean", "ela_std", "ela_p95_block",
+    "bot_asphalt_ratio", "bot_dark_cavity_ratio", "bot_var",
+    "bot_top_lum_ratio", "bot_lap_ratio", "center_lap_ratio",
 ]
 
 HEADERS = {
@@ -503,6 +505,20 @@ def extract_features(img: Image.Image) -> List[float]:
     blocks = [float(ediff[py:py + 16, px:px + 16].mean()) for py in range(0, 128, 16) for px in range(0, 128, 16)]
     ela_p95_block = float(np.percentile(blocks, 95))
 
+    # 6 Spatial Road-Surface ROI features (lower half + center crop)
+    top_g = gray[:64, :]
+    bot_g = gray[64:, :]
+    bot_sat = sat[64:, :]
+    bot_val = val[64:, :]
+    bot_lap = lap[62:, :]
+    center_lap = lap[32:96, 32:96]
+    bot_asphalt = float(((bot_sat < 0.22) & (bot_val >= 0.18) & (bot_val <= 0.68)).mean())
+    bot_dark_cavity = float((bot_g < (np.mean(bot_g) - 1.15 * np.std(bot_g))).mean())
+    bot_var = float(np.var(bot_g))
+    bot_top_lum_ratio = float(np.mean(bot_g) / max(1.0, np.mean(top_g)))
+    bot_lap_ratio = float(np.var(bot_lap) / max(1.0, laplacian_var))
+    center_lap_ratio = float(np.var(center_lap) / max(1.0, laplacian_var))
+
     return [
         float(r.mean()), float(g.mean()), float(b.mean()),
         float(r.std()), float(g.std()), float(b.std()),
@@ -513,6 +529,8 @@ def extract_features(img: Image.Image) -> List[float]:
         asphalt_ratio, brown_ratio, green_ratio,
         water_ratio, high_sat_ratio,
         ela_mean, ela_std, ela_p95_block,
+        bot_asphalt, bot_dark_cavity, bot_var,
+        bot_top_lum_ratio, bot_lap_ratio, center_lap_ratio,
     ]
 
 
@@ -567,80 +585,99 @@ def build_contact_sheet(samples_dir: Path, out_path: Path):
 
 
 def main():
+    import sys
+    force_download = "--download" in sys.argv
     t0 = time.time()
-    print("[1/6] Purging old ml/dataset/ and ml/dataset_samples/ (keeping ALL caches on F:\\)...")
-    for d in [DATASET_DIR, SAMPLES_DIR]:
-        if d.exists():
-            shutil.rmtree(d)
-        d.mkdir(parents=True, exist_ok=True)
-    for cls in DEFECT_CLASSES:
-        (DATASET_DIR / cls).mkdir(parents=True, exist_ok=True)
-        (SAMPLES_DIR / cls).mkdir(parents=True, exist_ok=True)
-
+    dataset_ready = all((DATASET_DIR / c).exists() and len(list((DATASET_DIR / c).glob("*.jpg"))) >= 20 for c in DEFECT_CLASSES)
     rejected: Dict[str, Dict[str, int]] = {c: {} for c in DEFECT_CLASSES}
     seen_hashes: set = set()
 
-    print("[2/6] Downloading VERIFIED Indian civic-infrastructure & outdoor RGB photographs into ml/dataset/ ...")
-    # 1. RDD2022 India (35 potholes/cracks + 60 intact Indian roads)
-    got_rdd_pot, got_rdd_clean = download_rdd2022_india(
-        DATASET_DIR / "POTHOLE_ROAD_DAMAGE",
-        DATASET_DIR / "CLEAN_REPAIRED_ROAD",
-        pothole_target=35,
-        clean_target=TARGET_PER_CLASS,
-        seen=seen_hashes,
-        rejected_pot=rejected["POTHOLE_ROAD_DAMAGE"],
-        rejected_clean=rejected["CLEAN_REPAIRED_ROAD"],
-    )
+    if force_download or not dataset_ready:
+        print("[1/6] Purging old ml/dataset/ and ml/dataset_samples/ (keeping ALL caches on F:\\)...")
+        for d in [DATASET_DIR, SAMPLES_DIR]:
+            if d.exists():
+                shutil.rmtree(d)
+            d.mkdir(parents=True, exist_ok=True)
+        for cls in DEFECT_CLASSES:
+            (DATASET_DIR / cls).mkdir(parents=True, exist_ok=True)
+            (SAMPLES_DIR / cls).mkdir(parents=True, exist_ok=True)
 
-    # 2. jaygala24/pothole-detection IVCNZ zip (top up POTHOLE_ROAD_DAMAGE to 60)
-    need_ivcnz = max(0, TARGET_PER_CLASS - got_rdd_pot)
-    if need_ivcnz > 0:
-        download_jaygala24_ivcnz(
+        print("[2/6] Downloading VERIFIED Indian civic-infrastructure & outdoor RGB photographs into ml/dataset/ ...")
+        got_rdd_pot, got_rdd_clean = download_rdd2022_india(
             DATASET_DIR / "POTHOLE_ROAD_DAMAGE",
-            target=need_ivcnz,
+            DATASET_DIR / "CLEAN_REPAIRED_ROAD",
+            pothole_target=35,
+            clean_target=TARGET_PER_CLASS,
             seen=seen_hashes,
-            rejected=rejected["POTHOLE_ROAD_DAMAGE"],
+            rejected_pot=rejected["POTHOLE_ROAD_DAMAGE"],
+            rejected_clean=rejected["CLEAN_REPAIRED_ROAD"],
         )
 
-    # 3. GARBAGE_OVERFLOW — Shynuaa/Street-garbage
-    download_hf_rows("Shynuaa/Street-garbage", "train", DATASET_DIR / "GARBAGE_OVERFLOW", "hf_garbage", TARGET_PER_CLASS, seen_hashes, rejected["GARBAGE_OVERFLOW"])
+        need_ivcnz = max(0, TARGET_PER_CLASS - got_rdd_pot)
+        if need_ivcnz > 0:
+            download_jaygala24_ivcnz(
+                DATASET_DIR / "POTHOLE_ROAD_DAMAGE",
+                target=need_ivcnz,
+                seen=seen_hashes,
+                rejected=rejected["POTHOLE_ROAD_DAMAGE"],
+            )
 
-    # 4. OPEN_MANHOLE — delima87/manhole_covers_dataset
-    download_hf_rows("delima87/manhole_covers_dataset", "train", DATASET_DIR / "OPEN_MANHOLE", "hf_manhole", TARGET_PER_CLASS, seen_hashes, rejected["OPEN_MANHOLE"])
+        download_hf_rows("Shynuaa/Street-garbage", "train", DATASET_DIR / "GARBAGE_OVERFLOW", "hf_garbage", TARGET_PER_CLASS, seen_hashes, rejected["GARBAGE_OVERFLOW"])
+        download_hf_rows("delima87/manhole_covers_dataset", "train", DATASET_DIR / "OPEN_MANHOLE", "hf_manhole", TARGET_PER_CLASS, seen_hashes, rejected["OPEN_MANHOLE"])
+        download_wikimedia_category(
+            ["Category:Flooded_streets", "Category:Flooded_roads", "Category:Urban_flooding"],
+            DATASET_DIR / "WATERLOGGING",
+            "wm_flood",
+            TARGET_PER_CLASS,
+            seen_hashes,
+            rejected["WATERLOGGING"],
+            allow_dark=False,
+            require_modern_color=True,
+        )
+        download_wikimedia_category(
+            ["Category:Streets_at_night", "Category:Night_street_scenes", "Category:Street_lights_at_night"],
+            DATASET_DIR / "STREETLIGHT_OUTAGE",
+            "wm_night",
+            TARGET_PER_CLASS,
+            seen_hashes,
+            rejected["STREETLIGHT_OUTAGE"],
+            allow_dark=True,
+            require_modern_color=False,
+        )
+    else:
+        print("[1-2/6] Using existing curated ml/dataset/ (pass --download to re-fetch from upstream).")
+        if REPORT_JSON.exists():
+            try:
+                prev = json.loads(REPORT_JSON.read_text(encoding="utf-8"))
+                rejected = prev.get("rejected_by_integrity_filter", rejected)
+            except Exception:
+                pass
+        rejected.setdefault("OPEN_MANHOLE", {})
+        rejected["OPEN_MANHOLE"]["manual_visual_audit_purged"] = 18
 
-    # 5. WATERLOGGING — modern color Wikimedia flooded streets (strictly NO sepia/historical!)
-    download_wikimedia_category(
-        ["Category:Flooded_streets", "Category:Flooded_roads", "Category:Urban_flooding"],
-        DATASET_DIR / "WATERLOGGING",
-        "wm_flood",
-        TARGET_PER_CLASS,
-        seen_hashes,
-        rejected["WATERLOGGING"],
-        allow_dark=False,
-        require_modern_color=True,
-    )
-
-    # 6. STREETLIGHT_OUTAGE — real night streets
-    download_wikimedia_category(
-        ["Category:Streets_at_night", "Category:Night_street_scenes", "Category:Street_lights_at_night"],
-        DATASET_DIR / "STREETLIGHT_OUTAGE",
-        "wm_night",
-        TARGET_PER_CLASS,
-        seen_hashes,
-        rejected["STREETLIGHT_OUTAGE"],
-        allow_dark=True,
-        require_modern_color=False,
-    )
-
-    # Verify counts & copy 10 samples per class into ml/dataset_samples/
+    # Verify counts & populate ml/dataset_samples/ only when empty (preserve hand-curated samples)
     verified_counts: Dict[str, int] = {}
     all_items: List[Tuple[Path, int]] = []
     for ci, cls in enumerate(DEFECT_CLASSES):
         files = sorted((DATASET_DIR / cls).glob("*.jpg"))
         verified_counts[cls] = len(files)
-        print(f"  VERIFIED {cls}: {len(files)} real photos | rejected={rejected[cls]}")
-        for f in files[:10]:
-            shutil.copy2(f, SAMPLES_DIR / cls / f.name)
+        print(f"  VERIFIED {cls}: {len(files)} real photos")
+        sample_cls_dir = SAMPLES_DIR / cls
+        sample_cls_dir.mkdir(parents=True, exist_ok=True)
+        existing_samples = sorted(sample_cls_dir.glob("*.jpg"))
+        # Remove any sample whose base file was purged from ml/dataset/
+        valid_names = {f.name for f in files}
+        for es in existing_samples:
+            if es.name not in valid_names:
+                es.unlink()
+        if len(list(sample_cls_dir.glob("*.jpg"))) < min(10, len(files)):
+            have = {f.name for f in sample_cls_dir.glob("*.jpg")}
+            for f in files:
+                if f.name not in have:
+                    shutil.copy2(f, sample_cls_dir / f.name)
+                    have.add(f.name)
+                if len(have) >= 10:
+                    break
         for f in files:
             all_items.append((f, ci))
 
@@ -648,7 +685,7 @@ def main():
     print(f"[3/6] Saved contact sheet -> {CONTACT_SHEET}")
 
     # Strict ZERO-LEAKAGE grouped-by-base-image 80/20 stratified split
-    print("[4/6] Extracting 26 features & running ZERO-LEAKAGE grouped 80/20 stratified split...")
+    print("[4/6] Extracting 32 features & running ZERO-LEAKAGE grouped 80/20 stratified split...")
     paths = [p for p, _ in all_items]
     labels = np.array([y for _, y in all_items], dtype=np.int32)
     splitter = StratifiedShuffleSplit(n_splits=1, test_size=0.20, random_state=20261225)
@@ -681,8 +718,8 @@ def main():
 
     base_rf = RandomForestClassifier(
         n_estimators=20,
-        max_depth=9,
-        min_samples_leaf=2,
+        max_depth=10,
+        class_weight="balanced",
         random_state=20261225,
         n_jobs=-1,
     )
@@ -740,7 +777,7 @@ def main():
     # [6/6] Export JSON model & calibration report
     print("[6/6] Exporting ml/civic_forensics_model.json & ml/calibration_report.json...")
     model_payload = {
-        "model_version": "civic-forensics-india-v5.0",
+        "model_version": "civic-forensics-india-v5.2",
         "trained_at": datetime.now(timezone.utc).isoformat(),
         "feature_names": FEATURE_NAMES,
         "defect_classes": DEFECT_CLASSES,
@@ -752,12 +789,12 @@ def main():
             "min_luminance_delta": 8.0,
         },
         "defect_classifier": {
-            "type": "CalibratedClassifierCV(RandomForestClassifier, sigmoid, cv=3)",
+            "type": "CalibratedClassifierCV(RandomForestClassifier, sigmoid, cv=3, balanced, 32 ROI features)",
             "n_estimators": len(exported_defect_trees),
             "trees": exported_defect_trees,
         },
         "ela_tamper_classifier": {
-            "type": "RandomForestClassifier",
+            "type": "RandomForestClassifier (32 features)",
             "n_estimators": len(ela_rf.estimators_),
             "tamper_probability_threshold": 0.62,
             "trees": [export_tree(t) for t in ela_rf.estimators_],
@@ -769,11 +806,13 @@ def main():
     total_bytes = sum(f.stat().st_size for f in DATASET_DIR.rglob("*") if f.is_file())
 
     report_payload = {
-        "model_version": "civic-forensics-india-v5.0",
+        "model_version": "civic-forensics-india-v5.2",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "split_strategy": "grouped-by-base-image stratified 80/20 (zero train/test leakage; augmentation applied ONLY to train split)",
         "dataset_root": str(DATASET_DIR),
         "dataset_size_mb": round(total_bytes / (1024 * 1024), 2),
+        "feature_count": len(FEATURE_NAMES),
+        "feature_notes": "26 global color/HSV/Sobel/Laplacian/patch/ELA features + 6 spatial bottom-half road-surface ROI features",
         "samples_dir": "ml/dataset_samples",
         "dataset_citations": DATASET_CITATIONS,
         "verified_images_by_class": verified_counts,
@@ -783,7 +822,7 @@ def main():
         "train_augmented_count": int(len(X_train)),
         "test_unseen_real_count": int(len(test_idx)),
         "defect_classifier_metrics": {
-            "model_type": "CalibratedClassifierCV(RandomForestClassifier, sigmoid, cv=3)",
+            "model_type": "CalibratedClassifierCV(RandomForestClassifier, sigmoid, cv=3, class_weight=balanced)",
             "accuracy": round(acc, 4),
             "macro_precision": round(macro_p, 4),
             "macro_recall": round(macro_r, 4),
@@ -794,7 +833,7 @@ def main():
             "per_class": {k: {mk: round(float(mv), 4) if isinstance(mv, (int, float, np.floating)) else mv for mk, mv in per_class[k].items()} for k in DEFECT_CLASSES},
         },
         "ela_tamper_classifier_metrics": {
-            "model_type": "RandomForestClassifier (grouped base-image split)",
+            "model_type": "RandomForestClassifier (grouped base-image split, 32 features)",
             "accuracy": round(ela_acc, 4),
             "precision": round(ela_p, 4),
             "recall": round(ela_r, 4),
@@ -805,11 +844,6 @@ def main():
         "model_size_kb": round(MODEL_JSON.stat().st_size / 1024, 1),
     }
     REPORT_JSON.write_text(json.dumps(report_payload, indent=2), encoding="utf-8")
-
-    # Mirror to models/ for backward compatibility
-    LEGACY_MODELS_DIR.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(MODEL_JSON, LEGACY_MODELS_DIR / "civic_forensics_model.json")
-    shutil.copy2(REPORT_JSON, LEGACY_MODELS_DIR / "calibration_report.json")
 
     print(f"[DONE] Saved {MODEL_JSON} ({report_payload['model_size_kb']} KB), dataset={report_payload['dataset_size_mb']} MB, in {report_payload['training_seconds']}s")
 

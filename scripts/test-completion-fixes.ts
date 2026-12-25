@@ -1,10 +1,10 @@
 import assert from "assert";
-import { getRepository } from "../lib/db";
-import { signSession, SESSION_COOKIE } from "../lib/session";
-import { GET as meHandler } from "../app/api/auth/me/route";
-import { PATCH as statusHandler } from "../app/api/complaints/[id]/status/route";
-import { getPublicConfig } from "../lib/config";
-import { hashPassword } from "../lib/crypto";
+import { getRepository } from "../src/backend/lib/db";
+import { signSession, SESSION_COOKIE } from "../src/backend/lib/session";
+import { GET as meHandler } from "../src/app/api/auth/me/route";
+import { PATCH as statusHandler } from "../src/app/api/complaints/[id]/status/route";
+import { getPublicConfig } from "../src/backend/lib/config";
+import { hashPassword } from "../src/backend/lib/crypto";
 
 // Ensure test session secret is available
 process.env.AUTH_SECRET = process.env.AUTH_SECRET || "civictrust-test-auth-secret-32chars-minimum";
