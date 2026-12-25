@@ -91,6 +91,11 @@ flowchart LR
   TPA -->|Binding Verdict| LEDGER
 ```
 
+### Omnichannel Intake (`Keypad SMS` & `WhatsApp`)
+
+`POST /api/intake/sms` and `POST /api/intake/whatsapp` are webhook-ready ingestion endpoints paired with an interactive browser simulator that routes reports and generates formatted receipt payloads.
+They do not dispatch live outbound carrier SMS (Twilio/MSG91) or Meta WhatsApp Business API messages in this standalone research deployment.
+
 ---
 
 ## 1. Complete 18-Stage Algorithms & Cryptography Inventory
