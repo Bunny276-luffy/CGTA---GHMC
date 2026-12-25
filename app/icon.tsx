@@ -9,16 +9,18 @@ export default function Icon() {
     (
       <div
         style={{
-          fontSize: 20,
-          background: "linear-gradient(to right, #4f46e5, #06b6d4)",
+          fontSize: 18,
+          background: "#0F172A",
+          border: "2px solid #334155",
           width: "100%",
           height: "100%",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          color: "white",
-          borderRadius: 8,
-          fontWeight: 900,
+          color: "#F8FAFC",
+          borderRadius: 6,
+          fontWeight: 800,
+          letterSpacing: "-0.02em",
         }}
       >
         C

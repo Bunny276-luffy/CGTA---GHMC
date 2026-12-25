@@ -1,0 +1,173 @@
+{
+  "model_version": "civic-forensics-bench-v3.0",
+  "generated_at": "2026-12-25T07:50:16.615528+00:00",
+  "dataset_root": "F:\\CIVICTRUST_SOUTH_INDIA_DATA\\datasets",
+  "dataset_sources": [
+    {
+      "name": "biankatpas/Cracks-and-Potholes-in-Road-Images-Dataset",
+      "class": "POTHOLE_ROAD_DAMAGE",
+      "url": "https://github.com/biankatpas/Cracks-and-Potholes-in-Road-Images-Dataset",
+      "type": "GitHub open-source road damage benchmark"
+    },
+    {
+      "name": "pedropro/TACO (Trash Annotations in Context)",
+      "class": "GARBAGE_OVERFLOW",
+      "url": "https://github.com/pedropro/TACO",
+      "type": "Open-source urban litter & waste benchmark"
+    },
+    {
+      "name": "Wikimedia Commons Curated Civic Categories (6 classes)",
+      "class": "ALL_CLASSES",
+      "url": "https://commons.wikimedia.org/wiki/Category:Potholes",
+      "type": "Open-licensed real photographs (CC-BY / CC0 / Public Domain)"
+    },
+    {
+      "name": "Paired Authentic vs. Double-JPEG Spliced ELA Corpus",
+      "class": "ELA_TAMPER",
+      "url": "derived://F:/CIVICTRUST_SOUTH_INDIA_DATA/datasets",
+      "type": "Paired recompression & splice edits generated from real base images"
+    }
+  ],
+  "benchmark_subcounts": {
+    "github_potholes_biankatpas": 20,
+    "taco_waste_images": 20
+  },
+  "real_public_images_by_class": {
+    "POTHOLE_ROAD_DAMAGE": 40,
+    "GARBAGE_OVERFLOW": 40,
+    "WATERLOGGING": 40,
+    "OPEN_MANHOLE": 40,
+    "STREETLIGHT_OUTAGE": 40,
+    "CLEAN_REPAIRED_ROAD": 40
+  },
+  "total_real_public_images": 240,
+  "texture_fallbacks_by_class": {
+    "POTHOLE_ROAD_DAMAGE": 0,
+    "GARBAGE_OVERFLOW": 0,
+    "WATERLOGGING": 0,
+    "OPEN_MANHOLE": 0,
+    "STREETLIGHT_OUTAGE": 0,
+    "CLEAN_REPAIRED_ROAD": 0
+  },
+  "defect_samples_total": 576,
+  "defect_test_samples": 144,
+  "tamper_samples_total": 432,
+  "tamper_test_samples": 108,
+  "defect_classifier_metrics": {
+    "model_type": "RandomForestClassifier",
+    "accuracy": 0.8194,
+    "macro_precision": 0.8205,
+    "macro_recall": 0.8194,
+    "macro_f1": 0.818,
+    "macro_roc_auc_ovr": 0.9612,
+    "conformal_q90": 0.7597,
+    "confusion_matrix": [
+      [
+        21,
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        21,
+        0,
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        17,
+        1,
+        0,
+        4
+      ],
+      [
+        1,
+        2,
+        1,
+        17,
+        3,
+        0
+      ],
+      [
+        0,
+        1,
+        3,
+        0,
+        20,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        22
+      ]
+    ],
+    "per_class": {
+      "POTHOLE_ROAD_DAMAGE": {
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1-score": 0.875,
+        "support": 24
+      },
+      "GARBAGE_OVERFLOW": {
+        "precision": 0.84,
+        "recall": 0.875,
+        "f1-score": 0.8571,
+        "support": 24
+      },
+      "WATERLOGGING": {
+        "precision": 0.7391,
+        "recall": 0.7083,
+        "f1-score": 0.7234,
+        "support": 24
+      },
+      "OPEN_MANHOLE": {
+        "precision": 0.85,
+        "recall": 0.7083,
+        "f1-score": 0.7727,
+        "support": 24
+      },
+      "STREETLIGHT_OUTAGE": {
+        "precision": 0.8333,
+        "recall": 0.8333,
+        "f1-score": 0.8333,
+        "support": 24
+      },
+      "CLEAN_REPAIRED_ROAD": {
+        "precision": 0.7857,
+        "recall": 0.9167,
+        "f1-score": 0.8462,
+        "support": 24
+      }
+    }
+  },
+  "ela_tamper_classifier_metrics": {
+    "model_type": "RandomForestClassifier",
+    "accuracy": 0.6667,
+    "precision": 0.6552,
+    "recall": 0.7037,
+    "f1": 0.6786,
+    "roc_auc": 0.7253,
+    "confusion_matrix": [
+      [
+        34,
+        20
+      ],
+      [
+        16,
+        38
+      ]
+    ]
+  },
+  "training_seconds": 80.26,
+  "model_size_kb": 232.5
+}

@@ -1,7 +1,19 @@
 import Database from 'better-sqlite3';
-import { randomUUID } from 'crypto';
+import { randomUUID, createHash, createHmac } from 'crypto';
 import path from 'path';
 import fs from 'fs';
+
+const AUDIT_CHAIN_SECRET = () =>
+  process.env.AUDIT_CHAIN_SECRET ||
+  process.env.AUTH_SECRET ||
+  process.env.NEXTAUTH_SECRET ||
+  'civictrust-audit-chain-hmac-key-v2';
+
+function computeAuditHmac(id: string, userId: string, action: string, details: string, prevHash: string): string {
+  return createHmac('sha256', AUDIT_CHAIN_SECRET())
+    .update(`${prevHash}|${id}|${userId}|${action}|${details}`, 'utf8')
+    .digest('hex');
+}
 import {
   User,
   Complaint,
@@ -32,6 +44,54 @@ function getDb(): Database.Database {
   // side file that an ungraceful shutdown can lose, which silently reverted
   // this database once. Durability beats write concurrency at this scale.
   db.pragma('synchronous = FULL');
+  try {
+    const existingCols = new Set(
+      (db.prepare('PRAGMA table_info(complaints)').all() as Array<{ name: string }>).map((c) => c.name)
+    );
+    if (existingCols.size > 0) {
+      const additions: Array<[string, string]> = [
+        ['parent_office_name', 'TEXT'],
+        ['whistleblower_pseudonym', 'TEXT'],
+        ['intake_channel', "TEXT DEFAULT 'WEB_APP'"],
+        ['state_code', 'TEXT'],
+        ['municipality_name', 'TEXT'],
+        ['zone_id', 'TEXT'],
+        ['circle_id', 'TEXT'],
+        ['ward_id', 'TEXT'],
+        ['ward_name', 'TEXT'],
+        ['nearest_office_name', 'TEXT'],
+        ['before_after_delta', 'TEXT'],
+        ['auditor_verdict', 'TEXT'],
+      ];
+      for (const [col, def] of additions) {
+        if (!existingCols.has(col)) {
+          db.exec(`ALTER TABLE complaints ADD COLUMN ${col} ${def}`);
+        }
+      }
+    }
+    const userCols = new Set(
+      (db.prepare('PRAGMA table_info(users)').all() as Array<{ name: string }>).map((c) => c.name)
+    );
+    if (userCols.size > 0) {
+      const userAdditions: Array<[string, string]> = [
+        ['phone', 'TEXT'],
+        ['staff_id', 'TEXT'],
+        ['municipality_code', 'TEXT'],
+        ['ward_id', 'TEXT'],
+        ['ward_name', 'TEXT'],
+        ['office_id', 'TEXT'],
+        ['office_name', 'TEXT'],
+        ['default_anonymous', 'INTEGER DEFAULT 0'],
+      ];
+      for (const [col, def] of userAdditions) {
+        if (!userCols.has(col)) {
+          db.exec(`ALTER TABLE users ADD COLUMN ${col} ${def}`);
+        }
+      }
+    }
+  } catch {
+    // Table may not exist yet before setupDatabase()
+  }
   return db;
 }
 
@@ -52,10 +112,26 @@ export class SQLiteRepository implements DatabaseRepository {
   async createUser(user: Omit<User, 'id' | 'created_at' | 'updated_at'>): Promise<User> {
     const id = randomUUID();
     const stmt = getDb().prepare(
-      'INSERT INTO users (id, name, email, role, password_hash) VALUES (?, ?, ?, ?, ?)'
+      `INSERT INTO users
+         (id, name, email, role, password_hash, phone, staff_id, municipality_code, ward_id, ward_name, office_id, office_name, default_anonymous)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     );
-    stmt.run(id, user.name, user.email, user.role, user.password_hash);
-    
+    stmt.run(
+      id,
+      user.name,
+      user.email,
+      user.role,
+      user.password_hash,
+      user.phone || null,
+      user.staff_id || null,
+      user.municipality_code || null,
+      user.ward_id || null,
+      user.ward_name || null,
+      user.office_id || null,
+      user.office_name || null,
+      user.default_anonymous ? 1 : 0
+    );
+
     return { ...user, id } as User;
   }
 
@@ -68,8 +144,9 @@ export class SQLiteRepository implements DatabaseRepository {
 
     const insertComplaint = db.prepare(`
       INSERT INTO complaints
-        (id, tracking_id, title, description, category, status, latitude, longitude, address, severity, anonymous, before_photo_url, created_by_id)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        (id, tracking_id, title, description, category, status, latitude, longitude, address, severity, anonymous, before_photo_url, created_by_id,
+         intake_channel, state_code, municipality_name, zone_id, circle_id, ward_id, ward_name, nearest_office_name, parent_office_name, whistleblower_pseudonym, before_after_delta, auditor_verdict)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
 
     const insertEvidence = db.prepare(`
@@ -102,7 +179,19 @@ export class SQLiteRepository implements DatabaseRepository {
           complaint.severity,
           complaint.anonymous ? 1 : 0,
           complaint.before_photo_url || null,
-          complaint.created_by_id
+          complaint.created_by_id,
+          complaint.intake_channel || 'WEB_APP',
+          complaint.state_code || null,
+          complaint.municipality_name || null,
+          complaint.zone_id || null,
+          complaint.circle_id || null,
+          complaint.ward_id || null,
+          complaint.ward_name || null,
+          complaint.nearest_office_name || null,
+          complaint.parent_office_name || null,
+          complaint.whistleblower_pseudonym || null,
+          complaint.before_after_delta || null,
+          complaint.auditor_verdict || null
         );
 
         if (evidence) {
@@ -158,6 +247,27 @@ export class SQLiteRepository implements DatabaseRepository {
     return stmt.all(officerId) as Complaint[];
   }
 
+  async getComplaintsByOfficerScope(
+    officerId: string,
+    wardId?: string | null,
+    officeName?: string | null
+  ): Promise<Complaint[]> {
+    const clauses: string[] = ['assigned_officer_id = ?'];
+    const params: any[] = [officerId];
+    if (wardId && wardId.trim()) {
+      clauses.push('ward_id = ?');
+      params.push(wardId.trim());
+    }
+    if (officeName && officeName.trim()) {
+      clauses.push('lower(nearest_office_name) = lower(?) OR lower(parent_office_name) = lower(?)');
+      params.push(officeName.trim(), officeName.trim());
+    }
+    const stmt = getDb().prepare(
+      `SELECT * FROM complaints WHERE (${clauses.join(' OR ')}) ORDER BY created_at DESC`
+    );
+    return stmt.all(...params) as Complaint[];
+  }
+
   async updateComplaintStatus(
     complaintId: string,
     status: string,
@@ -167,6 +277,8 @@ export class SQLiteRepository implements DatabaseRepository {
       rejectionCount?: number;
       citizenConfirmed?: boolean;
       closedByTpa?: boolean;
+      beforeAfterDelta?: string;
+      auditorVerdict?: string;
     }
   ): Promise<void> {
     const sets: string[] = ['status = ?', 'updated_at = CURRENT_TIMESTAMP'];
@@ -192,6 +304,14 @@ export class SQLiteRepository implements DatabaseRepository {
       sets.push('closed_by_tpa = ?');
       params.push(options.closedByTpa ? 1 : 0);
     }
+    if (options?.beforeAfterDelta !== undefined) {
+      sets.push('before_after_delta = ?');
+      params.push(options.beforeAfterDelta);
+    }
+    if (options?.auditorVerdict !== undefined) {
+      sets.push('auditor_verdict = ?');
+      params.push(options.auditorVerdict);
+    }
 
     params.push(complaintId);
     getDb()
@@ -201,7 +321,7 @@ export class SQLiteRepository implements DatabaseRepository {
 
   async listUsers(limit = 200): Promise<User[]> {
     const stmt = getDb().prepare(
-      'SELECT id, email, name, role, created_at, updated_at FROM users ORDER BY created_at DESC LIMIT ?'
+      'SELECT id, email, name, role, phone, staff_id, municipality_code, ward_id, ward_name, office_id, office_name, default_anonymous, created_at, updated_at FROM users ORDER BY created_at DESC LIMIT ?'
     );
     return stmt.all(limit) as User[];
   }
@@ -280,15 +400,119 @@ export class SQLiteRepository implements DatabaseRepository {
 
   async createAuditLog(log: Omit<AuditLog, 'id' | 'timestamp'>): Promise<void> {
     const id = randomUUID();
+    const prevHash = (await this.getLastAuditLogHash()) || 'GENESIS';
+    const recordHash = computeAuditHmac(id, log.user_id || '', log.action, log.details, prevHash);
     const stmt = getDb().prepare(
-      'INSERT INTO audit_logs (id, user_id, action, details, ip_address) VALUES (?, ?, ?, ?, ?)'
+      'INSERT INTO audit_logs (id, user_id, action, details, ip_address, prev_hash, record_hash) VALUES (?, ?, ?, ?, ?, ?, ?)'
     );
-    stmt.run(id, log.user_id || null, log.action, log.details, log.ip_address || null);
+    stmt.run(id, log.user_id || null, log.action, log.details, log.ip_address || null, prevHash, recordHash);
+  }
+
+  async getLastAuditLogHash(): Promise<string | null> {
+    const stmt = getDb().prepare('SELECT record_hash FROM audit_logs ORDER BY rowid DESC LIMIT 1');
+    const row = stmt.get() as { record_hash: string } | undefined;
+    return row?.record_hash ?? null;
+  }
+
+  async verifyAuditChain(): Promise<{
+    valid: boolean;
+    algorithm: string;
+    totalEntries: number;
+    verifiedEntries: number;
+    legacyEntries: number;
+    brokenAtId: string | null;
+    brokenReason: string | null;
+    headHash: string | null;
+  }> {
+    const rows = getDb()
+      .prepare('SELECT id, user_id, action, details, prev_hash, record_hash FROM audit_logs ORDER BY rowid ASC')
+      .all() as AuditLog[];
+
+    let expectedPrev = 'GENESIS';
+    let verifiedEntries = 0;
+    let legacyEntries = 0;
+    let headHash: string | null = null;
+
+    for (const row of rows) {
+      if (!row.record_hash) {
+        legacyEntries++;
+        continue;
+      }
+      // Check linkage
+      if (row.prev_hash && row.prev_hash !== expectedPrev) {
+        // Check legacy SHA-256 fallback only for entries written before HMAC upgrade
+        const legacyHash = createHash('sha256')
+          .update(`${row.id}${row.user_id || ''}${row.action}${row.details}${row.prev_hash || ''}`)
+          .digest('hex');
+        if (row.record_hash === legacyHash) {
+          legacyEntries++;
+          expectedPrev = row.record_hash;
+          headHash = row.record_hash;
+          continue;
+        }
+        return {
+          valid: false,
+          algorithm: 'HMAC-SHA256',
+          totalEntries: rows.length,
+          verifiedEntries,
+          legacyEntries,
+          brokenAtId: row.id,
+          brokenReason: `prev_hash mismatch at ${row.id}`,
+          headHash,
+        };
+      }
+
+      const expectedHmac = computeAuditHmac(
+        row.id,
+        row.user_id || '',
+        row.action,
+        row.details,
+        row.prev_hash || 'GENESIS'
+      );
+
+      if (row.record_hash !== expectedHmac) {
+        // Tolerate older pre-HMAC SHA-256 entries so historic chains stay auditable
+        const legacyHash = createHash('sha256')
+          .update(`${row.id}${row.user_id || ''}${row.action}${row.details}${row.prev_hash === 'GENESIS' ? '' : (row.prev_hash || '')}`)
+          .digest('hex');
+        if (row.record_hash === legacyHash) {
+          legacyEntries++;
+          expectedPrev = row.record_hash;
+          headHash = row.record_hash;
+          continue;
+        }
+        return {
+          valid: false,
+          algorithm: 'HMAC-SHA256',
+          totalEntries: rows.length,
+          verifiedEntries,
+          legacyEntries,
+          brokenAtId: row.id,
+          brokenReason: `record_hash HMAC mismatch at ${row.id}`,
+          headHash,
+        };
+      }
+
+      verifiedEntries++;
+      expectedPrev = row.record_hash;
+      headHash = row.record_hash;
+    }
+
+    return {
+      valid: true,
+      algorithm: 'HMAC-SHA256',
+      totalEntries: rows.length,
+      verifiedEntries,
+      legacyEntries,
+      brokenAtId: null,
+      brokenReason: null,
+      headHash,
+    };
   }
 
   async getAuditLogs(limit = 100): Promise<AuditLog[]> {
     const stmt = getDb().prepare(
-      'SELECT * FROM audit_logs ORDER BY timestamp DESC LIMIT ?'
+      'SELECT * FROM audit_logs ORDER BY rowid DESC LIMIT ?'
     );
     return stmt.all(limit) as AuditLog[];
   }
@@ -404,6 +628,29 @@ export class SQLiteRepository implements DatabaseRepository {
     if (fs.existsSync(schemaPath)) {
       const schema = fs.readFileSync(schemaPath, 'utf8');
       db.exec(schema);
+    }
+    // Safe additive column migrations for existing DB files
+    const existingCols = new Set(
+      (db.prepare('PRAGMA table_info(complaints)').all() as Array<{ name: string }>).map((c) => c.name)
+    );
+    const additions: Array<[string, string]> = [
+      ['parent_office_name', 'TEXT'],
+      ['whistleblower_pseudonym', 'TEXT'],
+      ['intake_channel', "TEXT DEFAULT 'WEB_APP'"],
+      ['state_code', 'TEXT'],
+      ['municipality_name', 'TEXT'],
+      ['zone_id', 'TEXT'],
+      ['circle_id', 'TEXT'],
+      ['ward_id', 'TEXT'],
+      ['ward_name', 'TEXT'],
+      ['nearest_office_name', 'TEXT'],
+      ['before_after_delta', 'TEXT'],
+      ['auditor_verdict', 'TEXT'],
+    ];
+    for (const [col, def] of additions) {
+      if (!existingCols.has(col)) {
+        db.exec(`ALTER TABLE complaints ADD COLUMN ${col} ${def}`);
+      }
     }
   }
 }

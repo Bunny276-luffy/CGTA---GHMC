@@ -4,29 +4,41 @@ import { requireAuth, tooManyRequests } from "../../../lib/api-auth";
 import { rateLimit, getClientIp } from "../../../lib/rate-limit";
 import { Complaint } from "../../../lib/repositories/types";
 import { evaluateSla, getDepartmentForCategory } from "../../../lib/config";
+import { redactComplaintForOfficer } from "../../../lib/privacy-vault";
 
-function serializeComplaint(c: Complaint) {
+function serializeComplaint(c: Complaint, role?: string) {
+  const safe = role === "OFFICER" ? redactComplaintForOfficer(c) : c;
   return {
-    id: c.id,
-    trackingId: c.tracking_id,
-    title: c.title,
-    description: c.description,
-    category: c.category,
-    status: c.status,
-    severity: c.severity,
-    address: c.address,
-    latitude: c.latitude,
-    longitude: c.longitude,
-    anonymous: Boolean(c.anonymous),
-    beforePhotoUrl: c.before_photo_url,
-    resolutionPhotoUrl: c.resolution_photo_url,
-    rejectionCount: c.rejection_count ?? 0,
-    createdAt: c.created_at,
-    updatedAt: c.updated_at,
-    createdById: c.created_by_id,
-    assignedOfficerId: c.assigned_officer_id,
-    sla: evaluateSla(c.created_at, c.severity),
-    suggestedDepartment: getDepartmentForCategory(c.category)?.name ?? null
+    id: safe.id,
+    trackingId: safe.tracking_id,
+    title: safe.title,
+    description: safe.description,
+    category: safe.category,
+    status: safe.status,
+    severity: safe.severity,
+    address: safe.address,
+    latitude: safe.latitude,
+    longitude: safe.longitude,
+    anonymous: Boolean(safe.anonymous),
+    whistleblowerPseudonym: safe.whistleblower_pseudonym ?? null,
+    intakeChannel: safe.intake_channel ?? "WEB_APP",
+    stateCode: safe.state_code ?? "TS",
+    municipalityName: safe.municipality_name ?? null,
+    wardId: safe.ward_id ?? null,
+    wardName: safe.ward_name ?? null,
+    nearestOfficeName: safe.nearest_office_name ?? null,
+    parentOfficeName: safe.parent_office_name ?? null,
+    beforePhotoUrl: safe.before_photo_url,
+    resolutionPhotoUrl: safe.resolution_photo_url,
+    rejectionCount: safe.rejection_count ?? 0,
+    beforeAfterDelta: safe.before_after_delta ?? null,
+    auditorVerdict: safe.auditor_verdict ?? null,
+    createdAt: safe.created_at,
+    updatedAt: safe.updated_at,
+    createdById: role === "OFFICER" && safe.anonymous ? (safe.whistleblower_pseudonym || "WB-ANON") : safe.created_by_id,
+    assignedOfficerId: safe.assigned_officer_id,
+    sla: evaluateSla(safe.created_at, safe.severity),
+    suggestedDepartment: getDepartmentForCategory(safe.category)?.name ?? null
   };
 }
 
@@ -52,14 +64,22 @@ export async function GET(req: Request) {
 
     let complaints: Complaint[];
     if (role === "OFFICER") {
-      complaints = await repo.getComplaintsByOfficerId(session.id);
+      if (repo.getComplaintsByOfficerScope && (session.wardId || session.officeName)) {
+        complaints = await repo.getComplaintsByOfficerScope(
+          session.id,
+          session.wardId,
+          session.officeName
+        );
+      } else {
+        complaints = await repo.getComplaintsByOfficerId(session.id);
+      }
     } else if (role === "ADMIN" || role === "DEPT_HEAD") {
       complaints = await repo.getAllComplaints();
     } else {
       complaints = await repo.getComplaintsByUserId(session.id);
     }
 
-    return NextResponse.json(complaints.map(serializeComplaint));
+    return NextResponse.json(complaints.map((c) => serializeComplaint(c, role)));
   } catch (dbError: any) {
     console.error("COMPLAINTS LIST ERROR:", dbError.message);
     return NextResponse.json(

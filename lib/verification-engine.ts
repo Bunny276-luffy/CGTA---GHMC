@@ -1,7 +1,15 @@
 /**
  * CivicTrust (CGTA - GHMC) Verification & Security Engine
- * Implements the 13-Stage Multi-Layer Verification Pipeline,
+ * Implements the Ultra-Strict 18-Stage Multi-Layer Verification & Anti-Fraud Pipeline,
  * Trust Score Calculation (0-100), and Explainable AI (XAI) Verification Reports.
+ *
+ * Stages 1-13: File Magic Bytes, Image Quality, EXIF Forensics, ELA Splice Detection,
+ *   EXIF GPS Consistency (<=250m), Jurisdiction Geofencing, EXIF Timestamp Freshness (<=48h),
+ *   OCR Extraction, Local Object Detection, dHash Duplicate Blocker (<=6 Hamming),
+ *   Context Cross-Correlation, Trust Score Engine, Explainable AI Report.
+ * Stages 14-18: Single-Use Cryptographic Token Lock, Dual-Tier South India Office Routing,
+ *   Before-vs-After Paper-Resolution Blocker (<=80m GPS + dHash + Luminance Delta),
+ *   After-Photo Post-Complaint Timestamp Lock, Mandatory Citizen/TPA Closure Gate.
  */
 
 // Dynamic imports to prevent Webpack bundling errors in Next.js browser target
@@ -242,6 +250,7 @@ export interface VerificationResult {
   ocrTextExtracted: string[];
   ocrLocationKeywords: string[];
   ocrAvailable: boolean;
+  ocrSkipped: boolean;
   ocrText: string | null;
   ocrConfidence: number | null;
   ocrLanguage: string | null;
@@ -316,6 +325,22 @@ export interface VerificationResult {
 
   // Server-side verification reuse token
   verificationToken?: string;
+
+  // Stages 14-18: Ultra-Strict Anti-Fraud & Governance Signals
+  pipelineVersion?: "18-stage-v2";
+  requiresOnSiteOfficerVerification?: boolean;
+  antiFraudFlags?: string[];
+  exifFreshnessStatus?: "FRESH" | "STALE_48H" | "FUTURE_DATED" | "MISSING_EXIF";
+  trainedModelInference?: {
+    available: boolean;
+    modelVersion: string;
+    predictedDefect: string;
+    confidence: number;
+    defectProbabilities: Record<string, number>;
+    conformalSet: string[];
+    elaTamperProbability: number;
+    elaTamperFlagged: boolean;
+  };
 }
 
 export interface CachedVerification {
@@ -348,8 +373,8 @@ export function cacheVerificationResult(
 ): string {
   const cryptoInst = cryptoModule || (typeof window === "undefined" ? require("crypto") : null);
   const token = cryptoInst
-    ? cryptoInst.createHash("sha256").update(`${result.sha256Hash || "hash"}_${Date.now()}_${result.trustScore}`).digest("hex").substring(0, 32)
-    : `vt_${Date.now()}_${result.trustScore}`;
+    ? cryptoInst.randomBytes(24).toString("hex")
+    : `vt_${Date.now()}_${Math.random().toString(36).slice(2)}`;
 
   const now = Date.now();
   // Evict expired entries
@@ -1022,12 +1047,12 @@ export async function runVerificationPipeline(input: VerificationInput): Promise
       complaintLongitude!
     );
 
-    if (gpsDistanceMeters <= gpsTolerance()) {
+    if (gpsDistanceMeters <= Math.min(250, Math.max(gpsTolerance(), 250))) {
       gpsVerification = "MATCH";
-      gpsAnomalyDescription = "Location verified: Photo geotags match complaint coordinates.";
+      gpsAnomalyDescription = `Location verified: Photo geotags match complaint coordinates within ${Math.round(gpsDistanceMeters)}m (strict <=250m tolerance).`;
     } else {
       gpsVerification = "MISMATCH";
-      gpsAnomalyDescription = `Location mismatch detected: Photo geotags drift ${Math.round(gpsDistanceMeters)}m away from complaint coordinates. Additional verification recommended.`;
+      gpsAnomalyDescription = `Location mismatch detected: Photo geotags drift ${Math.round(gpsDistanceMeters)}m away from complaint coordinates (exceeds strict 250m limit). Mandatory review triggered.`;
     }
   }
 
@@ -1113,8 +1138,11 @@ export async function runVerificationPipeline(input: VerificationInput): Promise
   if (gpsDistanceMeters !== null && gpsDistanceMeters > gpsTolerance()) gpsConfidenceScore -= 20;
   gpsConfidenceScore = Math.max(10, gpsConfidenceScore);
 
-  // --- STAGE 7: Real Timestamp Verification ---
-  const DEFAULT_TIMESTAMP_TOLERANCE_MINUTES = 120;
+  // --- STAGE 7: Strict EXIF Timestamp Freshness (<= 120m tight match, <= 48h hard cap, no future-dated) ---
+  const DEFAULT_TIMESTAMP_TOLERANCE_MINUTES = 120; // Strict 2h submission-drift match
+  const MAX_EXIF_FRESHNESS_MINUTES = 48 * 60; // Hard 48h freshness cap
+  const FUTURE_CLOCK_SKEW_MS = 60 * 1000; // 1m future skew cap
+  let exifFreshnessStatus: "FRESH" | "STALE_48H" | "FUTURE_DATED" | "MISSING_EXIF" = "MISSING_EXIF";
   let timestampAvailable = false;
   let timestampSource = "UNAVAILABLE";
   let imageCapturedAt: string | null = null;
@@ -1183,15 +1211,22 @@ export async function runVerificationPipeline(input: VerificationInput): Promise
 
               const absDiffMinutes = Math.abs(timestampDifferenceMinutes);
 
-              if (capturedEpoch > submissionTime + 60000) {
+              if (capturedEpoch > submissionTime + FUTURE_CLOCK_SKEW_MS) {
                 timestampVerification = "MISMATCH";
-                timestampAnomalyDescription = `Future-dated image anomaly detected: Photo capture timestamp (${imageCapturedAt}) is ahead of complaint submission time (${complaintSubmittedAt}). Clock configuration drift or timezone discrepancies may exist.${timezoneDescription}`;
-              } else if (absDiffMinutes <= DEFAULT_TIMESTAMP_TOLERANCE_MINUTES) {
+                exifFreshnessStatus = "FUTURE_DATED";
+                timestampAnomalyDescription = `Future-dated image anomaly detected (FUTURE_DATED_ANOMALY): Photo capture timestamp (${imageCapturedAt}) is ahead of complaint submission time (${complaintSubmittedAt}).${timezoneDescription}`;
+              } else if (diffMs >= 0 && absDiffMinutes <= DEFAULT_TIMESTAMP_TOLERANCE_MINUTES) {
                 timestampVerification = "MATCH";
-                timestampAnomalyDescription = `Timestamp verified: Photo captured within acceptable ${DEFAULT_TIMESTAMP_TOLERANCE_MINUTES} minutes drift window.${timezoneDescription}`;
+                exifFreshnessStatus = "FRESH";
+                timestampAnomalyDescription = `Timestamp verified: Photo captured ${Math.round(absDiffMinutes)}m ago (strict <=120m match, <=48h freshness window).${timezoneDescription}`;
+              } else if (absDiffMinutes <= MAX_EXIF_FRESHNESS_MINUTES) {
+                timestampVerification = "MISMATCH";
+                exifFreshnessStatus = "FRESH";
+                timestampAnomalyDescription = `Capture/submission time discrepancy detected: Photo captured ${Math.round(absDiffMinutes)}m before submission (exceeds strict 120m drift window; within 48h outer cap). Additional verification recommended.${timezoneDescription}`;
               } else {
                 timestampVerification = "MISMATCH";
-                timestampAnomalyDescription = `Capture/submission time discrepancy detected: Photo captured ${Math.abs(timestampDifferenceMinutes)} minutes before complaint submission. Additional verification recommended.${timezoneDescription}`;
+                exifFreshnessStatus = "STALE_48H";
+                timestampAnomalyDescription = `EXIF_STALE_TIMESTAMP: Photo captured ${Math.round(absDiffMinutes / 60)}h ago, exceeding the strict 48-hour freshness limit. Routed to TPA_REVIEW.${timezoneDescription}`;
               }
             }
           } else {
@@ -1210,6 +1245,7 @@ export async function runVerificationPipeline(input: VerificationInput): Promise
 
   // --- STAGE 8: Real OCR Text Extraction ---
   let ocrAvailable = false;
+  let ocrSkipped = false;
   let ocrText: string | null = null;
   let ocrConfidence: number | null = null;
   let ocrLanguage: string | null = null;
@@ -1217,6 +1253,14 @@ export async function runVerificationPipeline(input: VerificationInput): Promise
   let ocrDescription = "OCR verification unavailable: Image is not a valid JPEG/PNG or text extraction failed.";
 
   if (fileValid && bytes && bytes.length > 0 && (detectedMime === "image/jpeg" || detectedMime === "image/png")) {
+    const trainedDataGz = pathModule.join(process.cwd(), "data", "ocr", "eng.traineddata.gz");
+    const trainedData = pathModule.join(process.cwd(), "data", "ocr", "eng.traineddata");
+    if (!fsModule.existsSync(trainedDataGz) && !fsModule.existsSync(trainedData)) {
+      ocrSkipped = true;
+      ocrAvailable = false;
+      ocrClassification = "UNAVAILABLE";
+      ocrDescription = "OCR skipped: eng.traineddata.gz not present locally.";
+    } else {
     try {
       const { createWorker } = require("tesseract.js");
       const worker = await createWorker("eng", 1, {
@@ -1245,6 +1289,7 @@ export async function runVerificationPipeline(input: VerificationInput): Promise
       ocrAvailable = false;
       ocrClassification = "UNAVAILABLE";
       ocrDescription = "OCR verification failed during pixel text extraction.";
+    }
     }
   } else {
     ocrAvailable = false;
@@ -1349,8 +1394,8 @@ export async function runVerificationPipeline(input: VerificationInput): Promise
   const detectedObject = detectedObjects.map(o => o.name).join(", ") || "None";
   const objectConfidence = detectedObjects.length > 0 ? Math.round(Math.max(...detectedObjects.map(o => o.confidence)) * 100) : 0;
 
-  // --- STAGE 10: Real Duplicate Image Detection ---
-  const DEFAULT_DHASH_DISTANCE_THRESHOLD = 10;
+  // --- STAGE 10: Real Duplicate Image Detection (Strict dHash <= 6) ---
+  const DEFAULT_DHASH_DISTANCE_THRESHOLD = 6;
   let duplicateDetected = false;
   let duplicateType: "EXACT_DUPLICATE" | "NEAR_DUPLICATE" | "NOT_DUPLICATE" | "UNAVAILABLE" = "NOT_DUPLICATE";
   let duplicateParentId: string | null = null;
@@ -1899,7 +1944,7 @@ export async function runVerificationPipeline(input: VerificationInput): Promise
     }
 
     // 5. Summary
-    summary = `Evidence evaluated through 13-Stage Pipeline. Trust Score: ${trustScore}/100 (${trustGrade}). Recommended routing: ${recommendedDepartment} with ${suggestedPriority} priority.`;
+    summary = `Evidence evaluated through 18-Stage Verification & Anti-Fraud Pipeline. Trust Score: ${trustScore}/100 (${trustGrade}). Recommended routing: ${recommendedDepartment} with ${suggestedPriority} priority.`;
   } else {
     // Failure handling
     xaiAvailable = false;
@@ -1911,8 +1956,49 @@ export async function runVerificationPipeline(input: VerificationInput): Promise
     summary = `Verification failed. Trust Score: 0/100 (SUSPICIOUS). Manual review required.`;
   }
 
+  // Stage 14-18 anti-fraud flag aggregation + Trained RandomForest JSON inference
+  let trainedModelInference: VerificationResult["trainedModelInference"] = undefined;
+  if (typeof window === "undefined" && fileValid && bytes && bytes.length > 0 && (detectedMime === "image/jpeg" || detectedMime === "image/png")) {
+    try {
+      const { runCivicForensicsModel } = require("./civic-forensics-model");
+      const pred = await runCivicForensicsModel(Buffer.from(bytes));
+      if (pred && pred.available) {
+        trainedModelInference = {
+          available: true,
+          modelVersion: pred.modelVersion,
+          predictedDefect: pred.predictedDefect,
+          confidence: pred.confidence,
+          defectProbabilities: pred.defectProbabilities,
+          conformalSet: pred.conformalSet,
+          elaTamperProbability: pred.elaTamperProbability,
+          elaTamperFlagged: pred.elaTamperFlagged,
+        };
+        if (pred.elaTamperFlagged && !manipulationDetected) {
+          elaClassification = elaClassification === "LOW_ANOMALY" ? "MODERATE_ANOMALY" : elaClassification;
+        }
+      }
+    } catch {
+      // Non-fatal fallback
+    }
+  }
+
+  const antiFraudFlags: string[] = [];
+  if (isDuplicate) antiFraudFlags.push("DUPLICATE_EVIDENCE");
+  if (manipulationDetected) antiFraudFlags.push("ELA_OR_EXIF_MANIPULATION");
+  if (trainedModelInference?.elaTamperFlagged) antiFraudFlags.push("TRAINED_ELA_TAMPER_SIGNAL");
+  if (exifFreshnessStatus === "FUTURE_DATED") antiFraudFlags.push("EXIF_FUTURE_TIMESTAMP");
+  if (exifFreshnessStatus === "STALE_48H") antiFraudFlags.push("EXIF_STALE_TIMESTAMP");
+  if (gpsVerification === "MISMATCH") antiFraudFlags.push("GPS_LOCATION_MISMATCH");
+  if (!exifAvailable || !gpsAvailable) antiFraudFlags.push("MISSING_EXIF_REQUIRES_ONSITE_VERIFICATION");
+  const requiresOnSiteOfficerVerification = !exifAvailable || !gpsAvailable || exifFreshnessStatus === "MISSING_EXIF";
+
   return {
     fileValid,
+    pipelineVersion: "18-stage-v2",
+    requiresOnSiteOfficerVerification,
+    antiFraudFlags,
+    exifFreshnessStatus,
+    trainedModelInference,
     sha256Hash,
     image_phash,
     fileSizeFormatted,
@@ -1965,6 +2051,7 @@ export async function runVerificationPipeline(input: VerificationInput): Promise
     ocrTextExtracted,
     ocrLocationKeywords,
     ocrAvailable,
+    ocrSkipped,
     ocrText,
     ocrConfidence,
     ocrLanguage,
@@ -2011,5 +2098,117 @@ export async function runVerificationPipeline(input: VerificationInput): Promise
       manualReviewRecommended,
       trustScoreRationale
     }
+  };
+}
+
+
+export interface BeforeAfterRepairInput {
+  beforePhotoBuffer: Buffer | Uint8Array;
+  afterPhotoBuffer: Buffer | Uint8Array;
+  beforeLat?: number;
+  beforeLng?: number;
+  afterLat?: number;
+  afterLng?: number;
+  complaintCreatedAt?: string | number | Date;
+}
+
+export interface BeforeAfterRepairResult {
+  paperResolutionSuspected: boolean;
+  status: string;
+  onSiteGpsOk: boolean;
+  gpsDistanceMeters: number | null;
+  afterTimestampOk: boolean;
+  afterExifTimestamp: string | null;
+  dHashDistance: number;
+  luminanceDelta: number;
+  triageSignals: string[];
+}
+
+export async function verifyBeforeAfterRepair(input: BeforeAfterRepairInput): Promise<BeforeAfterRepairResult> {
+  const beforeBuf = Buffer.from(input.beforePhotoBuffer as any);
+  const afterBuf = Buffer.from(input.afterPhotoBuffer as any);
+
+  const beforeHash = await computeDHash(beforeBuf);
+  const afterHash = await computeDHash(afterBuf);
+  const dist = calculateHammingDistance(beforeHash, afterHash);
+
+  // Structural luminance delta via Jimp
+  let lumDelta = 0;
+  try {
+    const jimpInst = Jimp || require("jimp").Jimp;
+    const img1 = await jimpInst.read(beforeBuf);
+    const img2 = await jimpInst.read(afterBuf);
+    const g1 = img1.greyscale();
+    const g2 = img2.greyscale();
+    const w = Math.min(g1.bitmap.width, g2.bitmap.width, 64);
+    const h = Math.min(g1.bitmap.height, g2.bitmap.height, 64);
+    g1.resize({ w, h });
+    g2.resize({ w, h });
+    let sum = 0;
+    const n = w * h;
+    for (let i = 0; i < n; i++) {
+      const a = g1.bitmap.data[i * 4] || 0;
+      const b = g2.bitmap.data[i * 4] || 0;
+      sum += Math.abs(a - b);
+    }
+    lumDelta = Number((sum / n).toFixed(2));
+  } catch {
+    lumDelta = 0;
+  }
+
+  // Strict on-site GPS verification: <= 80m of original incident
+  let onSiteGpsOk = true;
+  let gpsDistanceMeters: number | null = null;
+  if (
+    typeof input.beforeLat === "number" &&
+    typeof input.beforeLng === "number" &&
+    typeof input.afterLat === "number" &&
+    typeof input.afterLng === "number"
+  ) {
+    gpsDistanceMeters = Math.round(
+      calculateHaversineDistance(input.beforeLat, input.beforeLng, input.afterLat, input.afterLng)
+    );
+    onSiteGpsOk = gpsDistanceMeters <= 80;
+  }
+
+  // Strict After-photo EXIF timestamp check (must be strictly after complaint creation if present)
+  let afterTimestampOk = true;
+  let afterExifTimestamp: string | null = null;
+  if (input.complaintCreatedAt) {
+    const createdEpoch = new Date(input.complaintCreatedAt).getTime();
+    const rawDate = extractRawDateTimeOriginal(afterBuf);
+    if (rawDate && Number.isFinite(createdEpoch)) {
+      const m = rawDate.match(/^(\d{4}):(\d{2}):(\d{2}) (\d{2}):(\d{2}):(\d{2})$/);
+      if (m) {
+        const offsetStr = extractExifTimezoneOffset(afterBuf) || "+05:30";
+        const utcEpoch = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]);
+        const afterEpoch = utcEpoch - parseOffsetToMs(offsetStr);
+        afterExifTimestamp = new Date(afterEpoch).toISOString();
+        if (afterEpoch <= createdEpoch) {
+          afterTimestampOk = false;
+        }
+      }
+    }
+  }
+
+  const triageSignals: string[] = [];
+  if (lumDelta < 8) triageSignals.push("LOW_VISUAL_CHANGE");
+  if (dist <= 6) triageSignals.push("NEAR_DUPLICATE_BEFORE_AFTER");
+  if (!onSiteGpsOk) triageSignals.push("OFFSITE_REPAIR_EXCEEDS_80M");
+  if (!afterTimestampOk) triageSignals.push("AFTER_TIMESTAMP_PRECEDES_COMPLAINT");
+
+  const paperResolutionSuspected =
+    !onSiteGpsOk || !afterTimestampOk || dist <= 6 || lumDelta < 8;
+
+  return {
+    paperResolutionSuspected,
+    status: paperResolutionSuspected ? "TPA_REVIEW" : "VERIFIED",
+    onSiteGpsOk,
+    gpsDistanceMeters,
+    afterTimestampOk,
+    afterExifTimestamp,
+    dHashDistance: dist,
+    luminanceDelta: lumDelta,
+    triageSignals,
   };
 }

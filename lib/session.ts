@@ -19,6 +19,14 @@ export interface SessionUser {
   email: string;
   name: string;
   role: string;
+  phone?: string | null;
+  staffId?: string | null;
+  municipalityCode?: string | null;
+  wardId?: string | null;
+  wardName?: string | null;
+  officeId?: string | null;
+  officeName?: string | null;
+  defaultAnonymous?: boolean;
 }
 
 export interface SessionPayload extends SessionUser {
@@ -206,5 +214,18 @@ export function buildClearSessionCookieHeaders(req: Request): string[] {
 
 /** Serialize the public user fields of a session payload. */
 export function toPublicUser(session: SessionPayload): SessionUser {
-  return { id: session.id, email: session.email, name: session.name, role: session.role };
+  return {
+    id: session.id,
+    email: session.email,
+    name: session.name,
+    role: session.role,
+    phone: session.phone ?? null,
+    staffId: session.staffId ?? null,
+    municipalityCode: session.municipalityCode ?? null,
+    wardId: session.wardId ?? null,
+    wardName: session.wardName ?? null,
+    officeId: session.officeId ?? null,
+    officeName: session.officeName ?? null,
+    defaultAnonymous: Boolean(session.defaultAnonymous),
+  };
 }

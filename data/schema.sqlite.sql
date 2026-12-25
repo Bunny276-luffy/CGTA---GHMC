@@ -6,7 +6,15 @@ CREATE TABLE IF NOT EXISTS users (
     email TEXT UNIQUE NOT NULL,
     password_hash TEXT NOT NULL,
     name TEXT NOT NULL,
-    role TEXT DEFAULT 'CITIZEN' CHECK(role IN ('CITIZEN', 'OFFICER', 'ADMIN', 'DEPT_HEAD')),
+    role TEXT DEFAULT 'CITIZEN' CHECK(role IN ('CITIZEN', 'OFFICER', 'ADMIN', 'DEPT_HEAD', 'THIRD_PARTY_AUDITOR')),
+    phone TEXT,
+    staff_id TEXT,
+    municipality_code TEXT,
+    ward_id TEXT,
+    ward_name TEXT,
+    office_id TEXT,
+    office_name TEXT,
+    default_anonymous INTEGER DEFAULT 0,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
@@ -29,6 +37,20 @@ CREATE TABLE IF NOT EXISTS complaints (
     rejection_count INTEGER DEFAULT 0,
     citizen_confirmed INTEGER DEFAULT 0,
     closed_by_tpa INTEGER DEFAULT 0,
+    -- Omnichannel intake & jurisdiction
+    intake_channel TEXT DEFAULT 'WEB_APP', -- WEB_APP | KEYPAD_SMS | WHATSAPP | VOICE_SOS
+    state_code TEXT,
+    municipality_name TEXT,
+    zone_id TEXT,
+    circle_id TEXT,
+    ward_id TEXT,
+    ward_name TEXT,
+    nearest_office_name TEXT,
+    parent_office_name TEXT,
+    whistleblower_pseudonym TEXT,
+    -- Before/After repair verification & TPA
+    before_after_delta TEXT,
+    auditor_verdict TEXT,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     created_by_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -78,6 +100,9 @@ CREATE TABLE IF NOT EXISTS audit_logs (
     action TEXT NOT NULL,
     details TEXT NOT NULL,
     ip_address TEXT,
+    -- Tamper-evident hash chain
+    prev_hash TEXT,
+    record_hash TEXT,
     timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 

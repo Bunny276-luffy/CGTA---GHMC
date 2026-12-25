@@ -273,13 +273,58 @@ async function runE2EWorkflowTests() {
     // -------------------------------------------------------------------------
     console.log("\n[Phase 5] Officer submitting resolution photographic proof and on-site GPS...");
 
-    const resolveReq = new Request(`http://localhost:3000/api/complaints/${createdComplaintId}/status`, {
+    // Phase 5a: Fake identical After-photo MUST be caught by PAPER_RESOLUTION_SUSPECTED -> TPA_REVIEW
+    const fakeResolveReq = new Request(`http://localhost:3000/api/complaints/${createdComplaintId}/status`, {
       method: "PATCH",
       headers: officerHeaders,
       body: JSON.stringify({
         status: "RESOLVED",
         resolutionPhotoUrl: validJpegDataUrl,
-        officerLat: 17.4300, // Matching location within tolerance
+        officerLat: 17.4300,
+        officerLng: 78.4100,
+        notes: "Attempting duplicate photo paper resolution"
+      })
+    });
+    const fakeResolveRes = await statusHandler(fakeResolveReq, {
+      params: Promise.resolve({ id: createdComplaintId })
+    });
+    assert.strictEqual(fakeResolveRes.status, 200);
+    const fakeResolveData = await fakeResolveRes.json();
+    assert.strictEqual(fakeResolveData.complaint.status, "TPA_REVIEW", "Identical before/after photo MUST lock to TPA_REVIEW");
+    assert.ok(fakeResolveData.beforeAfter?.paperResolutionSuspected, "paperResolutionSuspected flag must be true");
+    console.log("✅ Fake identical After-photo caught and locked to TPA_REVIEW (PAPER_RESOLUTION_SUSPECTED)");
+
+    // Return ticket to IN_PROGRESS for legitimate repair verification
+    const adminReopenReq = new Request(`http://localhost:3000/api/complaints/${createdComplaintId}/status`, {
+      method: "PATCH",
+      headers: adminHeaders,
+      body: JSON.stringify({ status: "IN_PROGRESS", notes: "Reopened for genuine repair evidence" })
+    });
+    const adminReopenRes = await statusHandler(adminReopenReq, { params: Promise.resolve({ id: createdComplaintId }) });
+    assert.strictEqual(adminReopenRes.status, 200);
+
+    // Phase 5b: Distinct repaired After-photo (high visual & dHash delta)
+    const { Jimp } = require("jimp");
+    const repairedImg = new Jimp({ width: 120, height: 120, color: 0x00FF00FF });
+    for (let y = 0; y < 120; y++) {
+      for (let x = 0; x < 120; x++) {
+        const idx = (y * 120 + x) * 4;
+        repairedImg.bitmap.data[idx] = (x * 2) % 256;
+        repairedImg.bitmap.data[idx + 1] = 200;
+        repairedImg.bitmap.data[idx + 2] = (y * 2) % 256;
+        repairedImg.bitmap.data[idx + 3] = 255;
+      }
+    }
+    const repairedJpegBuf = await repairedImg.getBuffer("image/jpeg");
+    const repairedJpegDataUrl = `data:image/jpeg;base64,${repairedJpegBuf.toString("base64")}`;
+
+    const resolveReq = new Request(`http://localhost:3000/api/complaints/${createdComplaintId}/status`, {
+      method: "PATCH",
+      headers: officerHeaders,
+      body: JSON.stringify({
+        status: "RESOLVED",
+        resolutionPhotoUrl: repairedJpegDataUrl,
+        officerLat: 17.4300, // Matching location within 80m tolerance
         officerLng: 78.4100,
         notes: "Filled pothole with hot asphalt mix, compacted surface, traffic restored"
       })
@@ -291,7 +336,7 @@ async function runE2EWorkflowTests() {
     const resolveData = await resolveRes.json();
     assert.strictEqual(resolveData.complaint.status, "RESOLVED");
     assert.ok(resolveData.geofence?.withinTolerance, "Officer GPS must be verified within tolerance");
-    console.log(`✅ Complaint ${createdComplaintId} marked RESOLVED with verified on-site GPS`);
+    console.log(`✅ Complaint ${createdComplaintId} marked RESOLVED with distinct after-photo & verified on-site GPS`);
 
     // -------------------------------------------------------------------------
     // Phase 6: Citizen Disputes Resolution (1st Dispute -> Returns to IN_PROGRESS)
@@ -325,7 +370,7 @@ async function runE2EWorkflowTests() {
       headers: officerHeaders,
       body: JSON.stringify({
         status: "RESOLVED",
-        resolutionPhotoUrl: validJpegDataUrl,
+        resolutionPhotoUrl: repairedJpegDataUrl,
         officerLat: 17.4300,
         officerLng: 78.4100,
         notes: "Re-rolled and leveled asphalt flush with kerb surface"

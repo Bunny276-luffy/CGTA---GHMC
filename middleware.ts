@@ -22,6 +22,7 @@ const PROTECTED_ROUTES: Record<string, string[]> = {
   "/officer": ["OFFICER"],
   "/admin": ["ADMIN", "DEPT_HEAD"],
   "/dept-head": ["DEPT_HEAD", "ADMIN"],
+  "/auditor": ["THIRD_PARTY_AUDITOR"],
 };
 
 // Login routes — role a signed-in user would expect on each of them. A user
@@ -33,6 +34,7 @@ const LOGIN_ROUTES: Record<string, string[]> = {
   "/officer/login": ["OFFICER"],
   "/admin/login": ["ADMIN"],
   "/dept-head/login": ["DEPT_HEAD", "ADMIN"],
+  "/auditor/login": ["THIRD_PARTY_AUDITOR"],
 };
 
 const PORTAL_FOR_LOGIN: Record<string, string> = {
@@ -41,6 +43,7 @@ const PORTAL_FOR_LOGIN: Record<string, string> = {
   "/officer/login": "/officer",
   "/admin/login": "/admin",
   "/dept-head/login": "/dept-head",
+  "/auditor/login": "/auditor",
 };
 
 // Redirect targets for each role domain
@@ -49,6 +52,7 @@ const LOGIN_REDIRECTS: Record<string, string> = {
   "/officer": "/officer/login",
   "/admin": "/admin/login",
   "/dept-head": "/dept-head/login",
+  "/auditor": "/auditor/login",
 };
 
 export async function middleware(request: NextRequest) {
@@ -104,20 +108,20 @@ export async function middleware(request: NextRequest) {
       const session = await resolveSession();
 
       if (!session) {
-        // No valid session — redirect to the appropriate login page
-        const loginUrl = LOGIN_REDIRECTS[routePrefix] || "/login";
+        // Redirect to unified login with explicit return target (never a dead 404)
         const url = request.nextUrl.clone();
-        url.pathname = loginUrl;
+        url.pathname = "/login";
+        url.searchParams.set("next", pathname);
         return NextResponse.redirect(url);
       }
 
       const userRole = session.role?.toUpperCase();
       if (!userRole || !allowedRoles.includes(userRole)) {
-        // Wrong role — redirect to the correct login for this route
-        const loginUrl = LOGIN_REDIRECTS[routePrefix] || "/login";
+        // Role mismatch — send to unified login with clear unauthorized notice + target
         const url = request.nextUrl.clone();
-        url.pathname = loginUrl;
+        url.pathname = "/login";
         url.searchParams.set("error", "unauthorized");
+        url.searchParams.set("next", pathname);
         return NextResponse.redirect(url);
       }
 
@@ -134,7 +138,12 @@ export const config = {
     "/officer/:path*",
     "/admin/:path*",
     "/dept-head/:path*",
+    "/auditor/:path*",
     "/login",
     "/register",
+    "/officer/login",
+    "/admin/login",
+    "/dept-head/login",
+    "/auditor/login",
   ],
 };

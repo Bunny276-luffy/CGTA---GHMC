@@ -5,7 +5,17 @@ const nextConfig = {
     // Prevent missing or uninstalled ESLint binary from breaking production builds
     ignoreDuringBuilds: true,
   },
-  serverExternalPackages: ['@xenova/transformers', 'jimp', 'tesseract.js'],
+  serverExternalPackages: ['@xenova/transformers', 'jimp', 'tesseract.js', 'better-sqlite3'],
+  outputFileTracingIncludes: {
+    '/api/**': [
+      './data/south-india-civic.db',
+      './data/boundaries/ghmc-boundary.json',
+      './config/ghmc-wards.json',
+      './config/south-india-municipalities.json',
+      './models/civic_forensics_model.json',
+      './models/calibration_report.json',
+    ],
+  },
   images: {
     remotePatterns: [
       {

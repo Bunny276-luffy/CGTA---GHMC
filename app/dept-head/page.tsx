@@ -17,6 +17,7 @@ import {
   Search
 } from "lucide-react";
 import { fetchSessionUser, logoutAndRedirect, StoredUser } from "../../lib/client-auth";
+import { CommandHeader } from "@/components/CommandHeader";
 
 interface SlaState {
   deadlineHours: number;
@@ -167,44 +168,16 @@ export default function DeptHeadDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
-
-      {/* Header */}
-      <header className="sticky top-0 z-30 bg-slate-900 text-white px-5 py-3 border-b border-slate-800 flex items-center justify-between gap-4 shadow-md">
-        <div className="flex items-center gap-3">
-          <div className="h-9 w-9 bg-blue-700 rounded-lg flex items-center justify-center font-bold text-white shadow-sm">
-            <ShieldCheck className="h-5 w-5" />
-          </div>
-          <div>
-            <span className="text-base font-bold tracking-tight block leading-tight">{t("depthead.title", lang)}</span>
-            <span className="text-[11px] text-slate-400 block font-normal">{currentUser?.name || "Department Head"} ({t("app.municipality", lang)})</span>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2">
-          {/* Language Selector */}
-          <div className="flex items-center gap-1 bg-slate-800 p-1 rounded-lg border border-slate-700 text-xs">
-            <Globe className="h-3.5 w-3.5 text-slate-400 ml-1" />
-            <select
-              value={lang}
-              onChange={(e) => setLang(e.target.value as SupportedLanguage)}
-              className="bg-transparent text-white text-xs font-semibold outline-none cursor-pointer py-1 pr-1"
-            >
-              <option value="en" className="bg-slate-900 text-white">English</option>
-              <option value="hi" className="bg-slate-900 text-white">हिंदी</option>
-              <option value="te" className="bg-slate-900 text-white">తెలుగు</option>
-            </select>
-          </div>
-
-          <button
-            onClick={logout}
-            className="p-2 rounded-lg bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 font-bold text-xs flex items-center gap-1 min-h-[44px]"
-            title={t("nav.logout", lang)}
-          >
-            <LogOut className="h-4 w-4" />
-          </button>
-        </div>
-      </header>
+    <div className="min-h-screen bg-[#0B0E14] text-slate-100 flex flex-col workstation-dark">
+      <CommandHeader />
+      <div className="border-b border-[#1E2633] bg-[#0B0E14] px-5 py-2.5 flex items-center justify-between gap-3">
+        <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-300">
+          Department Head Oversight · SLA &amp; Escalations
+        </span>
+        <span className="text-[11px] font-mono text-slate-500">
+          {currentUser?.name || "Department Head"}
+        </span>
+      </div>
 
       {/* Main Container */}
       <main className="flex-1 px-4 sm:px-6 py-6 max-w-7xl mx-auto w-full pb-20 space-y-6">

@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
+import fs from "fs";
+import path from "path";
 import { getRepository } from "../../../../lib/db";
 import { rateLimit, getClientIp } from "../../../../lib/rate-limit";
 import { tooManyRequests } from "../../../../lib/api-auth";
+import { getSouthIndiaOfficeSummary } from "../../../../lib/jurisdiction-config";
+import { redactForPublicFeed } from "../../../../lib/privacy-vault";
 
 /**
  * GET /api/public/stats
@@ -16,11 +20,28 @@ export async function GET(req: Request) {
 
   try {
     const repo = getRepository();
-    const [stats, categories, verification] = await Promise.all([
+    const [stats, categories, verification, allComplaints, chain] = await Promise.all([
       repo.getDashboardStats(),
       repo.getCategoryStats(),
-      repo.getVerificationStats()
+      repo.getVerificationStats(),
+      repo.getAllComplaints(),
+      repo.verifyAuditChain ? repo.verifyAuditChain() : Promise.resolve(null),
     ]);
+
+    const publicFeed = allComplaints.slice(0, 20).map((c) =>
+      redactForPublicFeed(c, null, c.ward_id || "SOUTH-IN", c.ward_name || c.municipality_name || "South India")
+    );
+
+    const southIndia = getSouthIndiaOfficeSummary();
+    let modelCalibration: any = null;
+    try {
+      const reportPath = path.join(process.cwd(), "models", "calibration_report.json");
+      if (fs.existsSync(reportPath)) {
+        modelCalibration = JSON.parse(fs.readFileSync(reportPath, "utf-8"));
+      }
+    } catch {
+      modelCalibration = null;
+    }
 
     return NextResponse.json({
       complaints: {
@@ -40,6 +61,10 @@ export async function GET(req: Request) {
         duplicatesFlagged: verification.duplicatesFlagged,
         manipulationFlagged: verification.manipulationFlagged
       },
+      auditChain: chain,
+      southIndia,
+      modelCalibration,
+      publicFeed,
       generatedAt: new Date().toISOString()
     });
   } catch (dbError: any) {

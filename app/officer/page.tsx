@@ -21,6 +21,7 @@ import {
   ChevronRight
 } from "lucide-react";
 import { fetchSessionUser, logoutAndRedirect, StoredUser } from "../../lib/client-auth";
+import { CommandHeader } from "@/components/CommandHeader";
 import { compressImage } from "../../lib/image-utils";
 
 interface Ticket {
@@ -263,47 +264,31 @@ export default function OfficerDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
-
-      {/* Header */}
-      <header className="sticky top-0 z-30 bg-slate-900 text-white px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-3 shadow-md">
+    <div className="min-h-screen bg-[#0B0E14] text-slate-100 flex flex-col workstation-dark">
+      <CommandHeader />
+      <div className="border-b border-[#1E2633] bg-[#0B0E14] px-4 py-2.5 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="h-9 w-9 bg-blue-700 rounded-lg flex items-center justify-center font-bold text-white shadow-sm">
-            <ShieldCheck className="h-5 w-5" />
-          </div>
-          <div>
-            <span className="text-base font-bold tracking-tight block leading-tight">{t("officer.title", lang)}</span>
-            <span className="text-[11px] text-slate-400 block font-normal">{currentUser?.name || "Field Officer"} ({(currentUser as any)?.department || "Operations"})</span>
-          </div>
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-300">
+            Ward Officer Field Workspace
+          </span>
+          {(currentUser as any)?.wardName && (
+            <span className="px-2 py-0.5 rounded bg-[#12161F] border border-[#1E2633] text-[10px] font-mono text-slate-300">
+              Scope: {(currentUser as any).wardName}
+            </span>
+          )}
+          {(currentUser as any)?.officeName && !(currentUser as any)?.wardName && (
+            <span className="px-2 py-0.5 rounded bg-[#12161F] border border-[#1E2633] text-[10px] font-mono text-slate-300">
+              Scope: {(currentUser as any).officeName}
+            </span>
+          )}
         </div>
-
-        <div className="flex items-center gap-2">
-          {/* Language Selector */}
-          <div className="flex items-center gap-1 bg-slate-800 p-1 rounded-lg border border-slate-700 text-xs">
-            <Globe className="h-3.5 w-3.5 text-slate-400 ml-1" />
-            <select
-              value={lang}
-              onChange={(e) => setLang(e.target.value as SupportedLanguage)}
-              className="bg-transparent text-white text-xs font-semibold outline-none cursor-pointer py-1 pr-1"
-            >
-              <option value="en" className="bg-slate-900 text-white">English</option>
-              <option value="hi" className="bg-slate-900 text-white">हिंदी</option>
-              <option value="te" className="bg-slate-900 text-white">తెలుగు</option>
-            </select>
-          </div>
-
-          <button
-            onClick={logout}
-            className="p-2 rounded-lg bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 font-bold text-xs flex items-center gap-1 min-h-[44px]"
-            title={t("nav.logout", lang)}
-          >
-            <LogOut className="h-4 w-4" />
-          </button>
-        </div>
-      </header>
+        <span className="text-[11px] font-mono text-slate-500 tabular-nums">
+          GPS: {officerLat ?? "--"}, {officerLng ?? "--"} · Limit &lt;=80m
+        </span>
+      </div>
 
       {/* Main Container */}
-      <main className="flex-1 px-4 py-5 max-w-5xl mx-auto w-full pb-20">
+      <main className="flex-1 px-4 sm:px-6 py-6 max-w-7xl mx-auto w-full pb-20">
 
         {actionError && (
           <div className="mb-4 p-3.5 rounded-lg bg-rose-50 border border-rose-300 flex items-center gap-2 text-xs text-rose-900 font-bold">
@@ -317,15 +302,15 @@ export default function OfficerDashboard() {
           {/* Left Column: Assigned Task Queue */}
           <div className="lg:col-span-5 space-y-4">
 
-            <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-slate-900">{t("officer.tasks", lang)} ({filteredTickets.length})</h2>
-              <div className="flex gap-1">
+            <div className="flex flex-col gap-2.5">
+              <h2 className="text-sm font-bold text-slate-100 uppercase tracking-wider font-mono">{t("officer.tasks", lang)} ({filteredTickets.length})</h2>
+              <div className="flex flex-wrap gap-1.5">
                 {(["ALL", "EMERGENCY", "IN_PROGRESS", "RESOLVED"] as const).map(f => (
                   <button
                     key={f}
                     onClick={() => setFilter(f)}
-                    className={`px-2.5 py-1.5 rounded-md text-[11px] font-bold uppercase transition-all min-h-[36px] ${
-                      filter === f ? "bg-blue-700 text-white" : "bg-slate-200 text-slate-700 hover:bg-slate-300"
+                    className={`px-2.5 py-1 rounded-md text-[10px] font-mono font-semibold uppercase transition-colors min-h-[32px] border ${
+                      filter === f ? "bg-indigo-600 text-white border-indigo-500" : "bg-[#12161F] border-[#1E2633] text-slate-400 hover:text-slate-200"
                     }`}
                   >
                     {f}

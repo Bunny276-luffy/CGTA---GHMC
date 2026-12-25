@@ -96,7 +96,15 @@ export async function POST(req: Request) {
         id: dbUser.id,
         email: dbUser.email,
         name: dbUser.name,
-        role: dbUser.role
+        role: dbUser.role,
+        phone: dbUser.phone ?? null,
+        staffId: dbUser.staff_id ?? null,
+        municipalityCode: dbUser.municipality_code ?? null,
+        wardId: dbUser.ward_id ?? null,
+        wardName: dbUser.ward_name ?? null,
+        officeId: dbUser.office_id ?? null,
+        officeName: dbUser.office_name ?? null,
+        defaultAnonymous: Boolean(dbUser.default_anonymous),
       };
 
       await repo.createAuditLog({

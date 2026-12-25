@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { getRepository } from "../../../../lib/db";
 import { runVerificationPipeline, matchCachedVerification } from "../../../../lib/verification-engine";
 import { getDepartmentForCategory, evaluateSla } from "../../../../lib/config";
+import { resolveLocationToJurisdiction } from "../../../../lib/jurisdiction-config";
+import { derivePseudonym } from "../../../../lib/privacy-vault";
 import { requireAuth, tooManyRequests } from "../../../../lib/api-auth";
 import { rateLimit, getClientIp } from "../../../../lib/rate-limit";
 import {
@@ -125,6 +127,20 @@ export async function POST(req: Request) {
 
     const routedDepartment = getDepartmentForCategory(category);
     const sla = evaluateSla(new Date(), severity);
+    const jurisdiction = resolveLocationToJurisdiction(latitude, longitude);
+    const intakeChannel = typeof body.intakeChannel === "string" && ["WEB_APP", "KEYPAD_SMS", "WHATSAPP", "VOICE_SOS"].includes(body.intakeChannel)
+      ? body.intakeChannel
+      : "WEB_APP";
+
+    let whistleblowerPseudonym: string | undefined;
+    if (anonymous) {
+      try {
+        const pseudo = await derivePseudonym(createdById);
+        whistleblowerPseudonym = pseudo.pseudonym;
+      } catch {
+        whistleblowerPseudonym = `WB-ANON-${Date.now().toString(36).toUpperCase()}`;
+      }
+    }
 
     const duplicateDetected = verificationResult.isDuplicate;
     const duplicateParentId = verificationResult.duplicateLinkedId;
@@ -143,12 +159,22 @@ export async function POST(req: Request) {
           category,
           latitude,
           longitude,
-          address: address || "Geocoded address",
+          address: address || (jurisdiction.ward ? `GHMC Ward ${jurisdiction.ward.name} (${jurisdiction.ward.zone})` : jurisdiction.municipalityName),
           severity: priorityPredicted,
           anonymous,
+          whistleblower_pseudonym: whistleblowerPseudonym,
+          intake_channel: intakeChannel,
+          state_code: jurisdiction.stateCode,
+          municipality_name: jurisdiction.municipalityName,
+          zone_id: jurisdiction.ward?.zoneId,
+          circle_id: jurisdiction.ward?.circleId,
+          ward_id: jurisdiction.ward?.id,
+          ward_name: jurisdiction.ward?.name,
+          nearest_office_name: jurisdiction.nearestMinorOffice?.name || jurisdiction.nearestOffice?.name,
+          parent_office_name: jurisdiction.nearestMajorOffice?.name,
           before_photo_url: photoDataUrl ?? undefined,
           created_by_id: createdById,
-          status: (trustScore >= 60.0 && verificationResult.duplicateType !== "UNAVAILABLE") ? "SUBMITTED" : "TPA_REVIEW"
+          status: (trustScore >= 60.0 && verificationResult.duplicateType !== "UNAVAILABLE" && !verificationResult.isDuplicate && !verificationResult.manipulationDetected) ? "SUBMITTED" : "TPA_REVIEW"
         }
       );
 
@@ -198,6 +224,17 @@ export async function POST(req: Request) {
         status: complaintStatus || ((trustScore >= 60.0 && verificationResult.duplicateType !== "UNAVAILABLE") ? "SUBMITTED" : "TPA_REVIEW"),
         trustScore,
         suggestedDepartment: routedDepartment ? routedDepartment.name : null,
+        jurisdiction: {
+          stateCode: jurisdiction.stateCode,
+          state: jurisdiction.state,
+          municipalityName: jurisdiction.municipalityName,
+          insideHyderabad: jurisdiction.insideHyderabad,
+          ward: jurisdiction.ward || null,
+          nearestMinorOffice: jurisdiction.nearestMinorOffice || null,
+          nearestMajorOffice: jurisdiction.nearestMajorOffice || null,
+        },
+        anonymous,
+        whistleblowerPseudonym: whistleblowerPseudonym || null,
         sla,
         verificationResult,
         explainableReport

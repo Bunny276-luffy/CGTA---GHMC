@@ -5,7 +5,7 @@
  * before they reach the database or the AI verification pipeline.
  */
 
-export const VALID_ROLES = ["CITIZEN", "OFFICER", "ADMIN", "DEPT_HEAD"] as const;
+export const VALID_ROLES = ["CITIZEN", "OFFICER", "ADMIN", "DEPT_HEAD", "THIRD_PARTY_AUDITOR"] as const;
 export const VALID_SEVERITIES = ["STANDARD", "HIGH", "EMERGENCY"] as const;
 export const VALID_STATUSES = [
   "SUBMITTED",

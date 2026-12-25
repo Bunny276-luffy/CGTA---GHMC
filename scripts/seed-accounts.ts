@@ -30,7 +30,8 @@ export interface SeedAccountDefinition {
   defaultEmail: string;
   emailEnvVar: string;
   passwordEnvVar: string;
-  role: "OFFICER" | "DEPT_HEAD" | "ADMIN";
+  role: "OFFICER" | "DEPT_HEAD" | "ADMIN" | "THIRD_PARTY_AUDITOR";
+  optional?: boolean;
 }
 
 export const SEED_ACCOUNT_DEFINITIONS: readonly SeedAccountDefinition[] = [
@@ -54,6 +55,14 @@ export const SEED_ACCOUNT_DEFINITIONS: readonly SeedAccountDefinition[] = [
     emailEnvVar: "SEED_ADMIN_EMAIL",
     passwordEnvVar: "SEED_ADMIN_PASSWORD",
     role: "ADMIN"
+  },
+  {
+    name: "Third-Party Auditor",
+    defaultEmail: "auditor@civictrust.local",
+    emailEnvVar: "SEED_AUDITOR_EMAIL",
+    passwordEnvVar: "SEED_AUDITOR_PASSWORD",
+    role: "THIRD_PARTY_AUDITOR",
+    optional: true
   }
 ];
 
@@ -61,7 +70,7 @@ export interface ValidatedSeedAccount {
   name: string;
   email: string;
   password: string;
-  role: "OFFICER" | "DEPT_HEAD" | "ADMIN";
+  role: "OFFICER" | "DEPT_HEAD" | "ADMIN" | "THIRD_PARTY_AUDITOR";
   passwordEnvVar: string;
 }
 
@@ -80,7 +89,9 @@ export function validateSeedAccounts(
   for (const def of definitions) {
     const rawPassword = env[def.passwordEnvVar];
     if (typeof rawPassword !== "string" || rawPassword.trim().length === 0) {
-      missingVars.push(def.passwordEnvVar);
+      if (!def.optional) {
+        missingVars.push(def.passwordEnvVar);
+      }
       continue;
     }
 

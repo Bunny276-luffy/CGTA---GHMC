@@ -1,0 +1,5017 @@
+{
+  "source_pbf": "F:\\EVAKUATOR_SOUTH_INDIA_DATA\\osm\\southern-zone-latest.osm.pbf",
+  "raw_artifacts_dir": "F:\\CIVICTRUST_SOUTH_INDIA_DATA",
+  "sqlite_db": "data/south-india-civic.db",
+  "generated_at": "2026-12-25T07:07:40.667417+00:00",
+  "states": [
+    "Telangana",
+    "Andhra Pradesh",
+    "Karnataka",
+    "Tamil Nadu",
+    "Kerala",
+    "Puducherry"
+  ],
+  "total_offices": 14241,
+  "total_major_offices": 1345,
+  "total_minor_offices": 12896,
+  "total_gazetteer_places": 19562,
+  "by_classification": {
+    "municipal_sub_office": 5975,
+    "district_collectorate": 126,
+    "ward_office": 344,
+    "town_panchayat": 1825,
+    "discom_division": 738,
+    "water_board_division": 204,
+    "zonal_office": 38,
+    "municipal_corporation_hq": 171,
+    "village_secretariat": 4379,
+    "engineering_depot": 322,
+    "circle_office": 68,
+    "sanitation_ward": 51
+  },
+  "by_state": {
+    "TS": {
+      "state_code": "TS",
+      "state": "Telangana",
+      "total_offices": 568,
+      "major_offices": 59,
+      "minor_offices": 509,
+      "by_classification": {
+        "municipal_sub_office": 262,
+        "village_secretariat": 56,
+        "ward_office": 147,
+        "town_panchayat": 40,
+        "engineering_depot": 4,
+        "discom_division": 10,
+        "district_collectorate": 8,
+        "municipal_corporation_hq": 13,
+        "water_board_division": 21,
+        "circle_office": 7
+      },
+      "major_hubs": [
+        {
+          "id": "node_4367897089",
+          "name": "Electric Sub station",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.416391,
+          "longitude": 78.575951
+        },
+        {
+          "id": "node_4417156089",
+          "name": "District collectorate",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": "Khammam",
+          "pincode": null,
+          "latitude": 17.248313,
+          "longitude": 80.153126
+        },
+        {
+          "id": "node_5412074445",
+          "name": "Zilla Parishad",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.996329,
+          "longitude": 79.552939
+        },
+        {
+          "id": "node_5617107021",
+          "name": "Municipal corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 18.432742,
+          "longitude": 79.131135
+        },
+        {
+          "id": "node_5795180952",
+          "name": "KMC",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": "hyderabad",
+          "pincode": "500081",
+          "latitude": 17.443265,
+          "longitude": 78.372802
+        },
+        {
+          "id": "node_6263697385",
+          "name": "Eseva / Electricity office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.407212,
+          "longitude": 78.554667
+        },
+        {
+          "id": "node_6372434067",
+          "name": "Nizamabad Municipal Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": "Nizamabad",
+          "pincode": null,
+          "latitude": 18.676104,
+          "longitude": 78.107717
+        },
+        {
+          "id": "node_6516460087",
+          "name": "Collectorate and magistrate office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.515284,
+          "longitude": 78.6531
+        },
+        {
+          "id": "node_6652615387",
+          "name": "Commissioner of Printing, Stationary and Store Purchases",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.366748,
+          "longitude": 78.502188
+        },
+        {
+          "id": "node_6739999416",
+          "name": "Rural Water Supply & Sanitatio Dept",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.748592,
+          "longitude": 77.990427
+        },
+        {
+          "id": "node_6840090774",
+          "name": "Tahsil Office,Thimmajipet",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.666616,
+          "longitude": 78.194664
+        },
+        {
+          "id": "node_7021303673",
+          "name": "Greater Hyderabad Municipal Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.437686,
+          "longitude": 78.398278
+        },
+        {
+          "id": "node_7346760793",
+          "name": "Tahsil Office Rajendar Nagar",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.316435,
+          "longitude": 78.404887
+        },
+        {
+          "id": "node_7465600211",
+          "name": "RDO office",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.725464,
+          "longitude": 79.17183
+        },
+        {
+          "id": "node_7542824533",
+          "name": "Misri Gunj Water Filter",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.35421,
+          "longitude": 78.463032
+        },
+        {
+          "id": "node_8050073203",
+          "name": "TSSPDCL",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.363891,
+          "longitude": 78.502421
+        },
+        {
+          "id": "node_8389412038",
+          "name": "TSSPDCL",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Hyderabad",
+          "pincode": "500037",
+          "latitude": 17.481664,
+          "longitude": 78.443461
+        },
+        {
+          "id": "node_8460667203",
+          "name": "33 KV Sub-Station Sagroli",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 18.685873,
+          "longitude": 77.73537
+        },
+        {
+          "id": "node_9625731593",
+          "name": "sub-station korutla",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 18.829337,
+          "longitude": 78.717199
+        },
+        {
+          "id": "node_9909300272",
+          "name": "district collector office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.992881,
+          "longitude": 79.542283
+        },
+        {
+          "id": "node_10809877980",
+          "name": "Tahsil Office",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": "chowderguda",
+          "pincode": "509207",
+          "latitude": 17.087241,
+          "longitude": 77.993904
+        },
+        {
+          "id": "node_11986536169",
+          "name": "Municipal Corporation Of Madhira",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.922158,
+          "longitude": 80.363454
+        },
+        {
+          "id": "node_12207951809",
+          "name": "Office Of The District Collector",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": "Mahabubnagar",
+          "pincode": "509001",
+          "latitude": 16.720835,
+          "longitude": 78.021546
+        },
+        {
+          "id": "node_13146401052",
+          "name": "City Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.91396,
+          "longitude": 77.516048
+        },
+        {
+          "id": "node_13146401054",
+          "name": "District Commissioner's Office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.913716,
+          "longitude": 77.516905
+        },
+        {
+          "id": "node_13337441639",
+          "name": "Tahsildar and Taluk Magistrate Office Bidar",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.913497,
+          "longitude": 77.519071
+        },
+        {
+          "id": "way_79584067",
+          "name": "TS Transco",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.414617,
+          "longitude": 78.457898
+        },
+        {
+          "id": "way_89583435",
+          "name": "Greater Hyderabad Municipal Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.407759,
+          "longitude": 78.475544
+        },
+        {
+          "id": "way_129529484",
+          "name": "Hyderabad Water Board",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.499771,
+          "longitude": 78.378538
+        },
+        {
+          "id": "way_236036933",
+          "name": "Greater Hyderabad Municipal Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.407836,
+          "longitude": 78.475606
+        },
+        {
+          "id": "way_253463262",
+          "name": "Andhra Pradesh State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.401715,
+          "longitude": 78.562033
+        },
+        {
+          "id": "way_265414562",
+          "name": "GHMC Garbage",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": "Hyderabad",
+          "pincode": null,
+          "latitude": 17.414099,
+          "longitude": 78.479756
+        },
+        {
+          "id": "way_283105595",
+          "name": "Office Of The District Collector",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": "Mahabubnagar",
+          "pincode": "509001",
+          "latitude": 16.750027,
+          "longitude": 77.995138
+        },
+        {
+          "id": "way_331633868",
+          "name": "electricity office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.477228,
+          "longitude": 78.564319
+        },
+        {
+          "id": "way_357680200",
+          "name": "Greater Hyderabad Municipal Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": "500039",
+          "latitude": 17.402681,
+          "longitude": 78.559832
+        },
+        {
+          "id": "way_557829508",
+          "name": "HMWSSB (Sahebnagar Reservoir Campus)",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.317098,
+          "longitude": 78.557638
+        },
+        {
+          "id": "way_557829509",
+          "name": "HMWSSB - Green Tank",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.323454,
+          "longitude": 78.563517
+        },
+        {
+          "id": "way_557829510",
+          "name": "HMWSSB - Red Tank",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.328617,
+          "longitude": 78.569116
+        },
+        {
+          "id": "way_557829512",
+          "name": "HMWSSB - Raithu Bazar",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.331347,
+          "longitude": 78.575135
+        },
+        {
+          "id": "way_557829513",
+          "name": "HMWSSB - Autonagar",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.338325,
+          "longitude": 78.57813
+        },
+        {
+          "id": "way_557829514",
+          "name": "HMWSSB - Sowbhagyapuram",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.372655,
+          "longitude": 78.548866
+        },
+        {
+          "id": "way_557829515",
+          "name": "HMWSSB - Sowbhagyapuram",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.372474,
+          "longitude": 78.54965
+        },
+        {
+          "id": "way_557831976",
+          "name": "HMWSSB - Gurramguda",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.302449,
+          "longitude": 78.570288
+        },
+        {
+          "id": "way_557831978",
+          "name": "HMWSSB - Battle Gutta",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.3023,
+          "longitude": 78.524855
+        },
+        {
+          "id": "way_557831979",
+          "name": "HMWSSB - Nadergul",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.269625,
+          "longitude": 78.544849
+        },
+        {
+          "id": "way_557831980",
+          "name": "HMWSSB - Balapur",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.305666,
+          "longitude": 78.503994
+        },
+        {
+          "id": "way_557831981",
+          "name": "HMWSSB - Kurmalguda",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.264375,
+          "longitude": 78.520045
+        },
+        {
+          "id": "way_557846524",
+          "name": "HMWSSB - Adibhatla",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.246035,
+          "longitude": 78.539961
+        },
+        {
+          "id": "way_568056788",
+          "name": "Municipal Corporation, Jagtial",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": "Jagtial",
+          "pincode": "505327",
+          "latitude": 18.797679,
+          "longitude": 78.920357
+        },
+        {
+          "id": "way_568056797",
+          "name": "District Collector Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 18.774672,
+          "longitude": 78.91192
+        },
+        {
+          "id": "way_587634333",
+          "name": "RDO Office",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 18.796532,
+          "longitude": 78.920159
+        },
+        {
+          "id": "way_670029319",
+          "name": "HMWSSB",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.283129,
+          "longitude": 78.532476
+        },
+        {
+          "id": "way_671598356",
+          "name": "HMWSSB-Badangpet",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.301049,
+          "longitude": 78.524492
+        },
+        {
+          "id": "way_758936811",
+          "name": "water supply office",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.60893,
+          "longitude": 79.299798
+        },
+        {
+          "id": "way_1018448398",
+          "name": "HMWSSB",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.542271,
+          "longitude": 78.394266
+        },
+        {
+          "id": "way_1026127575",
+          "name": "HMWSSB",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.578882,
+          "longitude": 78.428461
+        },
+        {
+          "id": "way_1082255038",
+          "name": "RDO Office",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.851971,
+          "longitude": 79.373347
+        },
+        {
+          "id": "way_1083195043",
+          "name": "T.S Transco",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.580736,
+          "longitude": 79.314438
+        },
+        {
+          "id": "way_1133259320",
+          "name": "Nirmal Collectorate",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 19.105093,
+          "longitude": 78.361431
+        }
+      ]
+    },
+    "AP": {
+      "state_code": "AP",
+      "state": "Andhra Pradesh",
+      "total_offices": 510,
+      "major_offices": 57,
+      "minor_offices": 453,
+      "by_classification": {
+        "municipal_sub_office": 284,
+        "town_panchayat": 59,
+        "village_secretariat": 97,
+        "water_board_division": 1,
+        "municipal_corporation_hq": 16,
+        "discom_division": 12,
+        "district_collectorate": 22,
+        "sanitation_ward": 3,
+        "engineering_depot": 6,
+        "circle_office": 4,
+        "ward_office": 4,
+        "zonal_office": 2
+      },
+      "major_hubs": [
+        {
+          "id": "node_4594104620",
+          "name": "Mineral water supply(sri krishna)",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.358318,
+          "longitude": 80.531475
+        },
+        {
+          "id": "node_5129313814",
+          "name": "Andhra Pradesh Secretariat",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.513824,
+          "longitude": 80.514277
+        },
+        {
+          "id": "node_6629410100",
+          "name": "GVMC community hall",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.710089,
+          "longitude": 83.313889
+        },
+        {
+          "id": "node_6895753239",
+          "name": "Electrical Substation",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 15.987559,
+          "longitude": 80.268606
+        },
+        {
+          "id": "node_6950562637",
+          "name": "HOUSING CORPORATION OFFICE",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.323045,
+          "longitude": 80.958319
+        },
+        {
+          "id": "node_6954055839",
+          "name": "Collectorate",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 15.817764,
+          "longitude": 78.041804
+        },
+        {
+          "id": "node_9237007005",
+          "name": "Revuru Substation",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": "524303",
+          "latitude": 14.589279,
+          "longitude": 79.505585
+        },
+        {
+          "id": "node_10171010685",
+          "name": "Old Collector Office kadapa",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 14.477169,
+          "longitude": 78.822415
+        },
+        {
+          "id": "node_10892867518",
+          "name": "Andhra Pradesh electricity board substation",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Visakhapatnam, Andhra Pradesh",
+          "pincode": "531173",
+          "latitude": 17.809905,
+          "longitude": 83.205213
+        },
+        {
+          "id": "node_11445889619",
+          "name": "Collector office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 18.272062,
+          "longitude": 83.904399
+        },
+        {
+          "id": "node_11445889623",
+          "name": "New Collectorate Complex, Srikakulam",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 18.272053,
+          "longitude": 83.905607
+        },
+        {
+          "id": "node_11470174964",
+          "name": "Boddapadu power substation",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 18.784131,
+          "longitude": 84.460485
+        },
+        {
+          "id": "node_11479388926",
+          "name": "APCPDCL Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.505292,
+          "longitude": 80.660161
+        },
+        {
+          "id": "node_11583276219",
+          "name": "Directorate of Animal Husbandry",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.502819,
+          "longitude": 80.638444
+        },
+        {
+          "id": "node_11594073408",
+          "name": "Directorate of Economics and Statistics, Andhra Pradesh",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.547445,
+          "longitude": 80.581755
+        },
+        {
+          "id": "node_11594073411",
+          "name": "Office Of The Commissioner Of Health And Family Welfare",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.547291,
+          "longitude": 80.582016
+        },
+        {
+          "id": "node_11694014038",
+          "name": "Tahsildar",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 15.826059,
+          "longitude": 80.185889
+        },
+        {
+          "id": "node_12157645998",
+          "name": "Collectorate and District Magistrate NTR District",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.507578,
+          "longitude": 80.628646
+        },
+        {
+          "id": "node_12174205250",
+          "name": "APCPDCL Electricity revenue office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.183718,
+          "longitude": 81.124225
+        },
+        {
+          "id": "node_12495157589",
+          "name": "Collector office , Kakinada",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.960129,
+          "longitude": 82.226271
+        },
+        {
+          "id": "node_12582295057",
+          "name": "District Collector's Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.612728,
+          "longitude": 79.457688
+        },
+        {
+          "id": "node_12836704942",
+          "name": "Tahsildar",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.792199,
+          "longitude": 83.127832
+        },
+        {
+          "id": "node_13065294842",
+          "name": "Tahsildar Office",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.887713,
+          "longitude": 83.450826
+        },
+        {
+          "id": "node_13088369741",
+          "name": "Vijayawada Municipal Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.511097,
+          "longitude": 80.611191
+        },
+        {
+          "id": "node_13188000083",
+          "name": "Guntur District and SC Corporation Office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.294075,
+          "longitude": 80.431671
+        },
+        {
+          "id": "node_13314245122",
+          "name": "GVMC Anganwadi Center",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.698937,
+          "longitude": 83.300816
+        },
+        {
+          "id": "node_13429892347",
+          "name": "Office of The Principal Commissioner Of Income Tax - 1",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.716201,
+          "longitude": 83.300508
+        },
+        {
+          "id": "node_13436982224",
+          "name": "Nagalapuram,Secretariat",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.387512,
+          "longitude": 79.794881
+        },
+        {
+          "id": "node_13800470066",
+          "name": "GVMC Function Hall",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.726816,
+          "longitude": 83.300218
+        },
+        {
+          "id": "node_13953436832",
+          "name": "Sub Collector Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.665629,
+          "longitude": 82.612562
+        },
+        {
+          "id": "node_14047183702",
+          "name": "Tahsildar Office",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.825682,
+          "longitude": 82.939254
+        },
+        {
+          "id": "node_14182458174",
+          "name": "Collector Office Junction",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.708286,
+          "longitude": 83.307993
+        },
+        {
+          "id": "node_14331503048",
+          "name": "GVMC Community Building",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.734726,
+          "longitude": 83.282878
+        },
+        {
+          "id": "way_265187248",
+          "name": "Zilla Parishad",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": "Kurnool",
+          "pincode": "518001",
+          "latitude": 15.828665,
+          "longitude": 78.039772
+        },
+        {
+          "id": "way_303463043",
+          "name": "Chittoor New Collectorate Complex",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.182923,
+          "longitude": 79.095986
+        },
+        {
+          "id": "way_331621860",
+          "name": "Vizianagaram Municipal Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 18.116421,
+          "longitude": 83.410282
+        },
+        {
+          "id": "way_396351074",
+          "name": "Collectorate Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 15.498711,
+          "longitude": 80.049966
+        },
+        {
+          "id": "way_397928338",
+          "name": "APSPDCL(VIDYUT BHAVAN)",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 15.490821,
+          "longitude": 80.049125
+        },
+        {
+          "id": "way_402899192",
+          "name": "Greater Visakhapatnam Municipal Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.722721,
+          "longitude": 83.308513
+        },
+        {
+          "id": "way_514451066",
+          "name": "Krishna District Collector Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": "Machilipatnam",
+          "pincode": "521001",
+          "latitude": 16.194415,
+          "longitude": 81.149003
+        },
+        {
+          "id": "way_521435959",
+          "name": "district collector office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.710936,
+          "longitude": 81.089212
+        },
+        {
+          "id": "way_548716918",
+          "name": "Electricity sub station",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "magavaram",
+          "pincode": "531126",
+          "latitude": 17.341124,
+          "longitude": 82.603371
+        },
+        {
+          "id": "way_659498636",
+          "name": "Kurnool Municipal Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": "Kurnool",
+          "pincode": "518004",
+          "latitude": 15.836766,
+          "longitude": 78.040692
+        },
+        {
+          "id": "way_680553855",
+          "name": "District Collector office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": "eluru",
+          "pincode": "534001",
+          "latitude": 16.71245,
+          "longitude": 81.090054
+        },
+        {
+          "id": "way_743376940",
+          "name": "Zilla Parishad Karyalayamu",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 15.82857,
+          "longitude": 78.040346
+        },
+        {
+          "id": "way_745351682",
+          "name": "Zonal Office Bheemunpatnam",
+          "tier": "MAJOR",
+          "classification": "zonal_office",
+          "city": "bheemunipatnam",
+          "pincode": "531163",
+          "latitude": 17.893177,
+          "longitude": 83.453703
+        },
+        {
+          "id": "way_824648233",
+          "name": "Collectorate",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 14.455052,
+          "longitude": 78.828743
+        },
+        {
+          "id": "way_871042227",
+          "name": "33/11 KV ELECTRICAL SUBSTATION",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 18.452303,
+          "longitude": 83.643518
+        },
+        {
+          "id": "way_877920011",
+          "name": "Zilla Parishad Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 18.285551,
+          "longitude": 83.89605
+        },
+        {
+          "id": "way_1111726921",
+          "name": "Old Collector office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 14.477132,
+          "longitude": 78.822418
+        },
+        {
+          "id": "way_1249184634",
+          "name": "APEPDCL",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.723328,
+          "longitude": 83.308329
+        },
+        {
+          "id": "way_1413545198",
+          "name": "GVMC Zonal Office - II",
+          "tier": "MAJOR",
+          "classification": "zonal_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.819644,
+          "longitude": 83.356885
+        },
+        {
+          "id": "way_1433556864",
+          "name": "Collector Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 18.117934,
+          "longitude": 83.387446
+        },
+        {
+          "id": "way_1451725176",
+          "name": "APEPDCL 33/11KV Hybrid Substation",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.696354,
+          "longitude": 83.297995
+        },
+        {
+          "id": "way_1460247256",
+          "name": "Collector Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": "machilipatnam",
+          "pincode": "521001",
+          "latitude": 16.19227,
+          "longitude": 81.153095
+        },
+        {
+          "id": "way_1462395773",
+          "name": "Collector office Rayachoti Annamayya District",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 14.089133,
+          "longitude": 78.753961
+        },
+        {
+          "id": "way_1509782640",
+          "name": "APEPDCL Corporate Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.73845,
+          "longitude": 83.308197
+        }
+      ]
+    },
+    "KA": {
+      "state_code": "KA",
+      "state": "Karnataka",
+      "total_offices": 789,
+      "major_offices": 116,
+      "minor_offices": 673,
+      "by_classification": {
+        "discom_division": 49,
+        "water_board_division": 19,
+        "municipal_sub_office": 461,
+        "village_secretariat": 54,
+        "town_panchayat": 98,
+        "municipal_corporation_hq": 33,
+        "circle_office": 6,
+        "engineering_depot": 21,
+        "sanitation_ward": 28,
+        "ward_office": 11,
+        "district_collectorate": 7,
+        "zonal_office": 2
+      },
+      "major_hubs": [
+        {
+          "id": "node_307416930",
+          "name": "BESCOM Bill Counter",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.9323,
+          "longitude": 77.583357
+        },
+        {
+          "id": "node_312600161",
+          "name": "BWSSB Office",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.961225,
+          "longitude": 77.638419
+        },
+        {
+          "id": "node_663484943",
+          "name": "BESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.975675,
+          "longitude": 77.588106
+        },
+        {
+          "id": "node_922417989",
+          "name": "MESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.764765,
+          "longitude": 75.103801
+        },
+        {
+          "id": "node_1734986687",
+          "name": "BESCOM Office, S6 Sub-Division",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.907279,
+          "longitude": 77.577704
+        },
+        {
+          "id": "node_1907931957",
+          "name": "Shimoga Water Supply Board",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.9135,
+          "longitude": 75.56465
+        },
+        {
+          "id": "node_1969452938",
+          "name": "KMC Food Court",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.353209,
+          "longitude": 74.785903
+        },
+        {
+          "id": "node_2023144377",
+          "name": "BESCOM S12",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.885698,
+          "longitude": 77.57938
+        },
+        {
+          "id": "node_2460055823",
+          "name": "Asst. Commissioner's Office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.179794,
+          "longitude": 77.284232
+        },
+        {
+          "id": "node_2460070395",
+          "name": "GESCOM AEE Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.178488,
+          "longitude": 77.280241
+        },
+        {
+          "id": "node_2463061266",
+          "name": "Special Tahsildar Office",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.954845,
+          "longitude": 78.274663
+        },
+        {
+          "id": "node_2482233292",
+          "name": "GESCOM office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.751903,
+          "longitude": 77.135627
+        },
+        {
+          "id": "node_2902373415",
+          "name": "Directorate of General Mines Safety",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.955296,
+          "longitude": 78.251857
+        },
+        {
+          "id": "node_3004882608",
+          "name": "BESCOM Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": "560011",
+          "latitude": 12.92967,
+          "longitude": 77.58844
+        },
+        {
+          "id": "node_3016090359",
+          "name": "BWSSB Payment Kiosk",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.916446,
+          "longitude": 77.607259
+        },
+        {
+          "id": "node_3016090360",
+          "name": "BWSSB Payment Kiosk",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.927785,
+          "longitude": 77.621218
+        },
+        {
+          "id": "node_3237638932",
+          "name": "BBMP Commissioner's Office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.9659,
+          "longitude": 77.587698
+        },
+        {
+          "id": "node_3808141556",
+          "name": "Army Recruiting Zone Headquarters",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.97362,
+          "longitude": 77.611689
+        },
+        {
+          "id": "node_3933485863",
+          "name": "BWSSB",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.005357,
+          "longitude": 77.571106
+        },
+        {
+          "id": "node_3937163457",
+          "name": "BESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.002973,
+          "longitude": 77.619642
+        },
+        {
+          "id": "node_4236988291",
+          "name": "BESCOM Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.005455,
+          "longitude": 77.686454
+        },
+        {
+          "id": "node_4424583696",
+          "name": "Assistant Commissioner  office Gadag",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 15.422525,
+          "longitude": 75.624526
+        },
+        {
+          "id": "node_4444981629",
+          "name": "BESCOM Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Bangalore",
+          "pincode": "560085",
+          "latitude": 12.926232,
+          "longitude": 77.547994
+        },
+        {
+          "id": "node_4570012590",
+          "name": "Unit no:8 CSD-3 GESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.334658,
+          "longitude": 76.851303
+        },
+        {
+          "id": "node_4570124389",
+          "name": "CSD-1 GESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.339153,
+          "longitude": 76.836636
+        },
+        {
+          "id": "node_4570124390",
+          "name": "GESCOM vigilance AEE office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.329805,
+          "longitude": 76.818652
+        },
+        {
+          "id": "node_4629194962",
+          "name": "DC Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.30928,
+          "longitude": 76.64085
+        },
+        {
+          "id": "node_5313657422",
+          "name": "Deputy Commissioner Residence",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.827979,
+          "longitude": 75.719453
+        },
+        {
+          "id": "node_5685588122",
+          "name": "BESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.063946,
+          "longitude": 77.583223
+        },
+        {
+          "id": "node_5915887974",
+          "name": "BESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.926957,
+          "longitude": 77.633068
+        },
+        {
+          "id": "node_5964485848",
+          "name": "Yelahanka BESCOM Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.095647,
+          "longitude": 77.59422
+        },
+        {
+          "id": "node_6291128548",
+          "name": "Income Tax Commissioner's Office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": "Davanagere",
+          "pincode": "577004",
+          "latitude": 14.449885,
+          "longitude": 75.920515
+        },
+        {
+          "id": "node_6853738233",
+          "name": "Karnataka Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 15.849584,
+          "longitude": 74.508149
+        },
+        {
+          "id": "node_7257189840",
+          "name": "Office of the GST Commissioner",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.020089,
+          "longitude": 77.584444
+        },
+        {
+          "id": "node_7276500323",
+          "name": "Directorate of Tribal Welfare Department",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.984192,
+          "longitude": 77.581598
+        },
+        {
+          "id": "node_7904823219",
+          "name": "MESCOM Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.996778,
+          "longitude": 74.815719
+        },
+        {
+          "id": "node_8442182856",
+          "name": "BESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.997825,
+          "longitude": 77.540464
+        },
+        {
+          "id": "node_10278052848",
+          "name": "BESCOM Electricity Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.802295,
+          "longitude": 77.703886
+        },
+        {
+          "id": "node_11146403928",
+          "name": "Karnataka Water Board",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.014435,
+          "longitude": 76.106255
+        },
+        {
+          "id": "node_11876243172",
+          "name": "Tahsildar Office",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.337896,
+          "longitude": 76.837805
+        },
+        {
+          "id": "node_11878669091",
+          "name": "Zone 51 Water Adventures",
+          "tier": "MAJOR",
+          "classification": "zonal_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.299596,
+          "longitude": 74.719712
+        },
+        {
+          "id": "node_11956368164",
+          "name": "Bangalore Water Supply and Sewage Board (BWSSB)",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": "Bengaluru",
+          "pincode": "560076",
+          "latitude": 12.890247,
+          "longitude": 77.604905
+        },
+        {
+          "id": "node_12053313122",
+          "name": "Central City Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.974117,
+          "longitude": 77.609927
+        },
+        {
+          "id": "node_12138994482",
+          "name": "Commissioner of Treasuries",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.982096,
+          "longitude": 77.58654
+        },
+        {
+          "id": "node_12171184803",
+          "name": "Davanagere City Municipa Corporation Zone - 1 Offices",
+          "tier": "MAJOR",
+          "classification": "zonal_office",
+          "city": "Davanagere",
+          "pincode": "577006",
+          "latitude": 14.482362,
+          "longitude": 75.909542
+        },
+        {
+          "id": "node_12425957514",
+          "name": "BESCOM O&M",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.973805,
+          "longitude": 77.60903
+        },
+        {
+          "id": "node_12426224526",
+          "name": "BESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.003821,
+          "longitude": 77.568917
+        },
+        {
+          "id": "node_12526145718",
+          "name": "Office of the Commissioner of Central Tax",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": "Bengaluru",
+          "pincode": "560085",
+          "latitude": 12.923818,
+          "longitude": 77.552982
+        },
+        {
+          "id": "node_12769507792",
+          "name": "BWSSB Office",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.998357,
+          "longitude": 77.677005
+        },
+        {
+          "id": "node_12993737201",
+          "name": "Whitefield BESCOM Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.983305,
+          "longitude": 77.751967
+        },
+        {
+          "id": "node_13088655554",
+          "name": "BESCOM Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.937792,
+          "longitude": 77.747613
+        },
+        {
+          "id": "node_13337439271",
+          "name": "Office of Assistant Executive Engineer GESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.915285,
+          "longitude": 77.509648
+        },
+        {
+          "id": "node_13337462483",
+          "name": "GESCOM Superintending Engibeer O&M circle",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.915219,
+          "longitude": 77.507828
+        },
+        {
+          "id": "node_13350579870",
+          "name": "Directorate of Urban Land Transport",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.954718,
+          "longitude": 77.592729
+        },
+        {
+          "id": "node_13380410840",
+          "name": "South City Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.939318,
+          "longitude": 77.583196
+        },
+        {
+          "id": "node_13380410841",
+          "name": "North City Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.067357,
+          "longitude": 77.593883
+        },
+        {
+          "id": "node_13380410842",
+          "name": "West City Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.928151,
+          "longitude": 77.516042
+        },
+        {
+          "id": "node_13380410843",
+          "name": "Bengaluru East City Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.994915,
+          "longitude": 77.695937
+        },
+        {
+          "id": "node_13730579670",
+          "name": "Nagawara BESCOM Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.063711,
+          "longitude": 77.642736
+        },
+        {
+          "id": "node_14023539155",
+          "name": "BESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.842812,
+          "longitude": 77.680748
+        },
+        {
+          "id": "node_14058541001",
+          "name": "Tahsil office kuknur",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": "583232",
+          "latitude": 15.496995,
+          "longitude": 76.003466
+        },
+        {
+          "id": "node_14317407359",
+          "name": "BESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.003773,
+          "longitude": 77.66242
+        },
+        {
+          "id": "way_38758705",
+          "name": "Bruhat Bengaluru Mahanagara Palike",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.965843,
+          "longitude": 77.588068
+        },
+        {
+          "id": "way_108297407",
+          "name": "District Collector Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 15.34643,
+          "longitude": 76.180568
+        },
+        {
+          "id": "way_128886906",
+          "name": "BWSSB Malleswaram",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.010367,
+          "longitude": 77.566564
+        },
+        {
+          "id": "way_132060060",
+          "name": "Mangalore City Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.884921,
+          "longitude": 74.838562
+        },
+        {
+          "id": "way_133155849",
+          "name": "DC Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 15.42408,
+          "longitude": 75.63659
+        },
+        {
+          "id": "way_133170503",
+          "name": "District Court and DC Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": "571401",
+          "latitude": 12.521925,
+          "longitude": 76.884216
+        },
+        {
+          "id": "way_133951887",
+          "name": "BWSSB Office",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.916816,
+          "longitude": 77.578988
+        },
+        {
+          "id": "way_138991394",
+          "name": "Karnataka State Road Transport Corporation - KSRTC HQ",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.956793,
+          "longitude": 77.593276
+        },
+        {
+          "id": "way_162173872",
+          "name": "Hubli Dharwad Municipal Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 15.351369,
+          "longitude": 75.140485
+        },
+        {
+          "id": "way_173575900",
+          "name": "Deputy Commissioner's Office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": "Davanagere",
+          "pincode": "577006",
+          "latitude": 14.4762,
+          "longitude": 75.888807
+        },
+        {
+          "id": "way_230583539",
+          "name": "DC Office, Yadgir",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": "585202",
+          "latitude": 16.751458,
+          "longitude": 77.136245
+        },
+        {
+          "id": "way_315898814",
+          "name": "District Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.929903,
+          "longitude": 76.94616
+        },
+        {
+          "id": "way_318725575",
+          "name": "MESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.879932,
+          "longitude": 74.858614
+        },
+        {
+          "id": "way_319342002",
+          "name": "Mysore City Corporation Branch Office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.291814,
+          "longitude": 76.638085
+        },
+        {
+          "id": "way_331196057",
+          "name": "Hassan Mahanagara Palike (Municipality office)",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.999648,
+          "longitude": 76.094798
+        },
+        {
+          "id": "way_342720767",
+          "name": "Tahsildar Office",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.154482,
+          "longitude": 76.521636
+        },
+        {
+          "id": "way_343640738",
+          "name": "BESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Bangalore",
+          "pincode": null,
+          "latitude": 12.964664,
+          "longitude": 77.644237
+        },
+        {
+          "id": "way_345172508",
+          "name": "Sub Tahsil Office, Konkal",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 16.739404,
+          "longitude": 77.380207
+        },
+        {
+          "id": "way_346740537",
+          "name": "BWSSB Office of Executive Engineer, East Division",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.959851,
+          "longitude": 77.718942
+        },
+        {
+          "id": "way_349997553",
+          "name": "Tahsil Office",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.120438,
+          "longitude": 76.940674
+        },
+        {
+          "id": "way_350588738",
+          "name": "Municipal corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.122676,
+          "longitude": 76.940993
+        },
+        {
+          "id": "way_350776462",
+          "name": "Bellary City Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 15.145075,
+          "longitude": 76.9276
+        },
+        {
+          "id": "way_351415334",
+          "name": "BESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.002901,
+          "longitude": 77.619515
+        },
+        {
+          "id": "way_367149868",
+          "name": "BWSSB",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.972315,
+          "longitude": 77.621343
+        },
+        {
+          "id": "way_367482914",
+          "name": "Mysore City Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.303416,
+          "longitude": 76.652213
+        },
+        {
+          "id": "way_405079331",
+          "name": "Municipal Corporation Office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.992002,
+          "longitude": 77.534242
+        },
+        {
+          "id": "way_414069146",
+          "name": "Bescom Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "tumkur",
+          "pincode": "572103",
+          "latitude": 13.339973,
+          "longitude": 77.115201
+        },
+        {
+          "id": "way_627841147",
+          "name": "Deputy Commissioners Office, Rajatadri, Manipal",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.363103,
+          "longitude": 74.785203
+        },
+        {
+          "id": "way_636012592",
+          "name": "BESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.709213,
+          "longitude": 77.699595
+        },
+        {
+          "id": "way_663602733",
+          "name": "GESCOM Rural Div-1/ CSD-2 kalaburagi",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.322664,
+          "longitude": 76.830103
+        },
+        {
+          "id": "way_663602735",
+          "name": "GESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 17.322996,
+          "longitude": 76.830525
+        },
+        {
+          "id": "way_849283204",
+          "name": "Mescom grids",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.996761,
+          "longitude": 74.81609
+        },
+        {
+          "id": "way_981300825",
+          "name": "Bangalore Water Supply and Sewerage Board",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.010432,
+          "longitude": 77.568643
+        },
+        {
+          "id": "way_1050019902",
+          "name": "BESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.911488,
+          "longitude": 77.647904
+        },
+        {
+          "id": "way_1050547524",
+          "name": "District Commissioner Office Ramanagara",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.732988,
+          "longitude": 77.295935
+        },
+        {
+          "id": "way_1050574680",
+          "name": "BESCOM Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.876223,
+          "longitude": 77.444867
+        },
+        {
+          "id": "way_1082360484",
+          "name": "BWSSB",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.866743,
+          "longitude": 77.581778
+        },
+        {
+          "id": "way_1106402210",
+          "name": "BWSSB",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.010707,
+          "longitude": 77.568247
+        },
+        {
+          "id": "way_1124790760",
+          "name": "BESCOM Executive Engineer",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.992782,
+          "longitude": 77.551577
+        },
+        {
+          "id": "way_1125988168",
+          "name": "BWSSB",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.925128,
+          "longitude": 77.639927
+        },
+        {
+          "id": "way_1160844612",
+          "name": "BESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.998494,
+          "longitude": 77.600249
+        },
+        {
+          "id": "way_1167472784",
+          "name": "Central Ground Water Board",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.920225,
+          "longitude": 77.650435
+        },
+        {
+          "id": "way_1193268145",
+          "name": "Devanahalli DC Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.281123,
+          "longitude": 77.622542
+        },
+        {
+          "id": "way_1205832179",
+          "name": "BWSSB",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.960163,
+          "longitude": 77.563555
+        },
+        {
+          "id": "way_1251098321",
+          "name": "BESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.917008,
+          "longitude": 77.610382
+        },
+        {
+          "id": "way_1281053214",
+          "name": "Commissioner Directorate Collegiate Education",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.976962,
+          "longitude": 77.584827
+        },
+        {
+          "id": "way_1329407856",
+          "name": "BESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.797172,
+          "longitude": 76.283205
+        },
+        {
+          "id": "way_1366656619",
+          "name": "BESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.019728,
+          "longitude": 77.639719
+        },
+        {
+          "id": "way_1418253574",
+          "name": "BESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.072239,
+          "longitude": 77.605714
+        },
+        {
+          "id": "way_1443183210",
+          "name": "BESCOM",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.929117,
+          "longitude": 77.514809
+        },
+        {
+          "id": "way_1495382884",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.717966,
+          "longitude": 74.912573
+        },
+        {
+          "id": "way_1560975019",
+          "name": "Office of the Assistant/Deputy Commissioner of GST and Central Excise",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.760031,
+          "longitude": 77.801381
+        },
+        {
+          "id": "way_1580508571",
+          "name": "MESCOM Operations and Maintenance Office Complex",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Chikkamagaluru",
+          "pincode": "577101",
+          "latitude": 13.331534,
+          "longitude": 75.772788
+        },
+        {
+          "id": "way_1590587923",
+          "name": "BWSSB",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.000639,
+          "longitude": 77.665116
+        }
+      ]
+    },
+    "TN": {
+      "state_code": "TN",
+      "state": "Tamil Nadu",
+      "total_offices": 657,
+      "major_offices": 115,
+      "minor_offices": 542,
+      "by_classification": {
+        "municipal_sub_office": 420,
+        "ward_office": 6,
+        "town_panchayat": 70,
+        "zonal_office": 10,
+        "municipal_corporation_hq": 32,
+        "water_board_division": 8,
+        "district_collectorate": 32,
+        "circle_office": 7,
+        "discom_division": 26,
+        "sanitation_ward": 7,
+        "engineering_depot": 14,
+        "village_secretariat": 25
+      },
+      "major_hubs": [
+        {
+          "id": "node_335480547",
+          "name": "Corporation Zone 13 Office - Adyar",
+          "tier": "MAJOR",
+          "classification": "zonal_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.004876,
+          "longitude": 80.256903
+        },
+        {
+          "id": "node_340890453",
+          "name": "Ward 155 Corporation Office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.985909,
+          "longitude": 80.259353
+        },
+        {
+          "id": "node_367789334",
+          "name": "Metro Water Office",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.022282,
+          "longitude": 80.204703
+        },
+        {
+          "id": "node_542920859",
+          "name": "Saidapet District Magistrate Courts",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.01326,
+          "longitude": 80.226957
+        },
+        {
+          "id": "node_2445788779",
+          "name": "District Collector's Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.556296,
+          "longitude": 77.94743
+        },
+        {
+          "id": "node_2447127261",
+          "name": "RDO Office Urban",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.853018,
+          "longitude": 78.493796
+        },
+        {
+          "id": "node_2592822414",
+          "name": "Nagercoil Municipal Corporation Office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.185967,
+          "longitude": 77.429594
+        },
+        {
+          "id": "node_2779620497",
+          "name": "Tamil Nadu Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Koothanallur",
+          "pincode": "614101",
+          "latitude": 10.704042,
+          "longitude": 79.521448
+        },
+        {
+          "id": "node_3480911247",
+          "name": "TN Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.972967,
+          "longitude": 79.291517
+        },
+        {
+          "id": "node_3785957580",
+          "name": "Tiruchirappalli Division HQ/SR",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.793728,
+          "longitude": 78.684039
+        },
+        {
+          "id": "node_4358646184",
+          "name": "Metro Water",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.985256,
+          "longitude": 80.218601
+        },
+        {
+          "id": "node_4580960017",
+          "name": "corporation office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.984611,
+          "longitude": 80.257605
+        },
+        {
+          "id": "node_4626968263",
+          "name": "Tamil Nadu Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Chennai City Corporation Limits",
+          "pincode": "600041",
+          "latitude": 12.974664,
+          "longitude": 80.262936
+        },
+        {
+          "id": "node_4693434977",
+          "name": "TNEB Gandhi nagar",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.956723,
+          "longitude": 79.14266
+        },
+        {
+          "id": "node_4951080822",
+          "name": "Tahsildar (Tax Officer's Office) Kulithalai",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": "Karur",
+          "pincode": "639104",
+          "latitude": 10.940433,
+          "longitude": 78.420725
+        },
+        {
+          "id": "node_5115363509",
+          "name": "Municipal Corporation Central Zone Office",
+          "tier": "MAJOR",
+          "classification": "zonal_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.002475,
+          "longitude": 76.972151
+        },
+        {
+          "id": "node_5115363510",
+          "name": "Municipal Corporation Ward Office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.00884,
+          "longitude": 76.990447
+        },
+        {
+          "id": "node_5230370407",
+          "name": "Chennai Metro Water Office",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": "Chennai",
+          "pincode": "600037",
+          "latitude": 13.082257,
+          "longitude": 80.171237
+        },
+        {
+          "id": "node_5246576321",
+          "name": "TN Electricity Board Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.9228,
+          "longitude": 80.125565
+        },
+        {
+          "id": "node_6045880760",
+          "name": "Chennai Drinking Water and Drainage Clearance Board",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.034794,
+          "longitude": 80.250367
+        },
+        {
+          "id": "node_6169761800",
+          "name": "Paramathi velur circle office",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.133898,
+          "longitude": 78.018757
+        },
+        {
+          "id": "node_6359513311",
+          "name": "Municipal Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.131049,
+          "longitude": 78.162263
+        },
+        {
+          "id": "node_6392116834",
+          "name": "coimbatore corporation west zone office",
+          "tier": "MAJOR",
+          "classification": "zonal_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.028456,
+          "longitude": 76.902298
+        },
+        {
+          "id": "node_7070366030",
+          "name": "TNEB Offfice Yellanalli",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.378322,
+          "longitude": 76.742419
+        },
+        {
+          "id": "node_7814785667",
+          "name": "TNEB Store Dhenadukombai",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.45654,
+          "longitude": 76.723439
+        },
+        {
+          "id": "node_7880519316",
+          "name": "Collector office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.963941,
+          "longitude": 77.305412
+        },
+        {
+          "id": "node_8097022667",
+          "name": "tneb",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.960028,
+          "longitude": 78.07152
+        },
+        {
+          "id": "node_8097034426",
+          "name": "TNEB Substation 33/11KV",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.029095,
+          "longitude": 80.21437
+        },
+        {
+          "id": "node_8809266305",
+          "name": "TNEB office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.714467,
+          "longitude": 77.776622
+        },
+        {
+          "id": "node_8887765278",
+          "name": "District Collectorate",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.142582,
+          "longitude": 79.894474
+        },
+        {
+          "id": "node_9105266461",
+          "name": "Office of assistant commissioner, khadi gram",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.36396,
+          "longitude": 77.987643
+        },
+        {
+          "id": "node_9589036052",
+          "name": "CPIM DC Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.794094,
+          "longitude": 78.135983
+        },
+        {
+          "id": "node_9792277321",
+          "name": "Revenue Divisional Office",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.04896,
+          "longitude": 78.477644
+        },
+        {
+          "id": "node_9920494484",
+          "name": "Chennai Metro Water Distribution Station",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.940917,
+          "longitude": 80.205352
+        },
+        {
+          "id": "node_9953981222",
+          "name": "Tirunelveli Municipal Corporation Office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": "Tirunelveli",
+          "pincode": "627001",
+          "latitude": 8.727789,
+          "longitude": 77.696609
+        },
+        {
+          "id": "node_10243925247",
+          "name": "District Collector  Office - Salem",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": "Salem",
+          "pincode": "636001",
+          "latitude": 11.656522,
+          "longitude": 78.156639
+        },
+        {
+          "id": "node_10603635698",
+          "name": "Collector Office (Annexe)",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.180726,
+          "longitude": 77.424716
+        },
+        {
+          "id": "node_10833089996",
+          "name": "Tamil nadu Electricity Board Payment Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.923188,
+          "longitude": 79.33298
+        },
+        {
+          "id": "node_10833427382",
+          "name": "Vellore District Collector's Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.93573,
+          "longitude": 79.150826
+        },
+        {
+          "id": "node_12037575775",
+          "name": "Tirupattur District Collector Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.499421,
+          "longitude": 78.566605
+        },
+        {
+          "id": "node_12094993100",
+          "name": "Vellore City Municipal Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.952977,
+          "longitude": 79.14093
+        },
+        {
+          "id": "node_12347790837",
+          "name": "Thiruvallur Collector Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.143288,
+          "longitude": 79.894268
+        },
+        {
+          "id": "node_12361135844",
+          "name": "Revenue Divisional Office",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.271629,
+          "longitude": 77.686817
+        },
+        {
+          "id": "node_12726034499",
+          "name": "TNEB Thiruvidaimarudur",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.993787,
+          "longitude": 79.453431
+        },
+        {
+          "id": "node_13429661387",
+          "name": "Collectorate",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.861483,
+          "longitude": 78.490693
+        },
+        {
+          "id": "node_13955481745",
+          "name": "Sembakkam Zone 3 Micro Compost Centre (MCC)",
+          "tier": "MAJOR",
+          "classification": "zonal_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.930418,
+          "longitude": 80.162856
+        },
+        {
+          "id": "node_14208250201",
+          "name": "Salem GST Commissionerate Office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.66317,
+          "longitude": 78.165401
+        },
+        {
+          "id": "node_14209611201",
+          "name": "Zone 14, Greater Chennai Corporation Office",
+          "tier": "MAJOR",
+          "classification": "zonal_office",
+          "city": null,
+          "pincode": "600091",
+          "latitude": 12.972545,
+          "longitude": 80.193683
+        },
+        {
+          "id": "node_14245068101",
+          "name": "Hosur City Municipal Corporation Office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": "635109",
+          "latitude": 12.759037,
+          "longitude": 77.836133
+        },
+        {
+          "id": "node_14315904034",
+          "name": "Tamilnadu Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.343423,
+          "longitude": 76.793842
+        },
+        {
+          "id": "node_14383677432",
+          "name": "Assistant Engineer, Ward 58, Greater Chennai Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.09017,
+          "longitude": 80.270081
+        },
+        {
+          "id": "node_14383677433",
+          "name": "Assistant Engineer, Ward 89, Greater Chennai Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.09037,
+          "longitude": 80.185612
+        },
+        {
+          "id": "node_14383677436",
+          "name": "Assistant Engineer, Ward 92, Greater Chennai Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.081461,
+          "longitude": 80.180723
+        },
+        {
+          "id": "node_14383677437",
+          "name": "Assistant Engineer, Ward 91, Greater Chennai Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.076772,
+          "longitude": 80.177706
+        },
+        {
+          "id": "node_14383677438",
+          "name": "Assistant Engineer, Ward 90, Greater Chennai Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.085473,
+          "longitude": 80.191006
+        },
+        {
+          "id": "node_14419580814",
+          "name": "Assistant Engineer, Ward 172, Greater Chennai Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.999316,
+          "longitude": 80.214496
+        },
+        {
+          "id": "way_23893614",
+          "name": "Tamil Nadu Government Legislature & Secretariat",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.079608,
+          "longitude": 80.287145
+        },
+        {
+          "id": "way_24385982",
+          "name": "Collectorate",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.412805,
+          "longitude": 76.702798
+        },
+        {
+          "id": "way_31897154",
+          "name": "Tamil Nadu Water Supply and Drainage Board",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.062792,
+          "longitude": 80.28244
+        },
+        {
+          "id": "way_43317239",
+          "name": "District Collector Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.782724,
+          "longitude": 79.136758
+        },
+        {
+          "id": "way_46416576",
+          "name": "TNEB Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.769292,
+          "longitude": 79.130371
+        },
+        {
+          "id": "way_47474023",
+          "name": "Corporation Office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.051154,
+          "longitude": 80.277166
+        },
+        {
+          "id": "way_90591315",
+          "name": "Coimbatore City Municipal Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": "641001",
+          "latitude": 10.993101,
+          "longitude": 76.96173
+        },
+        {
+          "id": "way_91250771",
+          "name": "District Collector Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": "Tiruvannamalai",
+          "pincode": "606604",
+          "latitude": 12.270899,
+          "longitude": 79.072234
+        },
+        {
+          "id": "way_133585586",
+          "name": "Collector Office Building",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.000196,
+          "longitude": 76.966876
+        },
+        {
+          "id": "way_191349936",
+          "name": "Salem city municipal corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.655049,
+          "longitude": 78.154893
+        },
+        {
+          "id": "way_209546187",
+          "name": "Directorate of Public Instruction Campus - DPI",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.068192,
+          "longitude": 80.251631
+        },
+        {
+          "id": "way_217609825",
+          "name": "Chennai Collectorate",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.095989,
+          "longitude": 80.292166
+        },
+        {
+          "id": "way_218162626",
+          "name": "Corporation Zone 10 Office - Adyar",
+          "tier": "MAJOR",
+          "classification": "zonal_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.004958,
+          "longitude": 80.256856
+        },
+        {
+          "id": "way_253215345",
+          "name": "District Collectorate",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.179472,
+          "longitude": 77.424491
+        },
+        {
+          "id": "way_253345415",
+          "name": "Nagercoil Municipal Corporation Office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.185871,
+          "longitude": 77.429705
+        },
+        {
+          "id": "way_274370569",
+          "name": "Tamilnadu Electricity Board (TNEB) office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Chennai",
+          "pincode": "600107",
+          "latitude": 13.067287,
+          "longitude": 80.207287
+        },
+        {
+          "id": "way_368451169",
+          "name": "Tamilnadu Electricity Board Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Chennai",
+          "pincode": "600040",
+          "latitude": 13.086324,
+          "longitude": 80.205603
+        },
+        {
+          "id": "way_376181982",
+          "name": "Dindigul Municipal Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.361636,
+          "longitude": 77.97389
+        },
+        {
+          "id": "way_397068332",
+          "name": "Palavakkam Corporation Office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.960923,
+          "longitude": 80.256444
+        },
+        {
+          "id": "way_402592133",
+          "name": "Namakkal Collector Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.249166,
+          "longitude": 78.12842
+        },
+        {
+          "id": "way_454806095",
+          "name": "District Magistrate Court",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": "Sivagangai",
+          "pincode": "630611",
+          "latitude": 9.856222,
+          "longitude": 78.485273
+        },
+        {
+          "id": "way_456125055",
+          "name": "Tiruchirappalli City Municipal Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.806421,
+          "longitude": 78.685496
+        },
+        {
+          "id": "way_462740005",
+          "name": "corporation office Thiruvanmiyur",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.984635,
+          "longitude": 80.257597
+        },
+        {
+          "id": "way_539950350",
+          "name": "District Collectorate Building",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": "Dhanalakshmi Nagar Extension",
+          "pincode": "607001",
+          "latitude": 11.772031,
+          "longitude": 79.756699
+        },
+        {
+          "id": "way_555516021",
+          "name": "District Collector Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.386542,
+          "longitude": 78.807615
+        },
+        {
+          "id": "way_757974349",
+          "name": "Zone 1",
+          "tier": "MAJOR",
+          "classification": "zonal_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.918694,
+          "longitude": 78.108057
+        },
+        {
+          "id": "way_837322817",
+          "name": "TNEB Store Thalakundha",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.444536,
+          "longitude": 76.672761
+        },
+        {
+          "id": "way_846106549",
+          "name": "Krishnagiri District Collector Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.551623,
+          "longitude": 78.197541
+        },
+        {
+          "id": "way_848374256",
+          "name": "Tamil Nadu Electricity Board Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Chennai",
+          "pincode": "600091",
+          "latitude": 12.962861,
+          "longitude": 80.198704
+        },
+        {
+          "id": "way_936384321",
+          "name": "Sub Station - TNEB",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "V Madepalli",
+          "pincode": "635121",
+          "latitude": 12.655982,
+          "longitude": 78.182579
+        },
+        {
+          "id": "way_973622499",
+          "name": "TNEB KaraiKudi",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.080758,
+          "longitude": 78.766361
+        },
+        {
+          "id": "way_1017058836",
+          "name": "Collectorate",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": "636001",
+          "latitude": 11.656551,
+          "longitude": 78.156984
+        },
+        {
+          "id": "way_1103976786",
+          "name": "Chennai District Collector's Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.095985,
+          "longitude": 80.292314
+        },
+        {
+          "id": "way_1103977629",
+          "name": "Directorate of Lighthouses and Lightships",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.097551,
+          "longitude": 80.292309
+        },
+        {
+          "id": "way_1105971903",
+          "name": "Chennai Metropolitan Water Supply & Sewerage Board",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.093356,
+          "longitude": 80.275097
+        },
+        {
+          "id": "way_1109599600",
+          "name": "Salem City Corporation",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": "Salem",
+          "pincode": "636001",
+          "latitude": 11.655112,
+          "longitude": 78.155012
+        },
+        {
+          "id": "way_1112824168",
+          "name": "Chengalpattu District Collector Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.65944,
+          "longitude": 79.96596
+        },
+        {
+          "id": "way_1117559885",
+          "name": "Ranipet Collectorate",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.945001,
+          "longitude": 79.31919
+        },
+        {
+          "id": "way_1117582144",
+          "name": "Revenue Divisional Office",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.923252,
+          "longitude": 79.333873
+        },
+        {
+          "id": "way_1120346563",
+          "name": "Dist Collector Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.656511,
+          "longitude": 78.156875
+        },
+        {
+          "id": "way_1128373253",
+          "name": "Tamil Nadu Electricity Board Head Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Chennai",
+          "pincode": "600002",
+          "latitude": 13.066156,
+          "longitude": 80.264596
+        },
+        {
+          "id": "way_1130587009",
+          "name": "Chennai Metropolitan Water Supply and Sewerage Board",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.072771,
+          "longitude": 80.271852
+        },
+        {
+          "id": "way_1136399869",
+          "name": "Directorate Of Industrial Safety and Health",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.013393,
+          "longitude": 80.209307
+        },
+        {
+          "id": "way_1136768776",
+          "name": "Nagercoil Municipal Corporation Office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.18727,
+          "longitude": 77.431324
+        },
+        {
+          "id": "way_1184563410",
+          "name": "Chengalpattu District Collector Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.674246,
+          "longitude": 79.977476
+        },
+        {
+          "id": "way_1184563412",
+          "name": "District Collector Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.673782,
+          "longitude": 79.977512
+        },
+        {
+          "id": "way_1184563414",
+          "name": "Revenue Divisional Office",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.6731,
+          "longitude": 79.979111
+        },
+        {
+          "id": "way_1202024808",
+          "name": "GCC Zone 5 Office",
+          "tier": "MAJOR",
+          "classification": "zonal_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.104614,
+          "longitude": 80.27445
+        },
+        {
+          "id": "way_1226684775",
+          "name": "Ammapet Zone Office 3",
+          "tier": "MAJOR",
+          "classification": "zonal_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.657705,
+          "longitude": 78.177371
+        },
+        {
+          "id": "way_1314584112",
+          "name": "Greater Chennai Corporation Zone 8 Office",
+          "tier": "MAJOR",
+          "classification": "zonal_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 13.077134,
+          "longitude": 80.225507
+        },
+        {
+          "id": "way_1337334117",
+          "name": "Vellore Municipal Corporation Office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.915182,
+          "longitude": 79.133015
+        },
+        {
+          "id": "way_1383963389",
+          "name": "Sub-Collector Office - Mettur Dam",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.794538,
+          "longitude": 77.803299
+        },
+        {
+          "id": "way_1421119680",
+          "name": "TNEB - Electricty Board Office Pollikalipalayam",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.03817,
+          "longitude": 77.387846
+        },
+        {
+          "id": "way_1421123220",
+          "name": "Dindigul Collector Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.391311,
+          "longitude": 77.963143
+        },
+        {
+          "id": "way_1468026943",
+          "name": "Eachur TNEB",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.315011,
+          "longitude": 79.45532
+        },
+        {
+          "id": "way_1547713473",
+          "name": "EB Superintending of Enginer Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Udayapatti",
+          "pincode": "636140",
+          "latitude": 11.659915,
+          "longitude": 78.205846
+        },
+        {
+          "id": "way_1547713474",
+          "name": "TNEB",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.660811,
+          "longitude": 78.206124
+        },
+        {
+          "id": "way_1553114387",
+          "name": "TANGEDCO",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.832074,
+          "longitude": 80.047953
+        },
+        {
+          "id": "way_1571900428",
+          "name": "Kallakurichi District Collectorate",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.738419,
+          "longitude": 79.043651
+        }
+      ]
+    },
+    "KL": {
+      "state_code": "KL",
+      "state": "Kerala",
+      "total_offices": 11408,
+      "major_offices": 980,
+      "minor_offices": 10428,
+      "by_classification": {
+        "district_collectorate": 54,
+        "village_secretariat": 4092,
+        "town_panchayat": 1528,
+        "discom_division": 631,
+        "municipal_sub_office": 4357,
+        "municipal_corporation_hq": 72,
+        "engineering_depot": 268,
+        "ward_office": 173,
+        "water_board_division": 155,
+        "zonal_office": 24,
+        "circle_office": 44,
+        "sanitation_ward": 10
+      },
+      "major_hubs": [
+        {
+          "id": "node_289607827",
+          "name": "Collectorate/Civil Station",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.284222,
+          "longitude": 75.791503
+        },
+        {
+          "id": "node_671200803",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.961312,
+          "longitude": 76.238943
+        },
+        {
+          "id": "node_1725585499",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": "679584",
+          "latitude": 10.749155,
+          "longitude": 75.968415
+        },
+        {
+          "id": "node_1949007046",
+          "name": "Directorate of Public Instruction (DPI) Office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.495433,
+          "longitude": 76.96177
+        },
+        {
+          "id": "node_2517706317",
+          "name": "Collectorate",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.89259,
+          "longitude": 76.575144
+        },
+        {
+          "id": "node_2921788609",
+          "name": "KSEB Kuruppunthara",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.741707,
+          "longitude": 76.515169
+        },
+        {
+          "id": "node_2978516924",
+          "name": "Kerala State Electricity Board office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Kozhikode",
+          "pincode": null,
+          "latitude": 11.294926,
+          "longitude": 75.829301
+        },
+        {
+          "id": "node_3028236979",
+          "name": "O/o KSEB AE Koorachundu",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.540188,
+          "longitude": 75.842677
+        },
+        {
+          "id": "node_3587798509",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.088894,
+          "longitude": 76.856266
+        },
+        {
+          "id": "node_3655710316",
+          "name": "KWA",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.416458,
+          "longitude": 77.068781
+        },
+        {
+          "id": "node_3663092925",
+          "name": "KSEB Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.773371,
+          "longitude": 76.38181
+        },
+        {
+          "id": "node_3774586727",
+          "name": "KSEB Electricity office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.178411,
+          "longitude": 76.225198
+        },
+        {
+          "id": "node_3808120946",
+          "name": "KSEB Building Pamba",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.412529,
+          "longitude": 77.069995
+        },
+        {
+          "id": "node_3816579565",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.574366,
+          "longitude": 77.093236
+        },
+        {
+          "id": "node_3816675193",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.553579,
+          "longitude": 76.925086
+        },
+        {
+          "id": "node_3954887183",
+          "name": "Collectorate",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.493437,
+          "longitude": 76.327615
+        },
+        {
+          "id": "node_4007578752",
+          "name": "CPIM Alappuzha district office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": "Alappuzha",
+          "pincode": null,
+          "latitude": 9.500386,
+          "longitude": 76.34087
+        },
+        {
+          "id": "node_4272601389",
+          "name": "KSEB Office, Cherpu",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.435383,
+          "longitude": 76.207119
+        },
+        {
+          "id": "node_4332252706",
+          "name": "KSEB",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Cochin",
+          "pincode": "682038",
+          "latitude": 9.962016,
+          "longitude": 76.318757
+        },
+        {
+          "id": "node_4382951797",
+          "name": "Collectorate",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.761057,
+          "longitude": 76.657686
+        },
+        {
+          "id": "node_4391365290",
+          "name": "Corporation Zonal Office, Vyttila",
+          "tier": "MAJOR",
+          "classification": "zonal_office",
+          "city": null,
+          "pincode": "682019",
+          "latitude": 9.968911,
+          "longitude": 76.317811
+        },
+        {
+          "id": "node_4448599998",
+          "name": "Kerala water authority",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.913091,
+          "longitude": 75.923027
+        },
+        {
+          "id": "node_4450615839",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.021092,
+          "longitude": 76.344333
+        },
+        {
+          "id": "node_4561241495",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.967589,
+          "longitude": 76.281063
+        },
+        {
+          "id": "node_4569759546",
+          "name": "KSEB - Office of the Assistant Engineer",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.259086,
+          "longitude": 75.80709
+        },
+        {
+          "id": "node_4617853889",
+          "name": "Kerala Water Authority",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.057823,
+          "longitude": 76.324131
+        },
+        {
+          "id": "node_4684828533",
+          "name": "Prison Headquarters",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.49224,
+          "longitude": 76.971581
+        },
+        {
+          "id": "node_4688782140",
+          "name": "Attipra Zonal Office, Thiruvananthapuram Corporation",
+          "tier": "MAJOR",
+          "classification": "zonal_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.541156,
+          "longitude": 76.88026
+        },
+        {
+          "id": "node_4701409789",
+          "name": "Kerala Water Authority, Paravur",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.144676,
+          "longitude": 76.230537
+        },
+        {
+          "id": "node_4769436589",
+          "name": "SC/ST District Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.965263,
+          "longitude": 76.319038
+        },
+        {
+          "id": "node_4783411423",
+          "name": "Office of Assistant Engineer KSEB",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.963609,
+          "longitude": 76.319213
+        },
+        {
+          "id": "node_4834362532",
+          "name": "KSEB Ambalavayal",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.620752,
+          "longitude": 76.21178
+        },
+        {
+          "id": "node_5015329452",
+          "name": "KSEB Bhavan",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.52783,
+          "longitude": 76.205312
+        },
+        {
+          "id": "node_5168774228",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.876836,
+          "longitude": 75.374281
+        },
+        {
+          "id": "node_5184021551",
+          "name": "Kerala Water Authority",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.874515,
+          "longitude": 75.382798
+        },
+        {
+          "id": "node_5209015474",
+          "name": "KSEB Manippuzha",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.377508,
+          "longitude": 76.558561
+        },
+        {
+          "id": "node_5274891885",
+          "name": "KITE Wayanad, District Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": "Panamaram",
+          "pincode": "670721",
+          "latitude": 11.738195,
+          "longitude": 76.069136
+        },
+        {
+          "id": "node_5274922636",
+          "name": "Office of Assistant Executive Engineer kseb",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.736219,
+          "longitude": 76.073068
+        },
+        {
+          "id": "node_5277960532",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.661306,
+          "longitude": 76.250765
+        },
+        {
+          "id": "node_5544284206",
+          "name": "Kerala Water Authority",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.699644,
+          "longitude": 76.747976
+        },
+        {
+          "id": "node_5758017671",
+          "name": "KSEB Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.795371,
+          "longitude": 76.639307
+        },
+        {
+          "id": "node_5907867948",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.34605,
+          "longitude": 76.207012
+        },
+        {
+          "id": "node_6313910716",
+          "name": "Directorate of Technical Education",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.485277,
+          "longitude": 76.944246
+        },
+        {
+          "id": "node_6810663246",
+          "name": "KSEB Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Koduvally",
+          "pincode": "673572",
+          "latitude": 11.359787,
+          "longitude": 75.910042
+        },
+        {
+          "id": "node_6904570423",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.332845,
+          "longitude": 76.709395
+        },
+        {
+          "id": "node_6907965026",
+          "name": "KSEB Meenangadi",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.663799,
+          "longitude": 76.160542
+        },
+        {
+          "id": "node_6924442573",
+          "name": "Revenue Divisional Office, Nedumangadu",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.595426,
+          "longitude": 76.991146
+        },
+        {
+          "id": "node_7071568930",
+          "name": "Office of Assistanst commissioner food",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.523362,
+          "longitude": 76.208319
+        },
+        {
+          "id": "node_7071844143",
+          "name": "Thrissur corporation office",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": "THRISSUR",
+          "pincode": "680001",
+          "latitude": 10.519937,
+          "longitude": 76.214451
+        },
+        {
+          "id": "node_7074145214",
+          "name": "kseb",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.301322,
+          "longitude": 76.219092
+        },
+        {
+          "id": "node_7076842515",
+          "name": "Kerala State Electricity Board (KSEB) Engineer Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.608704,
+          "longitude": 76.139088
+        },
+        {
+          "id": "node_7076863629",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.526114,
+          "longitude": 76.08951
+        },
+        {
+          "id": "node_7076878635",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.525332,
+          "longitude": 76.090526
+        },
+        {
+          "id": "node_7079146878",
+          "name": "District Collector Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.522753,
+          "longitude": 76.19006
+        },
+        {
+          "id": "node_7079263619",
+          "name": "KSEB Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.661783,
+          "longitude": 76.244879
+        },
+        {
+          "id": "node_7104159037",
+          "name": "Chavakkad KSEB Section Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.602626,
+          "longitude": 76.034878
+        },
+        {
+          "id": "node_7106835043",
+          "name": "Regional Directorate of Skill Development and Entreprenurship",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.578065,
+          "longitude": 76.866921
+        },
+        {
+          "id": "node_7111692662",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.586192,
+          "longitude": 76.212376
+        },
+        {
+          "id": "node_7118863114",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.418875,
+          "longitude": 77.109035
+        },
+        {
+          "id": "node_7119546240",
+          "name": "Electricity Board office Thiruvambady",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.363402,
+          "longitude": 76.010476
+        },
+        {
+          "id": "node_7119688465",
+          "name": "KSEB Substation Thambalamanna",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Thiruvambady",
+          "pincode": "673603",
+          "latitude": 11.386775,
+          "longitude": 76.016584
+        },
+        {
+          "id": "node_7121413890",
+          "name": "KSEB desamangalam",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.755653,
+          "longitude": 76.232253
+        },
+        {
+          "id": "node_7121558073",
+          "name": "KSEB Section Muthuvara",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.552525,
+          "longitude": 76.154682
+        },
+        {
+          "id": "node_7121606223",
+          "name": "water authority",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.359582,
+          "longitude": 76.211035
+        },
+        {
+          "id": "node_7123809244",
+          "name": "KSEB Circle Office",
+          "tier": "MAJOR",
+          "classification": "circle_office",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.120858,
+          "longitude": 76.113424
+        },
+        {
+          "id": "node_7123809246",
+          "name": "KSEB Sub Division Office Manjeri South",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.120567,
+          "longitude": 76.11366
+        },
+        {
+          "id": "node_7123821886",
+          "name": "Kerala Water Authority",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.120454,
+          "longitude": 76.106948
+        },
+        {
+          "id": "node_7123823949",
+          "name": "KWA Manjeri",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.122251,
+          "longitude": 76.103872
+        },
+        {
+          "id": "node_7130098164",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "trivandrum",
+          "pincode": "695024",
+          "latitude": 8.480382,
+          "longitude": 76.9343
+        },
+        {
+          "id": "node_7130238385",
+          "name": "Kerala State Electricity Office Chavakkad",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.602828,
+          "longitude": 76.03278
+        },
+        {
+          "id": "node_7130263929",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Trivandrum",
+          "pincode": null,
+          "latitude": 8.407824,
+          "longitude": 77.082717
+        },
+        {
+          "id": "node_7166145985",
+          "name": "Collectorate Conference Hall",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.641623,
+          "longitude": 76.983251
+        },
+        {
+          "id": "node_7166226585",
+          "name": "District Collectorate, Thiruvananthapuram",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.555698,
+          "longitude": 76.962912
+        },
+        {
+          "id": "node_7169311285",
+          "name": "Kseb office vamanapuram",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.722527,
+          "longitude": 76.897894
+        },
+        {
+          "id": "node_7171153285",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Kochi",
+          "pincode": "682011",
+          "latitude": 9.969492,
+          "longitude": 76.284782
+        },
+        {
+          "id": "node_7200857041",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.549867,
+          "longitude": 76.60897
+        },
+        {
+          "id": "node_7273538563",
+          "name": "Kerala Water Authority",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.957757,
+          "longitude": 76.342958
+        },
+        {
+          "id": "node_7305321639",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.517925,
+          "longitude": 76.572643
+        },
+        {
+          "id": "node_7305639726",
+          "name": "KSEB Electrical Section Pampdy",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.570326,
+          "longitude": 76.640509
+        },
+        {
+          "id": "node_7309776292",
+          "name": "KSEB office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "ranni",
+          "pincode": "689711",
+          "latitude": 9.38696,
+          "longitude": 76.842218
+        },
+        {
+          "id": "node_7314316398",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.603332,
+          "longitude": 76.679517
+        },
+        {
+          "id": "node_7319313034",
+          "name": "KSEB Section Office Mulanturuthy",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.901072,
+          "longitude": 76.389238
+        },
+        {
+          "id": "node_7321062058",
+          "name": "KSEB Vaipur Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.448559,
+          "longitude": 76.711704
+        },
+        {
+          "id": "node_7333980340",
+          "name": "Kseb electiral station",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.477878,
+          "longitude": 76.584162
+        },
+        {
+          "id": "node_7340004742",
+          "name": "KSEB office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.991757,
+          "longitude": 76.457064
+        },
+        {
+          "id": "node_7340368316",
+          "name": "KSEB Uzhavoor Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.789572,
+          "longitude": 76.610808
+        },
+        {
+          "id": "node_7346147054",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.565735,
+          "longitude": 76.763448
+        },
+        {
+          "id": "node_7358110123",
+          "name": "KSEB Electrical Section",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.143934,
+          "longitude": 75.1808
+        },
+        {
+          "id": "node_7358723650",
+          "name": "KSEB Office Mukkali",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.671387,
+          "longitude": 75.557424
+        },
+        {
+          "id": "node_7363533070",
+          "name": "kalliyoor KSEB office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "punnamood",
+          "pincode": "695501",
+          "latitude": 8.431802,
+          "longitude": 77.022276
+        },
+        {
+          "id": "node_7366579577",
+          "name": "KSEB Puthoor",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.043083,
+          "longitude": 76.711098
+        },
+        {
+          "id": "node_7366590339",
+          "name": "Kseb Cherkala",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.508526,
+          "longitude": 75.055795
+        },
+        {
+          "id": "node_7370700623",
+          "name": "KSEB Periya Bazar",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.40956,
+          "longitude": 75.093006
+        },
+        {
+          "id": "node_7374844219",
+          "name": "KSEB Office Canal Pirivu Walayar",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Attapallam, Kerala",
+          "pincode": "678621",
+          "latitude": 10.819392,
+          "longitude": 76.809702
+        },
+        {
+          "id": "node_7380174326",
+          "name": "kseb Section Office Perla",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.646695,
+          "longitude": 75.10867
+        },
+        {
+          "id": "node_7388872914",
+          "name": "KSEB madavoor",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.811494,
+          "longitude": 76.820758
+        },
+        {
+          "id": "node_7389062227",
+          "name": "Kerala Water Authority, Nedumangadu",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.600961,
+          "longitude": 77.006038
+        },
+        {
+          "id": "node_7389141208",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.830456,
+          "longitude": 76.501023
+        },
+        {
+          "id": "node_7389362308",
+          "name": "KSEB office Omassery",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.363293,
+          "longitude": 75.967654
+        },
+        {
+          "id": "node_7391570827",
+          "name": "Kerala State Electricity Board, Kuttichal",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.569104,
+          "longitude": 77.104264
+        },
+        {
+          "id": "node_7400443368",
+          "name": "Kerala State Electricity Board (KSEB) Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.321578,
+          "longitude": 75.993766
+        },
+        {
+          "id": "node_7449907350",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.541691,
+          "longitude": 76.51663
+        },
+        {
+          "id": "node_7457363834",
+          "name": "KSEB Electrical Section, Kunnamangalam",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.304033,
+          "longitude": 75.879229
+        },
+        {
+          "id": "node_7459750669",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Edava",
+          "pincode": "695311",
+          "latitude": 8.762961,
+          "longitude": 76.700545
+        },
+        {
+          "id": "node_7462063104",
+          "name": "KSEB Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Kadirur",
+          "pincode": null,
+          "latitude": 11.785327,
+          "longitude": 75.532084
+        },
+        {
+          "id": "node_7462444401",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Muvattupuzha",
+          "pincode": "686661",
+          "latitude": 9.983874,
+          "longitude": 76.57879
+        },
+        {
+          "id": "node_7463722723",
+          "name": "KSEB Kulathoor",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Thiruvananthapuram",
+          "pincode": null,
+          "latitude": 8.542207,
+          "longitude": 76.884328
+        },
+        {
+          "id": "node_7464707628",
+          "name": "KSEB Electrical section office,Thrickodithanam",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "changanacherry",
+          "pincode": null,
+          "latitude": 9.438734,
+          "longitude": 76.569913
+        },
+        {
+          "id": "node_7464952073",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.17008,
+          "longitude": 76.445009
+        },
+        {
+          "id": "node_7465325404",
+          "name": "CMC Sisters",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.193147,
+          "longitude": 76.349304
+        },
+        {
+          "id": "node_7465358175",
+          "name": "KSEB quarters",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.979739,
+          "longitude": 76.995747
+        },
+        {
+          "id": "node_7466026723",
+          "name": "Kerala State Electricity Board, Vannapuram",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.981914,
+          "longitude": 76.783159
+        },
+        {
+          "id": "node_7466222490",
+          "name": "KSEB",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.06344,
+          "longitude": 76.629028
+        },
+        {
+          "id": "node_7466614053",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.53498,
+          "longitude": 76.942333
+        },
+        {
+          "id": "node_7466755065",
+          "name": "Kerala Water Authority Water Supply Section",
+          "tier": "MAJOR",
+          "classification": "water_board_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.104983,
+          "longitude": 75.209905
+        },
+        {
+          "id": "node_7467159182",
+          "name": "KSEB mathamangalam",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 12.137046,
+          "longitude": 75.303204
+        },
+        {
+          "id": "node_7467655008",
+          "name": "Elathur Traction Sub Station",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.343359,
+          "longitude": 75.740903
+        },
+        {
+          "id": "node_7469533690",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 9.690735,
+          "longitude": 76.774924
+        },
+        {
+          "id": "node_7469886451",
+          "name": "Kerala State Electricity Board , Adimali",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.012912,
+          "longitude": 76.956935
+        },
+        {
+          "id": "node_7470294036",
+          "name": "District Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 8.512523,
+          "longitude": 76.96911
+        }
+      ]
+    },
+    "PY": {
+      "state_code": "PY",
+      "state": "Puducherry",
+      "total_offices": 309,
+      "major_offices": 18,
+      "minor_offices": 291,
+      "by_classification": {
+        "municipal_sub_office": 191,
+        "town_panchayat": 30,
+        "village_secretariat": 55,
+        "engineering_depot": 9,
+        "sanitation_ward": 3,
+        "municipal_corporation_hq": 5,
+        "discom_division": 10,
+        "ward_office": 3,
+        "district_collectorate": 3
+      },
+      "major_hubs": [
+        {
+          "id": "node_5267653490",
+          "name": "Directorate of Information and Publicity",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.939455,
+          "longitude": 79.834088
+        },
+        {
+          "id": "node_5292943858",
+          "name": "Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.941019,
+          "longitude": 79.828152
+        },
+        {
+          "id": "node_5311572350",
+          "name": "Directorate of Industries and Commerce",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.943665,
+          "longitude": 79.804291
+        },
+        {
+          "id": "node_5311610198",
+          "name": "Directorate of stationary & printing",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": "Puducherry",
+          "pincode": "605009",
+          "latitude": 11.94389,
+          "longitude": 79.808465
+        },
+        {
+          "id": "node_5314541151",
+          "name": "Electricity department",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.906565,
+          "longitude": 79.807578
+        },
+        {
+          "id": "node_5353072945",
+          "name": "Directorate of Backward Classes & Minorities Welfare",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": "Puducherry",
+          "pincode": "605008",
+          "latitude": 11.959242,
+          "longitude": 79.806159
+        },
+        {
+          "id": "node_5646229552",
+          "name": "Venkata Nagar Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.939689,
+          "longitude": 79.82362
+        },
+        {
+          "id": "node_10979113324",
+          "name": "Kerala state electricity board kakkattil",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.680782,
+          "longitude": 75.696883
+        },
+        {
+          "id": "way_156335224",
+          "name": "Electricity office, Dharmadam",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.773302,
+          "longitude": 75.469908
+        },
+        {
+          "id": "way_540451168",
+          "name": "District Collector Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": "Pondicherry",
+          "pincode": "605009",
+          "latitude": 11.941338,
+          "longitude": 79.806065
+        },
+        {
+          "id": "way_548527899",
+          "name": "Pondicherry Electricity Department Head Office",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.922886,
+          "longitude": 79.831072
+        },
+        {
+          "id": "way_759412264",
+          "name": "District Collector Office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 10.918744,
+          "longitude": 79.835192
+        },
+        {
+          "id": "way_759521361",
+          "name": "Villupuram district collector office",
+          "tier": "MAJOR",
+          "classification": "district_collectorate",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.933708,
+          "longitude": 79.482694
+        },
+        {
+          "id": "way_805416257",
+          "name": "kerala state electricity board substation, perambra",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.559906,
+          "longitude": 75.754472
+        },
+        {
+          "id": "way_922034854",
+          "name": "Kerala State Electricity Board, Orkkatteri",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.652215,
+          "longitude": 75.599583
+        },
+        {
+          "id": "way_1031946107",
+          "name": "Office of the Assitant Engineer (Electricity Board)",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Puducherry",
+          "pincode": null,
+          "latitude": 11.945247,
+          "longitude": 79.795934
+        },
+        {
+          "id": "way_1107717333",
+          "name": "Kerala State Electricity Board",
+          "tier": "MAJOR",
+          "classification": "discom_division",
+          "city": "Maniyur",
+          "pincode": null,
+          "latitude": 11.55536,
+          "longitude": 75.649517
+        },
+        {
+          "id": "way_1532501520",
+          "name": "NCC Group Headquarters - Puducherry",
+          "tier": "MAJOR",
+          "classification": "municipal_corporation_hq",
+          "city": null,
+          "pincode": null,
+          "latitude": 11.965564,
+          "longitude": 79.811001
+        }
+      ]
+    }
+  }
+}

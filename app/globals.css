@@ -26,13 +26,13 @@
 }
 
 html.dark {
-  --background: 8 13 26;          /* ink navy base */
-  --foreground: 226 232 240;      /* slate-200 */
-  --surface: 17 26 46;            /* card surface */
-  --surface-raised: 22 33 56;     /* raised card */
-  --surface-sunken: 12 19 35;     /* wells, code strips */
-  --hairline: 33 45 71;           /* slate-800-ish */
-  --hairline-strong: 45 58 89;
+  --background: 11 14 20;          /* #0B0E14 obsidian slate canvas */
+  --foreground: 226 232 240;       /* slate-200 */
+  --surface: 18 22 31;             /* #12161F elevated panel */
+  --surface-raised: 24 30 43;      /* #181E2B raised panel */
+  --surface-sunken: 11 14 20;      /* #0B0E14 sunken well */
+  --hairline: 30 38 51;            /* #1E2633 hairline border */
+  --hairline-strong: 42 52 70;     /* #2A3446 strong border */
 }
 
 /* Accessibility Font Resizing Classes */
@@ -255,3 +255,72 @@ html.dark .glass-panel-glow {
 .delay-100 { animation-delay: 100ms; }
 .delay-200 { animation-delay: 200ms; }
 .delay-300 { animation-delay: 300ms; }
+
+/* Unified Dark Slate Governance Workstation Overrides (#0B0E14 / #12161F / #1E2633)
+   Ensures all legacy inner cards, tables, and form controls on /citizen, /officer,
+   /dept-head, /admin, /track, and / render as cohesive, high-contrast dark slate panels. */
+.workstation-dark .bg-white,
+.workstation-dark .bg-slate-50 {
+  background-color: #12161F !important;
+  color: #E2E8F0 !important;
+}
+.workstation-dark .bg-slate-100,
+.workstation-dark .bg-slate-200 {
+  background-color: #0B0E14 !important;
+  color: #CBD5E1 !important;
+}
+.workstation-dark .border-slate-200,
+.workstation-dark .border-slate-300,
+.workstation-dark .border-slate-400 {
+  border-color: #1E2633 !important;
+}
+.workstation-dark .text-slate-900,
+.workstation-dark .text-slate-800 {
+  color: #F1F5F9 !important;
+}
+.workstation-dark .text-slate-700,
+.workstation-dark .text-slate-600 {
+  color: #94A3B8 !important;
+}
+.workstation-dark input:not([type="checkbox"]):not([type="radio"]),
+.workstation-dark textarea,
+.workstation-dark select {
+  background-color: #0B0E14 !important;
+  color: #F1F5F9 !important;
+  border-color: #2A3446 !important;
+}
+.workstation-dark input::placeholder,
+.workstation-dark textarea::placeholder {
+  color: #64748B !important;
+}
+.workstation-dark .bg-blue-50,
+.workstation-dark .bg-blue-50\/50 {
+  background-color: rgba(79, 70, 229, 0.12) !important;
+  border-color: rgba(99, 102, 241, 0.35) !important;
+  color: #C7D2FE !important;
+}
+.workstation-dark .text-blue-900,
+.workstation-dark .text-blue-800,
+.workstation-dark .text-blue-700 {
+  color: #A5B4FC !important;
+}
+.workstation-dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.12) !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+  color: #A7F3D0 !important;
+}
+.workstation-dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.12) !important;
+  border-color: rgba(245, 158, 11, 0.35) !important;
+  color: #FDE68A !important;
+}
+.workstation-dark .bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.12) !important;
+  border-color: rgba(244, 63, 94, 0.35) !important;
+  color: #FECDD3 !important;
+}
+.workstation-dark .tabular-nums,
+.workstation-dark td,
+.workstation-dark .font-mono {
+  font-variant-numeric: tabular-nums;
+}

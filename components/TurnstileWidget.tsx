@@ -140,14 +140,14 @@ export function TurnstileWidget({
   if (!siteKey) {
     if (!isProduction) {
       return (
-        <div className={`p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center justify-between font-medium ${className}`}>
-          <span>Security check (Turnstile): local development simulation</span>
+        <div className={`p-2.5 rounded-lg bg-[#0B0E14] border border-[#1E2633] text-[11px] font-mono text-slate-400 flex items-center justify-between gap-2 ${className}`}>
+          <span>Turnstile check (local dev mode)</span>
           <button
             type="button"
             onClick={() => onVerify("dev-turnstile-simulated-token")}
-            className="px-2 py-1 rounded bg-amber-600 hover:bg-amber-700 text-white font-bold text-[10px] uppercase tracking-wider"
+            className="px-2.5 py-1 rounded border border-emerald-500/40 bg-emerald-950/40 hover:bg-emerald-900/50 text-emerald-300 font-semibold text-[10px] uppercase tracking-wider"
           >
-            Pass Verification
+            Verify
           </button>
         </div>
       );

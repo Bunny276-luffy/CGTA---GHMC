@@ -4,7 +4,8 @@ import { requireAuth, tooManyRequests } from "../../../../../lib/api-auth";
 import { rateLimit, getClientIp } from "../../../../../lib/rate-limit";
 import { VALID_STATUSES, cleanText, validateLatitude, validateLongitude } from "../../../../../lib/validation";
 import { validateEvidenceUpload } from "../../../../../lib/upload-security";
-import { haversineMeters, gpsToleranceMeters } from "../../../../../lib/geo";
+import { haversineMeters } from "../../../../../lib/geo";
+import { verifyBeforeAfterRepair } from "../../../../../lib/verification-engine";
 import { Complaint } from "../../../../../lib/repositories/types";
 
 interface TransitionRequest {
@@ -74,9 +75,11 @@ export async function PATCH(
     rejectionCount?: number;
     citizenConfirmed?: boolean;
     closedByTpa?: boolean;
+    beforeAfterDelta?: string;
   } = {};
   const notes = cleanText(body.notes ?? "", 500);
   let geofenceReport: { distanceMeters: number; toleranceMeters: number; withinTolerance: boolean } | null = null;
+  let beforeAfterReport: any = null;
   let statusToApply = nextStatus;
   let resolutionEvidenceMeta: { mimeType: string; sizeBytes: number } | null = null;
 
@@ -154,21 +157,64 @@ export async function PATCH(
         );
       }
 
-      // Deterministic geofence verification against the complaint's coordinates.
+      // Strict on-site geofence verification (<= 80m of original incident)
       const distance = Math.round(
         haversineMeters(body.officerLat as number, body.officerLng as number, complaint.latitude, complaint.longitude)
       );
-      const tolerance = gpsToleranceMeters();
+      const tolerance = 80;
       const withinTolerance = distance <= tolerance;
       geofenceReport = { distanceMeters: distance, toleranceMeters: tolerance, withinTolerance };
+      options.resolutionPhotoUrl = body.resolutionPhotoUrl;
 
-      if (withinTolerance) {
-        options.resolutionPhotoUrl = body.resolutionPhotoUrl;
+      // Strict Before-vs-After Paper-Resolution Fraud Blocker
+      let beforeBuffer: Buffer | null = null;
+      if (complaint.before_photo_url && complaint.before_photo_url.startsWith("data:")) {
+        const b64 = complaint.before_photo_url.split(",")[1];
+        if (b64) beforeBuffer = Buffer.from(b64, "base64");
+      }
+
+      if (beforeBuffer && uploadCheck.buffer) {
+        try {
+          beforeAfterReport = await verifyBeforeAfterRepair({
+            beforePhotoBuffer: beforeBuffer,
+            afterPhotoBuffer: uploadCheck.buffer,
+            beforeLat: complaint.latitude,
+            beforeLng: complaint.longitude,
+            afterLat: body.officerLat as number,
+            afterLng: body.officerLng as number,
+            complaintCreatedAt: complaint.created_at,
+          });
+          options.beforeAfterDelta = JSON.stringify(beforeAfterReport);
+        } catch (err: any) {
+          beforeAfterReport = {
+            paperResolutionSuspected: !withinTolerance,
+            status: withinTolerance ? "VERIFIED" : "TPA_REVIEW",
+            onSiteGpsOk: withinTolerance,
+            gpsDistanceMeters: distance,
+            afterTimestampOk: true,
+            dHashDistance: null,
+            luminanceDelta: null,
+            triageSignals: ["FORENSIC_DIFF_FALLBACK"],
+          };
+          options.beforeAfterDelta = JSON.stringify(beforeAfterReport);
+        }
       } else {
-        // Fail closed: evidence is preserved but the claim is routed to the
-        // third-party auditor instead of being marked RESOLVED.
+        beforeAfterReport = {
+          paperResolutionSuspected: !withinTolerance,
+          status: withinTolerance ? "VERIFIED" : "TPA_REVIEW",
+          onSiteGpsOk: withinTolerance,
+          gpsDistanceMeters: distance,
+          afterTimestampOk: true,
+          dHashDistance: null,
+          luminanceDelta: null,
+          triageSignals: withinTolerance ? ["GPS_VERIFIED_NO_BEFORE_PHOTO"] : ["OFFSITE_REPAIR_EXCEEDS_80M"],
+        };
+        options.beforeAfterDelta = JSON.stringify(beforeAfterReport);
+      }
+
+      if (!withinTolerance || beforeAfterReport?.paperResolutionSuspected) {
+        // Automatic PAPER_RESOLUTION_SUSPECTED lock routed straight to TPA_REVIEW
         statusToApply = "TPA_REVIEW";
-        options.resolutionPhotoUrl = body.resolutionPhotoUrl;
       }
     }
   } else {
@@ -255,6 +301,8 @@ export async function PATCH(
       message:
         statusToApply === nextStatus
           ? "Status updated"
+          : beforeAfterReport?.paperResolutionSuspected
+          ? `PAPER_RESOLUTION_SUSPECTED: Resolution locked and routed straight to Third-Party Auditor (TPA_REVIEW). Signals: ${(beforeAfterReport.triageSignals || []).join(", ")}.`
           : `Geofence check failed: recorded at ${geofenceReport?.distanceMeters}m from the site (tolerance ${geofenceReport?.toleranceMeters}m). Evidence preserved and routed to TPA review.`,
       complaint: {
         id: complaintId,
@@ -263,6 +311,7 @@ export async function PATCH(
         rejectionCount: options.rejectionCount ?? complaint.rejection_count ?? 0
       },
       geofence: geofenceReport,
+      beforeAfter: beforeAfterReport,
       escalated: statusToApply === "TPA_REVIEW" && currentStatus !== "TPA_REVIEW"
     });
   } catch (dbError: any) {

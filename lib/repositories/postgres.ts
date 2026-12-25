@@ -1,4 +1,4 @@
-import { randomBytes } from "crypto";
+import { randomBytes, createHash } from "crypto";
 import { Pool, PoolConfig } from "pg";
 import {
   User,
@@ -129,8 +129,9 @@ export class PostgresRepository implements DatabaseRepository {
 
           const compRes = await client.query(
             `INSERT INTO complaints
-              (tracking_id, title, description, category, status, latitude, longitude, address, severity, anonymous, before_photo_url, created_by_id)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+              (tracking_id, title, description, category, status, latitude, longitude, address, severity, anonymous, before_photo_url, created_by_id,
+               intake_channel, state_code, municipality_name, zone_id, circle_id, ward_id, ward_name, nearest_office_name, before_after_delta, auditor_verdict)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22)
              RETURNING *`,
             [
               tracking_id,
@@ -144,7 +145,17 @@ export class PostgresRepository implements DatabaseRepository {
               complaint.severity,
               complaint.anonymous || false,
               complaint.before_photo_url || null,
-              complaint.created_by_id
+              complaint.created_by_id,
+              complaint.intake_channel || 'WEB_APP',
+              complaint.state_code || null,
+              complaint.municipality_name || null,
+              complaint.zone_id || null,
+              complaint.circle_id || null,
+              complaint.ward_id || null,
+              complaint.ward_name || null,
+              complaint.nearest_office_name || null,
+              complaint.before_after_delta || null,
+              complaint.auditor_verdict || null
             ]
           );
 
@@ -339,10 +350,22 @@ export class PostgresRepository implements DatabaseRepository {
 
   async createAuditLog(log: Omit<AuditLog, 'id' | 'timestamp'>): Promise<void> {
     const pool = getPool();
+    const prevHash = await this.getLastAuditLogHash();
+    const recordHash = createHash("sha256")
+      .update(`${crypto.randomUUID()}${log.user_id || ""}${log.action}${log.details}${prevHash || ""}`)
+      .digest("hex");
     await pool.query(
-      'INSERT INTO audit_logs (user_id, action, details, ip_address) VALUES ($1, $2, $3, $4)',
-      [log.user_id || null, log.action, log.details, log.ip_address || null]
+      'INSERT INTO audit_logs (user_id, action, details, ip_address, prev_hash, record_hash) VALUES ($1, $2, $3, $4, $5, $6)',
+      [log.user_id || null, log.action, log.details, log.ip_address || null, prevHash || null, recordHash]
     );
+  }
+
+  async getLastAuditLogHash(): Promise<string | null> {
+    const pool = getPool();
+    const res = await pool.query(
+      'SELECT record_hash FROM audit_logs ORDER BY timestamp DESC, id DESC LIMIT 1'
+    );
+    return res.rows.length > 0 ? (res.rows[0].record_hash as string) : null;
   }
 
   async getAuditLogs(limit = 100): Promise<AuditLog[]> {

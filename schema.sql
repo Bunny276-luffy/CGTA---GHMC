@@ -2,7 +2,7 @@
 
 -- Create custom enum types
 DO $$ BEGIN
-    CREATE TYPE user_role AS ENUM ('CITIZEN', 'OFFICER', 'ADMIN', 'DEPT_HEAD');
+    CREATE TYPE user_role AS ENUM ('CITIZEN', 'OFFICER', 'ADMIN', 'DEPT_HEAD', 'THIRD_PARTY_AUDITOR');
 EXCEPTION
     WHEN duplicate_object THEN null;
 END $$;
@@ -49,6 +49,18 @@ CREATE TABLE IF NOT EXISTS complaints (
     rejection_count INT DEFAULT 0,
     citizen_confirmed BOOLEAN DEFAULT FALSE,
     closed_by_tpa BOOLEAN DEFAULT FALSE,
+    -- Omnichannel intake & jurisdiction
+    intake_channel VARCHAR(32) DEFAULT 'WEB_APP', -- WEB_APP | KEYPAD_SMS | WHATSAPP | VOICE_SOS
+    state_code VARCHAR(8),
+    municipality_name VARCHAR(128),
+    zone_id VARCHAR(32),
+    circle_id VARCHAR(32),
+    ward_id VARCHAR(32),
+    ward_name VARCHAR(128),
+    nearest_office_name VARCHAR(160),
+    -- Before/After repair verification & TPA
+    before_after_delta VARCHAR(64), -- perceptual hash / luminance delta summary
+    auditor_verdict VARCHAR(64), -- e.g. VERIFIED, PAPER_RESOLUTION_SUSPECTED, TPA_REVIEW
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     created_by_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -98,6 +110,9 @@ CREATE TABLE IF NOT EXISTS audit_logs (
     action VARCHAR(255) NOT NULL,
     details TEXT NOT NULL,
     ip_address VARCHAR(100),
+    -- Tamper-evident hash chain
+    prev_hash VARCHAR(64),
+    record_hash VARCHAR(64),
     timestamp TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -132,3 +147,16 @@ ALTER TABLE complaints ADD COLUMN IF NOT EXISTS citizen_confirmed BOOLEAN DEFAUL
 ALTER TABLE complaints ADD COLUMN IF NOT EXISTS closed_by_tpa BOOLEAN DEFAULT FALSE;
 ALTER TABLE ai_reports ADD COLUMN IF NOT EXISTS image_sha256 VARCHAR(64);
 ALTER TABLE ai_reports ADD COLUMN IF NOT EXISTS image_phash VARCHAR(64);
+-- Stage 1 omnichannel + jurisdiction + audit chain columns
+ALTER TABLE complaints ADD COLUMN IF NOT EXISTS intake_channel VARCHAR(32) DEFAULT 'WEB_APP';
+ALTER TABLE complaints ADD COLUMN IF NOT EXISTS state_code VARCHAR(8);
+ALTER TABLE complaints ADD COLUMN IF NOT EXISTS municipality_name VARCHAR(128);
+ALTER TABLE complaints ADD COLUMN IF NOT EXISTS zone_id VARCHAR(32);
+ALTER TABLE complaints ADD COLUMN IF NOT EXISTS circle_id VARCHAR(32);
+ALTER TABLE complaints ADD COLUMN IF NOT EXISTS ward_id VARCHAR(32);
+ALTER TABLE complaints ADD COLUMN IF NOT EXISTS ward_name VARCHAR(128);
+ALTER TABLE complaints ADD COLUMN IF NOT EXISTS nearest_office_name VARCHAR(160);
+ALTER TABLE complaints ADD COLUMN IF NOT EXISTS before_after_delta VARCHAR(64);
+ALTER TABLE complaints ADD COLUMN IF NOT EXISTS auditor_verdict VARCHAR(64);
+ALTER TABLE audit_logs ADD COLUMN IF NOT EXISTS prev_hash VARCHAR(64);
+ALTER TABLE audit_logs ADD COLUMN IF NOT EXISTS record_hash VARCHAR(64);

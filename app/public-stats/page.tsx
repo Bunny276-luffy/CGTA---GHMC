@@ -1,7 +1,19 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { ShieldCheck, ArrowLeft, CheckCircle, ShieldAlert, Award, AlertTriangle, TrendingUp, Layers } from "lucide-react";
+import {
+  ShieldCheck,
+  ArrowLeft,
+  CheckCircle2,
+  ShieldAlert,
+  AlertTriangle,
+  TrendingUp,
+  Layers,
+  Building2,
+  Lock,
+  RefreshCw,
+} from "lucide-react";
+import { CommandHeader } from "../../components/CommandHeader";
 import Link from "next/link";
 
 interface PublicStats {
@@ -22,6 +34,37 @@ interface PublicStats {
     duplicatesFlagged: number;
     manipulationFlagged: number;
   };
+  auditChain?: {
+    valid: boolean;
+    algorithm: string;
+    totalEntries: number;
+    verifiedEntries: number;
+    legacyEntries: number;
+    headHash: string | null;
+  } | null;
+  southIndia?: {
+    available: boolean;
+    totalOffices: number;
+    majorOffices: number;
+    minorOffices: number;
+    gazetteerPlaces: number;
+    byState: Array<{ stateCode: string; state: string; tier: string; count: number }>;
+    byClassification: Array<{ tier: string; classification: string; count: number }>;
+  };
+  publicFeed?: Array<{
+    maskedId: string;
+    wardId: string;
+    wardName: string;
+    category: string;
+    severity: string;
+    status: string;
+    description: string;
+    intakeChannel?: string;
+    stateCode?: string;
+    municipalityName?: string;
+    createdAt: string;
+    anonymous?: boolean;
+  }>;
   generatedAt: string;
 }
 
@@ -54,219 +97,317 @@ export default function PublicStatsPage() {
   const complaints = data?.complaints;
   const verification = data?.verification;
   const categories = data?.categories ?? [];
+  const southIndia = data?.southIndia;
+  const chain = data?.auditChain;
+  const publicFeed = data?.publicFeed ?? [];
+
+  // Aggregate by state
+  const stateRows = (() => {
+    if (!southIndia?.byState) return [];
+    const map = new Map<string, { stateCode: string; state: string; major: number; minor: number; total: number }>();
+    for (const r of southIndia.byState) {
+      const cur = map.get(r.stateCode) || { stateCode: r.stateCode, state: r.state, major: 0, minor: 0, total: 0 };
+      if (r.tier === "MAJOR") cur.major += r.count;
+      else cur.minor += r.count;
+      cur.total += r.count;
+      map.set(r.stateCode, cur);
+    }
+    return Array.from(map.values()).sort((a, b) => b.total - a.total);
+  })();
 
   return (
-    <div className="relative min-h-screen bg-[#0A0F1E] text-slate-100 flex flex-col">
-      <div className="absolute top-[10%] left-[5%] h-[500px] w-[500px] rounded-full bg-blue-500/5 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[10%] right-[5%] h-[500px] w-[500px] rounded-full bg-indigo-500/5 blur-[120px] pointer-events-none" />
-
-      <header className="border-b border-white/5 bg-[#0A0F1E]/75 backdrop-blur-md sticky top-0 z-50">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-6">
-            <Link
-              href="/"
-              className="h-9 w-9 bg-slate-900 border border-white/5 hover:border-blue-500/20 text-slate-400 hover:text-white rounded-lg flex items-center justify-center transition-all shadow-sm"
-            >
-              <ArrowLeft className="h-4 w-4" />
-            </Link>
-            <div className="flex items-center gap-2">
-              <div className="h-7 w-7 rounded bg-gradient-to-tr from-blue-500 to-indigo-700 flex items-center justify-center">
-                <ShieldCheck className="h-4 w-4 text-white" />
-              </div>
-              <span className="text-sm font-black tracking-wider text-white">
-                CIVIC<span className="text-blue-400">TRUST</span>
-              </span>
-            </div>
-          </div>
-          <span className={`text-xs font-bold px-3 py-1 rounded-full border ${
-            dbUnavailable
-              ? "text-rose-400 bg-rose-950/20 border-rose-500/20"
-              : "text-indigo-400 bg-indigo-950/20 border-indigo-500/10"
-          }`}>
-            {dbUnavailable ? "Ledger Unavailable" : "Open Civic Data Ledger"}
+    <div className="min-h-screen bg-[#0B0E14] text-slate-100 flex flex-col">
+      <CommandHeader />
+      <div className="border-b border-[#1E2633] bg-[#0B0E14]/90">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-3">
+          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-400">
+            Open Civic Data Ledger · Real-Time SQLite Aggregates
           </span>
+          <div className="flex items-center gap-3">
+            {chain && (
+              <span
+                className={`text-[10px] font-mono font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md border flex items-center gap-1.5 ${
+                  chain.valid
+                    ? "text-emerald-300 bg-emerald-950/40 border-emerald-500/30"
+                    : "text-rose-300 bg-rose-950/40 border-rose-500/30"
+                }`}
+              >
+                <Lock className="h-3 w-3" />
+                {chain.valid ? "HMAC Chain Valid" : "Chain Tamper Alert"}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={load}
+              className="h-8 px-3 rounded-lg border border-[#2A3446] bg-[#12161F] hover:bg-[#192131] text-[11px] font-mono text-slate-300 flex items-center gap-1.5"
+            >
+              <RefreshCw className={`h-3 w-3 ${loading ? "animate-spin" : ""}`} />
+              Refresh
+            </button>
+          </div>
         </div>
-      </header>
+      </div>
 
-      <main className="flex-grow mx-auto max-w-7xl px-6 py-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-        <div className="lg:col-span-7 space-y-8 text-left">
-
-          <div>
-            <h2 className="text-2xl font-black text-white text-glow">Public Transparency Ledger</h2>
-            <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-              Live aggregate figures computed directly from the grievance ledger. When the ledger is
-              empty, the figures below are zero — no placeholder statistics are shown.
+      <main className="flex-grow mx-auto max-w-7xl px-6 py-10 w-full space-y-8 text-left">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-6">
+          <div className="space-y-1.5 max-w-2xl">
+            <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-indigo-400 font-semibold">
+              Open Civic Data Ledger
             </p>
-            <p className="text-[10px] text-slate-600 mt-2 leading-relaxed">
-              CivicTrust is a project implementation modelled on the current GHMC 6-zone / 30-circle /
-              150-ward administrative structure. It is not an official GHMC deployment.
+            <h1 className="text-2xl md:text-3xl font-bold text-slate-100 tracking-tight">
+              South India &amp; GHMC Public Accountability Ledger
+            </h1>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Live aggregate statistics computed directly from SQLite. All public feed records are
+              PII-redacted to <span className="font-mono text-slate-200">CIT-XXXX</span> masked IDs.
             </p>
           </div>
-
-          {dbUnavailable && (
-            <div className="p-5 rounded-2xl bg-rose-500/10 border border-rose-500/30 space-y-3">
-              <div className="flex items-start gap-2.5 text-xs text-rose-400">
-                <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0" />
-                <span>
-                  DATABASE UNAVAILABLE — live statistics cannot be loaded. This page will not display
-                  placeholder data.
-                </span>
-              </div>
-              <button
-                onClick={load}
-                className="px-3.5 py-2 rounded-xl bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-bold"
-              >
-                Retry Connection
-              </button>
-            </div>
+          {data?.generatedAt && (
+            <span className="text-[11px] font-mono text-slate-500">
+              Snapshot: {new Date(data.generatedAt).toLocaleString()}
+            </span>
           )}
+        </div>
 
-          {!dbUnavailable && complaints && (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="glass-panel p-5 rounded-xl border-white/5 flex gap-3 items-center">
-                <div className="h-9 w-9 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 border border-blue-500/20">
-                  <Layers className="h-5 w-5" />
-                </div>
-                <div>
-                  <h4 className="text-sm text-slate-400">Total Grievances</h4>
-                  <p className="text-lg font-black text-white mt-0.5">{complaints.total}</p>
-                </div>
-              </div>
+        {dbUnavailable && (
+          <div className="p-4 rounded-xl bg-rose-950/30 border border-rose-500/30 flex items-center gap-3 text-xs text-rose-200">
+            <AlertTriangle className="h-4 w-4 text-rose-400 flex-shrink-0" />
+            <span>Database unavailable — live statistics cannot be loaded. No placeholder figures are shown.</span>
+          </div>
+        )}
 
-              <div className="glass-panel p-5 rounded-xl border-white/5 flex gap-3 items-center">
-                <div className="h-9 w-9 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 border border-indigo-500/20">
-                  <CheckCircle className="h-5 w-5" />
-                </div>
-                <div>
-                  <h4 className="text-sm text-slate-400">Resolved &amp; Closed</h4>
-                  <p className="text-lg font-black text-white mt-0.5">{complaints.resolved}</p>
-                </div>
+        {/* Top KPI Row */}
+        {!dbUnavailable && (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="rounded-xl border border-slate-800 bg-[#0F172A] p-5 space-y-1">
+              <div className="flex items-center justify-between text-slate-400">
+                <span className="text-[11px] font-mono uppercase tracking-wider">Total Grievances</span>
+                <Layers className="h-4 w-4 text-indigo-400" />
               </div>
-
-              <div className="glass-panel p-5 rounded-xl border-white/5 flex gap-3 items-center">
-                <div className="h-9 w-9 rounded-lg bg-rose-500/10 flex items-center justify-center text-rose-400 border border-rose-500/20">
-                  <ShieldAlert className="h-5 w-5" />
-                </div>
-                <div>
-                  <h4 className="text-sm text-slate-400">In TPA Review</h4>
-                  <p className="text-lg font-black text-white mt-0.5">{complaints.tpaReview}</p>
-                </div>
-              </div>
+              <p className="text-2xl font-bold font-mono text-slate-100">{complaints?.total ?? 0}</p>
             </div>
-          )}
-
-          {/* Status pipeline */}
-          {!dbUnavailable && complaints && (
-            <div className="glass-panel rounded-2xl border-white/5 overflow-hidden">
-              <div className="p-5 border-b border-white/5 flex justify-between items-center bg-slate-900/30">
-                <span className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
-                  <TrendingUp className="h-4 w-4 text-blue-400" />
-                  Grievance Lifecycle Distribution
-                </span>
-                <span className="text-[10px] text-slate-500">
-                  Updated {new Date(data!.generatedAt).toLocaleTimeString()}
-                </span>
+            <div className="rounded-xl border border-slate-800 bg-[#0F172A] p-5 space-y-1">
+              <div className="flex items-center justify-between text-slate-400">
+                <span className="text-[11px] font-mono uppercase tracking-wider">Resolved &amp; Closed</span>
+                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
               </div>
-
-              <div className="divide-y divide-white/5 text-xs">
-                {[
-                  { label: "Submitted (awaiting verification routing)", value: complaints.submitted },
-                  { label: "Assigned to field officers", value: complaints.assigned },
-                  { label: "In progress (field work underway)", value: complaints.inProgress },
-                  { label: "Resolved / closed after confirmation", value: complaints.resolved },
-                  { label: "Routed to third-party audit", value: complaints.tpaReview }
-                ].map((row) => (
-                  <div key={row.label} className="p-4 flex items-center justify-between text-slate-300">
-                    <span>{row.label}</span>
-                    <span className="font-mono font-black text-white">{row.value}</span>
-                  </div>
-                ))}
-              </div>
+              <p className="text-2xl font-bold font-mono text-emerald-300">{complaints?.resolved ?? 0}</p>
             </div>
-          )}
+            <div className="rounded-xl border border-slate-800 bg-[#0F172A] p-5 space-y-1">
+              <div className="flex items-center justify-between text-slate-400">
+                <span className="text-[11px] font-mono uppercase tracking-wider">Locked in TPA Review</span>
+                <ShieldAlert className="h-4 w-4 text-amber-400" />
+              </div>
+              <p className="text-2xl font-bold font-mono text-amber-300">{complaints?.tpaReview ?? 0}</p>
+            </div>
+            <div className="rounded-xl border border-slate-800 bg-[#0F172A] p-5 space-y-1">
+              <div className="flex items-center justify-between text-slate-400">
+                <span className="text-[11px] font-mono uppercase tracking-wider">Real OSM Offices</span>
+                <Building2 className="h-4 w-4 text-slate-300" />
+              </div>
+              <p className="text-2xl font-bold font-mono text-slate-100">
+                {(southIndia?.totalOffices ?? 0).toLocaleString()}
+              </p>
+              <p className="text-[10px] font-mono text-slate-500">
+                {(southIndia?.majorOffices ?? 0).toLocaleString()} major · {(southIndia?.minorOffices ?? 0).toLocaleString()} minor
+              </p>
+            </div>
+          </div>
+        )}
 
-          {/* Category breakdown */}
-          {!dbUnavailable && (
-            <div className="glass-panel rounded-2xl border-white/5 overflow-hidden">
-              <div className="p-5 border-b border-white/5 flex justify-between items-center bg-slate-900/30">
-                <span className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
-                  <Award className="h-4 w-4 text-blue-400" />
-                  Grievances by Category
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left Column */}
+          <div className="lg:col-span-7 space-y-6">
+            {/* South India Office Coverage Table */}
+            <div className="rounded-xl border border-slate-800 bg-[#0F172A] overflow-hidden">
+              <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+                  <Building2 className="h-4 w-4 text-indigo-400" />
+                  South India Municipal &amp; Local Office Coverage
+                </span>
+                <span className="text-[10px] font-mono text-slate-500">
+                  Source: southern-zone-latest.osm.pbf
                 </span>
               </div>
-              {categories.length === 0 ? (
-                <div className="p-6 text-center text-xs text-slate-400">
-                  No grievances recorded yet. Categories will appear as citizens file verified reports.
+              {stateRows.length === 0 ? (
+                <div className="p-6 text-xs text-slate-500 text-center">
+                  South India civic office database not yet populated.
                 </div>
               ) : (
-                <div className="divide-y divide-white/5 text-xs">
-                  {categories.map((row) => (
-                    <div key={row.category} className="p-4 flex items-center justify-between text-slate-300">
-                      <span>{row.category}</span>
-                      <span className="font-mono font-black text-white">{row.count}</span>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-xs font-mono">
+                    <thead className="bg-slate-950/60 text-slate-400 border-b border-slate-800">
+                      <tr>
+                        <th className="text-left px-5 py-3 font-semibold uppercase tracking-wider">State / UT</th>
+                        <th className="text-right px-4 py-3 font-semibold uppercase tracking-wider">Major</th>
+                        <th className="text-right px-4 py-3 font-semibold uppercase tracking-wider">Minor</th>
+                        <th className="text-right px-5 py-3 font-semibold uppercase tracking-wider">Total</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/80">
+                      {stateRows.map((s) => (
+                        <tr key={s.stateCode} className="hover:bg-slate-900/60">
+                          <td className="px-5 py-3 text-slate-200 font-sans font-medium">
+                            {s.state} <span className="font-mono text-[10px] text-slate-500 ml-1">({s.stateCode})</span>
+                          </td>
+                          <td className="px-4 py-3 text-right text-indigo-300">{s.major.toLocaleString()}</td>
+                          <td className="px-4 py-3 text-right text-emerald-300">{s.minor.toLocaleString()}</td>
+                          <td className="px-5 py-3 text-right text-slate-100 font-bold">{s.total.toLocaleString()}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+
+            {/* PII-Redacted Public Feed */}
+            <div className="rounded-xl border border-slate-800 bg-[#0F172A] overflow-hidden">
+              <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-200">
+                  PII-Redacted Public Grievance Feed
+                </span>
+                <span className="text-[10px] font-mono text-slate-500">CIT-XXXX Masked</span>
+              </div>
+              {publicFeed.length === 0 ? (
+                <div className="p-6 text-xs text-slate-500 text-center">
+                  No complaints recorded on the ledger yet.
+                </div>
+              ) : (
+                <div className="divide-y divide-slate-800/80">
+                  {publicFeed.map((item, i) => (
+                    <div key={`${item.maskedId}-${i}`} className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                      <div className="space-y-0.5">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-mono font-bold text-indigo-300">{item.maskedId}</span>
+                          <span className="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-[10px] font-mono text-slate-300">
+                            {item.intakeChannel || "WEB_APP"}
+                          </span>
+                          <span className="text-slate-400">{item.category}</span>
+                        </div>
+                        <p className="text-[11px] text-slate-400">
+                          {item.wardName} {item.stateCode ? `· ${item.stateCode}` : ""}
+                        </p>
+                      </div>
+                      <span
+                        className={`self-start sm:self-center px-2 py-0.5 rounded text-[10px] font-mono font-semibold border ${
+                          item.status === "CLOSED" || item.status === "RESOLVED"
+                            ? "border-emerald-500/30 bg-emerald-950/40 text-emerald-300"
+                            : item.status === "TPA_REVIEW"
+                            ? "border-amber-500/30 bg-amber-950/40 text-amber-300"
+                            : "border-slate-700 bg-slate-900 text-slate-300"
+                        }`}
+                      >
+                        {item.status}
+                      </span>
                     </div>
                   ))}
                 </div>
               )}
             </div>
-          )}
-
-        </div>
-
-        <div className="lg:col-span-5 space-y-6 text-left">
-
-          {!dbUnavailable && verification && (
-            <div className="glass-panel p-6 rounded-2xl border-white/5 space-y-4">
-              <div className="border-b border-white/5 pb-3">
-                <h3 className="text-xs font-bold text-white uppercase tracking-wider">Evidence Verification Integrity</h3>
-                <p className="text-[10px] text-slate-500 mt-1">
-                  Aggregate output of the 13-stage verification engine across all submissions.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div className="p-3.5 rounded-xl bg-slate-900/50 border border-white/5">
-                  <span className="text-[9px] font-mono uppercase text-slate-500 block">Evidence Audited</span>
-                  <span className="text-lg font-black font-mono text-white">{verification.evidenceAudited}</span>
-                </div>
-                <div className="p-3.5 rounded-xl bg-slate-900/50 border border-white/5">
-                  <span className="text-[9px] font-mono uppercase text-slate-500 block">Avg Trust Score</span>
-                  <span className="text-lg font-black font-mono text-indigo-400">{verification.avgTrustScore}</span>
-                </div>
-                <div className="p-3.5 rounded-xl bg-slate-900/50 border border-white/5">
-                  <span className="text-[9px] font-mono uppercase text-slate-500 block">Duplicates Flagged</span>
-                  <span className="text-lg font-black font-mono text-amber-400">{verification.duplicatesFlagged}</span>
-                </div>
-                <div className="p-3.5 rounded-xl bg-slate-900/50 border border-white/5">
-                  <span className="text-[9px] font-mono uppercase text-slate-500 block">Manipulation Signals</span>
-                  <span className="text-lg font-black font-mono text-rose-400">{verification.manipulationFlagged}</span>
-                </div>
-              </div>
-            </div>
-          )}
-
-          <div className="glass-panel p-6 rounded-2xl border-white/5 space-y-3">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider">How Verification Works</h4>
-            <p className="text-[11px] text-slate-400 leading-relaxed">
-              Each submission passes through a 13-stage pipeline: file validation, image quality checks,
-              EXIF metadata extraction, error-level analysis, GPS verification, GHMC boundary geofencing,
-              timestamp consistency, OCR, object detection, duplicate detection (SHA-256 and perceptual
-              hashing), context correlation, an evidence-based trust score, and an explainable report.
-            </p>
-            <p className="text-[11px] text-slate-400 leading-relaxed">
-              AI assists the assessment; it is not the authority. Manipulation signals are treated as
-              indicators for human audit — never as automatic proof of fraud. Critical workflow decisions
-              are governed by deterministic rules.
-            </p>
           </div>
 
-          {loading && (
-            <div className="p-6 text-center text-xs text-slate-500 font-mono">Loading live ledger statistics…</div>
-          )}
+          {/* Right Column */}
+          <div className="lg:col-span-5 space-y-6">
+            {/* Lifecycle Distribution */}
+            {complaints && (
+              <div className="rounded-xl border border-slate-800 bg-[#0F172A] overflow-hidden">
+                <div className="px-5 py-4 border-b border-slate-800">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+                    <TrendingUp className="h-4 w-4 text-indigo-400" />
+                    Grievance Lifecycle
+                  </span>
+                </div>
+                <div className="divide-y divide-slate-800/80 text-xs">
+                  {[
+                    { label: "Submitted", value: complaints.submitted },
+                    { label: "Assigned to Officer", value: complaints.assigned },
+                    { label: "In Progress", value: complaints.inProgress },
+                    { label: "Resolved / Closed", value: complaints.resolved },
+                    { label: "Locked in TPA Review", value: complaints.tpaReview },
+                  ].map((row) => (
+                    <div key={row.label} className="px-5 py-3 flex justify-between items-center text-slate-300">
+                      <span>{row.label}</span>
+                      <span className="font-mono font-bold text-slate-100">{row.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
+            {/* 18-Stage Verification Stats */}
+            {verification && (
+              <div className="rounded-xl border border-slate-800 bg-[#0F172A] p-5 space-y-4">
+                <div className="border-b border-slate-800 pb-3">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-200">
+                    18-Stage Verification Metrics
+                  </h3>
+                  <p className="text-[11px] text-slate-400 mt-1">
+                    Strict EXIF freshness (&lt;=48h), GPS (&lt;=250m), dHash (&lt;=6), and ELA anomaly detection.
+                  </p>
+                </div>
+                <div className="grid grid-cols-2 gap-3 font-mono">
+                  <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
+                    <span className="text-[10px] uppercase text-slate-500 block">Audited</span>
+                    <span className="text-lg font-bold text-slate-100">{verification.evidenceAudited}</span>
+                  </div>
+                  <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
+                    <span className="text-[10px] uppercase text-slate-500 block">Avg Trust</span>
+                    <span className="text-lg font-bold text-indigo-300">{verification.avgTrustScore}</span>
+                  </div>
+                  <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
+                    <span className="text-[10px] uppercase text-slate-500 block">Duplicates</span>
+                    <span className="text-lg font-bold text-amber-300">{verification.duplicatesFlagged}</span>
+                  </div>
+                  <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
+                    <span className="text-[10px] uppercase text-slate-500 block">Manipulation</span>
+                    <span className="text-lg font-bold text-rose-300">{verification.manipulationFlagged}</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Category Breakdown */}
+            <div className="rounded-xl border border-slate-800 bg-[#0F172A] overflow-hidden">
+              <div className="px-5 py-4 border-b border-slate-800">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-200">
+                  By Category
+                </span>
+              </div>
+              {categories.length === 0 ? (
+                <div className="p-5 text-xs text-slate-500 text-center">No categories recorded yet.</div>
+              ) : (
+                <div className="divide-y divide-slate-800/80 text-xs">
+                  {categories.map((c) => (
+                    <div key={c.category} className="px-5 py-3 flex justify-between items-center text-slate-300">
+                      <span>{c.category}</span>
+                      <span className="font-mono font-bold text-slate-100">{c.count}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* HMAC Chain Summary */}
+            {chain && (
+              <div className="rounded-xl border border-slate-800 bg-[#0F172A] p-5 space-y-2.5 text-xs">
+                <h3 className="font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+                  <Lock className="h-3.5 w-3.5 text-emerald-400" />
+                  Audit Chain Integrity ({chain.algorithm})
+                </h3>
+                <div className="grid grid-cols-2 gap-2 font-mono text-[11px] text-slate-300">
+                  <div>Total Logs: <span className="text-white font-bold">{chain.totalEntries}</span></div>
+                  <div>Verified: <span className="text-emerald-300 font-bold">{chain.verifiedEntries}</span></div>
+                </div>
+                {chain.headHash && (
+                  <p className="text-[10px] font-mono text-slate-500 break-all bg-slate-950/60 border border-slate-800 rounded p-2">
+                    HEAD: {chain.headHash}
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
         </div>
-
       </main>
     </div>
   );

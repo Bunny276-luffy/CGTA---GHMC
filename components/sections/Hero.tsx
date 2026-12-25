@@ -100,8 +100,8 @@ export default function HeroSection() {
           </div>
 
           <div className="p-3.5 rounded-lg bg-blue-50 border border-blue-200 text-xs text-blue-900 leading-relaxed font-medium">
-            1. Photo & GPS evidence captured onsite.<br />
-            2. AI checks camera EXIF, geofence, and duplicate records.<br />
+            1. Photo &amp; GPS evidence captured onsite.<br />
+            2. 18-Stage Forensic Engine checks camera EXIF, geofence, ELA tamper &amp; duplicates.<br />
             3. Dispatched to field officer with verified proof.
           </div>
         </div>

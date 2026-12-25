@@ -4,6 +4,14 @@ export interface User {
   name: string;
   role: string;
   password_hash: string;
+  phone?: string | null;
+  staff_id?: string | null;
+  municipality_code?: string | null;
+  ward_id?: string | null;
+  ward_name?: string | null;
+  office_id?: string | null;
+  office_name?: string | null;
+  default_anonymous?: boolean | number;
   created_at?: Date | string;
   updated_at?: Date | string;
 }
@@ -29,6 +37,21 @@ export interface Complaint {
   updated_at?: Date | string;
   created_by_id: string;
   assigned_officer_id?: string;
+  // Omnichannel intake & jurisdiction
+  intake_channel?: string;
+  state_code?: string;
+  municipality_name?: string;
+  zone_id?: string;
+  circle_id?: string;
+  ward_id?: string;
+  ward_name?: string;
+  nearest_office_name?: string;
+  parent_office_name?: string;
+  minor_office_name?: string;
+  whistleblower_pseudonym?: string;
+  // Before/After repair verification & TPA
+  before_after_delta?: string;
+  auditor_verdict?: string;
 }
 
 export interface Evidence {
@@ -62,6 +85,8 @@ export interface AuditLog {
   action: string;
   details: string;
   ip_address?: string;
+  prev_hash?: string;
+  record_hash?: string;
   timestamp?: Date | string;
 }
 
@@ -119,6 +144,7 @@ export interface DatabaseRepository {
   getComplaintsByUserId(userId: string): Promise<Complaint[]>;
   getAllComplaints(): Promise<Complaint[]>;
   getComplaintsByOfficerId(officerId: string): Promise<Complaint[]>;
+  getComplaintsByOfficerScope?(officerId: string, wardId?: string | null, officeName?: string | null): Promise<Complaint[]>;
   updateComplaintStatus(
     complaintId: string,
     status: string,
@@ -128,6 +154,8 @@ export interface DatabaseRepository {
       rejectionCount?: number;
       citizenConfirmed?: boolean;
       closedByTpa?: boolean;
+      beforeAfterDelta?: string;
+      auditorVerdict?: string;
     }
   ): Promise<void>;
 
@@ -149,6 +177,17 @@ export interface DatabaseRepository {
   // Audit
   createAuditLog(log: Omit<AuditLog, 'id' | 'timestamp'>): Promise<void>;
   getAuditLogs(limit?: number): Promise<AuditLog[]>;
+  getLastAuditLogHash(): Promise<string | null>;
+  verifyAuditChain?(): Promise<{
+    valid: boolean;
+    algorithm: string;
+    totalEntries: number;
+    verifiedEntries: number;
+    legacyEntries: number;
+    brokenAtId: string | null;
+    brokenReason: string | null;
+    headHash: string | null;
+  }>;
 
   // System Errors & Logging
   createSystemError(error: Omit<SystemErrorLog, 'id' | 'timestamp'>): Promise<void>;

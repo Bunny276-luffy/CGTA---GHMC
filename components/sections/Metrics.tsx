@@ -1,214 +1,95 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { HeartHandshake, Building2, ShieldCheck, ArrowRight } from "lucide-react";
-import { CivicTrustAssets } from "../../data/images";
+import React from "react";
+import { Building2, ShieldCheck, Lock, Radio } from "lucide-react";
 
-interface ImpactItem {
-  id: string;
-  badge: string;
-  title: string;
-  description: string;
-  metric: string;
-  metricSub: string;
-  color: string;
-  glowColor: string;
-  borderColor: string;
-  icon: React.ReactNode;
-}
+const PILLARS = [
+  {
+    code: "01",
+    badge: "South India Coverage",
+    title: "Dual-Tier Office Routing",
+    description:
+      "Every complaint across TS, AP, KA, TN, KL, and PY resolves to both the nearest minor local ward or panchayat office and its parent major municipal corporation, collectorate, or utility division.",
+    metric: "6 States & UTs · 150 GHMC Wards",
+    icon: Building2,
+  },
+  {
+    code: "02",
+    badge: "18-Stage Verification",
+    title: "Anti-Fraud Evidence Gate",
+    description:
+      "Single-use verification tokens, ELA splice analysis, dHash duplicate blocking (Hamming <= 6), EXIF GPS consistency (<= 250m), and 48-hour timestamp freshness run server-side on every submission.",
+    metric: "Zero-Tolerance Replay Guards",
+    icon: ShieldCheck,
+  },
+  {
+    code: "03",
+    badge: "Paper-Resolution Lock",
+    title: "Independent TPA Arbitration",
+    description:
+      "Officer resolution requires live on-site GPS within 80m, post-complaint EXIF timestamp, and structural before-vs-after visual delta. Suspected paper resolutions lock straight into TPA_REVIEW.",
+    metric: "HMAC-SHA256 Hash-Chained Ledger",
+    icon: Lock,
+  },
+  {
+    code: "04",
+    badge: "Omnichannel Access",
+    title: "Web, Keypad SMS & WhatsApp",
+    description:
+      "Reaches citizens with or without smartphones via Web App (EN/TE/HI voice dictation + IndexedDB offline outbox), deterministic keypad SMS routing, and structured WhatsApp intake.",
+    metric: "AES-256-GCM Privacy Vault",
+    icon: Radio,
+  },
+];
 
 export default function ServiceToSocietySection() {
-  const [activeId, setActiveId] = useState<string | null>("infra");
-  const [currentImageIdx, setCurrentImageIdx] = useState(0);
-
-  // Verified Local High-Resolution Municipal & Infrastructure Visual Assets
-  const realWorldSocialServiceImages = [
-    CivicTrustAssets.pothole,
-    CivicTrustAssets.controlRoom,
-    CivicTrustAssets.citizenReporting,
-    CivicTrustAssets.dashboard,
-    CivicTrustAssets.ledger
-  ];
-
-  // Auto-switch background image slideshow every 2 seconds
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentImageIdx((prev) => (prev + 1) % realWorldSocialServiceImages.length);
-    }, 2000);
-    return () => clearInterval(timer);
-  }, [realWorldSocialServiceImages.length]);
-
-  // 5-Second Auto-Disappear Timer for Detail Text Box
-  useEffect(() => {
-    if (!activeId) return;
-
-    const timer = setTimeout(() => {
-      setActiveId(null); // Detail text box automatically closes after 5 seconds!
-    }, 5000);
-
-    return () => clearTimeout(timer);
-  }, [activeId]);
-
-  const items: ImpactItem[] = [
-    {
-      id: "infra",
-      badge: "100m GPS Geofence Rule",
-      title: "Deterministic Geofencing",
-      description: "Resolution claims are checked server-side against a deterministic 100 m geofence rule using the officer's on-site GPS. Evidence outside tolerance is routed to audit instead of being accepted.",
-      metric: "Rule-Based Validation",
-      metricSub: "Fail-Closed Design",
-      color: "text-indigo-400",
-      glowColor: "shadow-indigo-500/40 border-indigo-500/70 bg-indigo-950/90",
-      borderColor: "border-indigo-500/40 bg-black/90",
-      icon: <Building2 className="h-6 w-6 text-indigo-400" />
-    },
-    {
-      id: "empower",
-      badge: "EXIF & Duplicate Signals",
-      title: "Evidence Quality Signals",
-      description: "Camera metadata, error-level analysis, and SHA-256 / perceptual-hash duplicate checks give reviewers evidence-based signals about each submission. Signals inform review — they never auto-reject a citizen.",
-      metric: "Explainable Assessment",
-      metricSub: "Signals, Not Verdicts",
-      color: "text-amber-400",
-      glowColor: "shadow-amber-500/40 border-amber-500/70 bg-amber-950/90",
-      borderColor: "border-amber-500/40 bg-black/90",
-      icon: <HeartHandshake className="h-6 w-6 text-amber-400" />
-    },
-    {
-      id: "audit",
-      badge: "TPA Audit Trail",
-      title: "Auditable Accountability",
-      description: "Every status change, assignment, and disputed resolution is recorded in the audit ledger with the actor, timestamp, and verification facts. Disputed resolutions escalate to third-party audit review.",
-      metric: "Complete Audit Trail",
-      metricSub: "Every Action Recorded",
-      color: "text-emerald-400",
-      glowColor: "shadow-emerald-500/40 border-emerald-500/70 bg-emerald-950/90",
-      borderColor: "border-emerald-500/40 bg-black/90",
-      icon: <ShieldCheck className="h-6 w-6 text-emerald-400" />
-    }
-  ];
-
-  const activeItem = items.find((i) => i.id === activeId);
-
   return (
-    <section className="py-28 border-y border-white/10 bg-black relative z-10 overflow-hidden my-12 shadow-2xl min-h-[580px]">
-
-      {/* High Visibility Background Image Slideshow */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <AnimatePresence mode="wait">
-          <motion.img
-            key={currentImageIdx}
-            src={realWorldSocialServiceImages[currentImageIdx]}
-            alt="Real-World Social Service"
-            initial={{ opacity: 0, scale: 1.04 }}
-            animate={{ opacity: 0.55, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.6, ease: "easeInOut" }}
-            className="w-full h-full object-cover"
-          />
-        </AnimatePresence>
-
-        {/* Soft Vignette Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-black/60" />
-      </div>
-
-      {/* Main Content */}
-      <div className="mx-auto max-w-7xl px-6 relative z-10 space-y-14">
-
-        {/* BIG Title (Fully Visible, No Descender Clipping) */}
-        <div className="text-center space-y-4 max-w-full mx-auto px-4 py-2 overflow-visible">
-          <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight font-sans text-center leading-normal pb-3 block w-full whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-r from-indigo-200 via-indigo-300 to-emerald-300 overflow-visible">
-            Empowering Service to Society
+    <section className="py-20 border-y border-slate-800/80 bg-[#0B1221] relative z-10">
+      <div className="mx-auto max-w-7xl px-6 space-y-12">
+        <div className="max-w-2xl space-y-2.5 text-left">
+          <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-indigo-400 font-semibold">
+            Institutional Controls
+          </p>
+          <h2 className="text-2xl md:text-4xl font-bold text-slate-100 tracking-tight">
+            Built for Verifiable Civic Accountability
           </h2>
+          <p className="text-sm text-slate-400 leading-relaxed">
+            Deterministic rules govern every jurisdictional routing decision, evidence gate, and closure sign-off.
+          </p>
         </div>
 
-        {/* Vertical Sphere Column (Left) + Detail Box beside it (Right - Auto-Closes in 5 Seconds!) */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center max-w-5xl mx-auto min-h-[240px]">
-
-          {/* Left: Vertical Sphere Buttons Column */}
-          <div className="md:col-span-5 flex md:flex-col justify-center items-start gap-6">
-            {items.map((item) => {
-              const isSelected = activeId === item.id;
-              return (
-                <div
-                  key={item.id}
-                  onMouseEnter={() => setActiveId(item.id)}
-                  onClick={() => setActiveId(item.id)}
-                  className="flex items-center gap-4 cursor-pointer group"
-                >
-                  {/* Glowing Sphere Button */}
-                  <div
-                    className={`h-16 w-16 rounded-full flex items-center justify-center transition-all duration-300 border shadow-2xl flex-shrink-0 ${
-                      isSelected
-                        ? `${item.glowColor} scale-110`
-                        : "bg-black/90 border-white/20 text-slate-400 hover:border-white/50 hover:scale-105"
-                    }`}
-                  >
-                    {item.icon}
-                  </div>
-
-                  {/* Button Text in Sans-Serif Heading Font */}
-                  <span className={`text-sm sm:text-base font-sans font-bold tracking-tight transition-colors ${
-                    isSelected ? item.color : "text-slate-300 group-hover:text-white"
-                  }`}>
-                    {item.title}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Right: Expandable Detail Text Box (Auto-Disappears after 5 Seconds!) */}
-          <div
-            className="md:col-span-7 h-full flex items-center"
-            onMouseLeave={() => setActiveId(null)}
-          >
-            <AnimatePresence mode="wait">
-              {activeItem && (
-                <motion.div
-                  key={activeItem.id}
-                  initial={{ opacity: 0, x: 15, scale: 0.97 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={{ opacity: 0, x: -15, scale: 0.97 }}
-                  transition={{ duration: 0.25, ease: "easeOut" }}
-                  className={`w-full p-7 rounded-3xl border ${activeItem.borderColor} backdrop-blur-2xl shadow-2xl space-y-4 bg-black/95`}
-                >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {PILLARS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.code}
+                className="rounded-xl border border-slate-800 bg-[#0F172A] p-5 flex flex-col justify-between gap-5 text-left hover:border-slate-700 transition-colors"
+              >
+                <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2.5 rounded-2xl bg-black border border-white/10">
-                        {activeItem.icon}
-                      </div>
-                      <div>
-                        <span className={`text-[10px] font-mono font-bold uppercase tracking-wider ${activeItem.color}`}>
-                          {activeItem.badge}
-                        </span>
-                        <h3 className="text-lg font-bold text-white font-sans">{activeItem.title}</h3>
-                      </div>
+                    <div className="h-9 w-9 rounded-lg border border-slate-700 bg-slate-950 flex items-center justify-center text-indigo-400">
+                      <Icon className="h-4.5 w-4.5" />
                     </div>
-
-                    <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono text-emerald-400 font-bold bg-emerald-950/60 px-2.5 py-1 rounded-full border border-emerald-500/30">
-                      {activeItem.metricSub}
+                    <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider">
+                      CTRL-{item.code}
                     </span>
                   </div>
-
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-sans">
-                    {activeItem.description}
-                  </p>
-
-                  <div className="pt-3 border-t border-white/10 flex items-center justify-between font-mono">
-                    <span className="text-xs text-slate-400 font-sans">Auto-closing in 5s...</span>
-                    <span className={`text-xs sm:text-sm font-bold ${activeItem.color} flex items-center gap-1.5`}>
-                      {activeItem.metric} <ArrowRight className="h-4 w-4" />
+                  <div>
+                    <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-400">
+                      {item.badge}
                     </span>
+                    <h3 className="text-base font-semibold text-slate-100 mt-0.5">{item.title}</h3>
                   </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
+                  <p className="text-xs text-slate-400 leading-relaxed">{item.description}</p>
+                </div>
+                <div className="pt-3 border-t border-slate-800/80 text-[11px] font-mono text-slate-300">
+                  {item.metric}
+                </div>
+              </div>
+            );
+          })}
         </div>
-
       </div>
     </section>
   );

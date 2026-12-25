@@ -6,6 +6,10 @@ import type { VerificationResult } from "@/lib/verification-engine";
 import { t, SupportedLanguage, LANGUAGE_NAMES } from "@/lib/i18n";
 import { fetchSessionUser, logoutAndRedirect } from "@/lib/client-auth";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
+import { OmnichannelConsole } from "@/components/OmnichannelConsole";
+import { JurisdictionSearch } from "@/components/JurisdictionSearch";
+import { CommandHeader } from "@/components/CommandHeader";
+import { enqueueOutbox, listOutbox, removeOutbox } from "@/lib/offline-outbox";
 import {
   ShieldCheck,
   PlusCircle,
@@ -26,7 +30,13 @@ import {
   RefreshCw,
   Globe,
   FolderPlus,
-  Info
+  Info,
+  Mic,
+  MicOff,
+  WifiOff,
+  EyeOff,
+  Smartphone,
+  MessageSquare,
 } from "lucide-react";
 
 import {
@@ -89,6 +99,94 @@ export default function CitizenDashboard() {
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
   const [notifications, setNotifications] = useState<string[]>([]);
   const [mounted, setMounted] = useState(false);
+
+  // Omnichannel & Anti-Fraud Controls
+  const [channel, setChannel] = useState<"web" | "sms" | "whatsapp">("web");
+  const [anonymous, setAnonymous] = useState(false);
+  const [isListening, setIsListening] = useState(false);
+  const [voiceNote, setVoiceNote] = useState<string | null>(null);
+  const [outboxCount, setOutboxCount] = useState(0);
+  const [syncingOutbox, setSyncingOutbox] = useState(false);
+  const [isOffline, setIsOffline] = useState(false);
+
+  useEffect(() => {
+    const refreshOutbox = async () => {
+      const items = await listOutbox();
+      setOutboxCount(items.length);
+    };
+    if (typeof window !== "undefined") {
+      setIsOffline(!navigator.onLine);
+      refreshOutbox();
+      const onOnline = () => { setIsOffline(false); refreshOutbox(); };
+      const onOffline = () => setIsOffline(true);
+      window.addEventListener("online", onOnline);
+      window.addEventListener("offline", onOffline);
+      return () => {
+        window.removeEventListener("online", onOnline);
+        window.removeEventListener("offline", onOffline);
+      };
+    }
+  }, []);
+
+  const startVoiceDictation = () => {
+    if (typeof window === "undefined") return;
+    const SpeechRec = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SpeechRec) {
+      setVoiceNote("Voice dictation is unavailable in this browser. Type details manually.");
+      return;
+    }
+    try {
+      const recognition = new SpeechRec();
+      recognition.lang = lang === "te" ? "te-IN" : lang === "hi" ? "hi-IN" : "en-IN";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      setIsListening(true);
+      setVoiceNote(`Listening in ${lang.toUpperCase()}...`);
+      recognition.onresult = (event: any) => {
+        const transcript = event?.results?.[0]?.[0]?.transcript || "";
+        if (transcript) {
+          setDescription((prev) => (prev ? `${prev} ${transcript}` : transcript));
+          setVoiceNote(`Captured (${lang.toUpperCase()}): "${transcript}"`);
+        }
+      };
+      recognition.onerror = () => {
+        setVoiceNote("Microphone permission denied or speech not detected.");
+        setIsListening(false);
+      };
+      recognition.onend = () => setIsListening(false);
+      recognition.start();
+    } catch {
+      setVoiceNote("Unable to start voice recognition.");
+      setIsListening(false);
+    }
+  };
+
+  const syncOfflineOutbox = async () => {
+    setSyncingOutbox(true);
+    try {
+      const items = await listOutbox();
+      let synced = 0;
+      for (const item of items) {
+        const res = await fetch("/api/complaints/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify(item.payload),
+        });
+        if (res.ok) {
+          await removeOutbox(item.id);
+          synced++;
+        }
+      }
+      const remaining = await listOutbox();
+      setOutboxCount(remaining.length);
+      if (synced > 0) {
+        setNotifications((prev) => [`Synced ${synced} queued offline grievance(s) to ledger.`, ...prev]);
+      }
+    } finally {
+      setSyncingOutbox(false);
+    }
+  };
 
   useEffect(() => {
     setMounted(true);
@@ -234,6 +332,43 @@ export default function CitizenDashboard() {
       verificationResult
     };
 
+    const submitPayload = {
+      title,
+      description,
+      category,
+      severity,
+      anonymous,
+      intakeChannel: "WEB_APP",
+      address: address || "Geolocated Site, Municipal Zone",
+      latitude,
+      longitude,
+      beforePhotoUrl: photoPreview || "",
+      photoName: photo.name,
+      exifLat: latitude,
+      exifLng: longitude,
+      exifSoftware: verificationResult?.cameraModel || "Mobile Camera Hardware Sensor",
+      createdById: currentUser?.id,
+      verificationToken: verificationResult?.verificationToken,
+      sha256Hash: verificationResult?.sha256Hash,
+      captchaToken
+    };
+
+    // Offline outbox queue when browser has no connectivity
+    if (typeof navigator !== "undefined" && !navigator.onLine) {
+      try {
+        await enqueueOutbox(submitPayload);
+        const items = await listOutbox();
+        setOutboxCount(items.length);
+        setNotifications((prev) => ["Device offline: grievance saved safely in IndexedDB Outbox. Sync once connected.", ...prev]);
+        setSubmissionError(null);
+      } catch {
+        setSubmissionError("Offline queue unavailable in this browser.");
+      } finally {
+        setSubmitting(false);
+      }
+      return;
+    }
+
     try {
       let outcome: ProcessSubmissionResult;
       try {
@@ -241,24 +376,7 @@ export default function CitizenDashboard() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           credentials: "same-origin",
-          body: JSON.stringify({
-            title,
-            description,
-            category,
-            severity,
-            address: address || "Geolocated Site, Municipal Zone",
-            latitude,
-            longitude,
-            beforePhotoUrl: photoPreview || "",
-            photoName: photo.name,
-            exifLat: latitude,
-            exifLng: longitude,
-            exifSoftware: verificationResult?.cameraModel || "Mobile Camera Hardware Sensor",
-            createdById: currentUser?.id,
-            verificationToken: verificationResult?.verificationToken,
-            sha256Hash: verificationResult?.sha256Hash,
-            captchaToken
-          })
+          body: JSON.stringify(submitPayload)
         });
 
         outcome = await processSubmissionOutcome(res, draftContext);
@@ -399,7 +517,7 @@ export default function CitizenDashboard() {
       case "ASSIGNED":
         return <span className="px-2.5 py-1 rounded-md bg-indigo-100 text-indigo-800 border border-indigo-300 font-bold text-xs flex items-center gap-1"><Info className="h-3.5 w-3.5" /> [● {t("status.assigned", lang)}]</span>;
       case "TPA_REVIEW":
-        return <span className="px-2.5 py-1 rounded-md bg-purple-100 text-purple-800 border border-purple-300 font-bold text-xs flex items-center gap-1"><AlertTriangle className="h-3.5 w-3.5" /> [! {t("status.tpa_review", lang)}]</span>;
+        return <span className="px-2.5 py-1 rounded-md bg-amber-950/50 text-amber-300 border border-amber-500/40 font-bold text-xs flex items-center gap-1"><AlertTriangle className="h-3.5 w-3.5" /> [! {t("status.tpa_review", lang)}]</span>;
       default:
         return <span className="px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs flex items-center gap-1"><Info className="h-3.5 w-3.5" /> [● {t("status.submitted", lang)}]</span>;
     }
@@ -425,48 +543,88 @@ export default function CitizenDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
-
-      {/* Header */}
-      <header className="sticky top-0 z-30 bg-slate-900 text-white px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-3 shadow-md">
+    <div className="min-h-screen bg-[#0B0E14] text-slate-100 flex flex-col workstation-dark">
+      <CommandHeader />
+      <div className="border-b border-[#1E2633] bg-[#0B0E14] px-4 py-2.5 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="h-9 w-9 bg-blue-700 rounded-lg flex items-center justify-center font-bold text-white shadow-sm">
-            <ShieldCheck className="h-5 w-5" />
-          </div>
-          <div>
-            <span className="text-base font-bold tracking-tight block leading-tight">{t("citizen.title", lang)}</span>
-            <span className="text-[11px] text-slate-400 block font-normal">{t("app.municipality", lang)}</span>
-          </div>
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-300">
+            Citizen Omnichannel Desk
+          </span>
+          <span className="text-[10px] font-mono text-slate-500 hidden sm:inline">
+            Web App · Keypad SMS · WhatsApp · Voice · Offline Outbox
+          </span>
         </div>
-
         <div className="flex items-center gap-2">
-          {/* Language Selection */}
-          <div className="flex items-center gap-1 bg-slate-800 p-1 rounded-lg border border-slate-700 text-xs">
-            <Globe className="h-3.5 w-3.5 text-slate-400 ml-1" />
+          {(isOffline || outboxCount > 0) && (
+            <button
+              type="button"
+              onClick={syncOfflineOutbox}
+              disabled={syncingOutbox || isOffline}
+              className="px-2.5 py-1 rounded-md border border-amber-500/40 bg-amber-950/40 text-amber-200 text-[10px] font-mono font-semibold flex items-center gap-1.5"
+            >
+              <WifiOff className="h-3 w-3" />
+              {isOffline ? "OFFLINE" : `SYNC (${outboxCount})`}
+            </button>
+          )}
+          <div className="flex items-center gap-1 bg-[#12161F] px-2 py-0.5 rounded-md border border-[#1E2633] text-xs">
+            <Globe className="h-3 w-3 text-slate-400" />
             <select
               value={lang}
               onChange={(e) => setLang(e.target.value as SupportedLanguage)}
-              className="bg-transparent text-white text-xs font-semibold outline-none cursor-pointer py-1 pr-1"
+              className="bg-transparent text-white text-[11px] font-mono font-semibold outline-none cursor-pointer"
               aria-label={t("nav.language", lang)}
             >
-              <option value="en" className="bg-slate-900 text-white">English</option>
-              <option value="hi" className="bg-slate-900 text-white">हिंदी</option>
-              <option value="te" className="bg-slate-900 text-white">తెలుగు</option>
+              <option value="en" className="bg-slate-900 text-white">EN</option>
+              <option value="hi" className="bg-slate-900 text-white">HI</option>
+              <option value="te" className="bg-slate-900 text-white">TE</option>
             </select>
           </div>
-
-          <button
-            onClick={logout}
-            className="p-2 rounded-lg bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 font-bold text-xs flex items-center gap-1 min-h-[44px]"
-            title={t("nav.logout", lang)}
-          >
-            <LogOut className="h-4 w-4" />
-          </button>
         </div>
-      </header>
+      </div>
 
       {/* Main Container */}
-      <main className="flex-1 px-4 py-5 max-w-xl mx-auto w-full pb-28">
+      <main className="flex-1 px-4 sm:px-6 py-6 max-w-7xl mx-auto w-full pb-28">
+
+        {/* Omnichannel Selector */}
+        <div className="mb-5 grid grid-cols-3 gap-2 p-1 rounded-xl bg-[#0F172A] border border-slate-800">
+          <button
+            type="button"
+            onClick={() => setChannel("web")}
+            className={`py-2.5 px-3 rounded-lg text-[11px] font-mono font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors ${
+              channel === "web" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            <ShieldCheck className="h-3.5 w-3.5" />
+            Web App
+          </button>
+          <button
+            type="button"
+            onClick={() => setChannel("sms")}
+            className={`py-2.5 px-3 rounded-lg text-[11px] font-mono font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors ${
+              channel === "sms" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            <Smartphone className="h-3.5 w-3.5" />
+            Keypad SMS
+          </button>
+          <button
+            type="button"
+            onClick={() => setChannel("whatsapp")}
+            className={`py-2.5 px-3 rounded-lg text-[11px] font-mono font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors ${
+              channel === "whatsapp" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            <MessageSquare className="h-3.5 w-3.5" />
+            WhatsApp
+          </button>
+        </div>
+
+        {channel !== "web" && (
+          <OmnichannelConsole mode={channel} />
+        )}
+
+        {channel === "web" && (
+        <>
 
         {/* Notifications Bar */}
         {notifications.length > 0 && (
@@ -621,6 +779,18 @@ export default function CitizenDashboard() {
                   </div>
 
                   <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">South India City / GHMC Ward / PIN Code Search</label>
+                    <JurisdictionSearch
+                      onSelect={(pick) => {
+                        setLatitude(pick.lat);
+                        setLongitude(pick.lng);
+                        setAddress(pick.label);
+                        setGpsLocked(true);
+                      }}
+                    />
+                  </div>
+
+                  <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">Address / Landmark</label>
                     <input
                       type="text"
@@ -707,7 +877,21 @@ export default function CitizenDashboard() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Additional Details</label>
+                    <div className="flex items-center justify-between mb-1">
+                      <label className="block text-xs font-bold text-slate-700">Additional Details</label>
+                      <button
+                        type="button"
+                        onClick={startVoiceDictation}
+                        className={`px-2.5 py-1 rounded-md text-[11px] font-bold flex items-center gap-1 border ${
+                          isListening
+                            ? "bg-rose-600 text-white border-rose-700"
+                            : "bg-slate-900 text-white border-slate-700 hover:bg-slate-800"
+                        }`}
+                      >
+                        {isListening ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
+                        <span>{isListening ? "Listening..." : `Voice Dictate (${lang.toUpperCase()})`}</span>
+                      </button>
+                    </div>
                     <textarea
                       rows={2}
                       required
@@ -716,8 +900,30 @@ export default function CitizenDashboard() {
                       onChange={(e) => setDescription(e.target.value)}
                       className="w-full px-3.5 py-3 rounded-lg border border-slate-400 bg-white text-slate-900 text-xs font-medium outline-none focus:border-blue-700"
                     />
+                    {voiceNote && (
+                      <p className="text-[11px] text-slate-600 mt-1 font-mono">{voiceNote}</p>
+                    )}
                   </div>
                 </div>
+
+                {/* Anonymous Whistleblower Mode Toggle */}
+                <label className="p-4 rounded-xl bg-[#0F172A] border border-slate-700 text-slate-100 flex items-start gap-3 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={anonymous}
+                    onChange={(e) => setAnonymous(e.target.checked)}
+                    className="mt-1 h-4 w-4 accent-indigo-500"
+                  />
+                  <div className="space-y-0.5">
+                    <span className="text-xs font-bold flex items-center gap-1.5 text-slate-100">
+                      <EyeOff className="h-3.5 w-3.5 text-indigo-400" />
+                      Anonymous Whistleblower Mode
+                    </span>
+                    <span className="text-[11px] text-slate-400 block leading-relaxed">
+                      Masks your identity even from assigned Ward Officers using a non-reversible HMAC-SHA256 pseudonym. Public feeds display only <code className="text-indigo-300">CIT-XXXX</code>.
+                    </span>
+                  </div>
+                </label>
 
                 <TurnstileWidget
                   action="submit_complaint"
@@ -868,6 +1074,8 @@ export default function CitizenDashboard() {
           </div>
         )}
 
+      </>
+        )}
       </main>
 
     </div>
