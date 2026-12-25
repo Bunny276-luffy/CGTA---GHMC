@@ -10,6 +10,17 @@
 > [!NOTE]
 > **Non-Governmental Simulation & Data Provenance Disclaimer.** CivicTrust is an independent open engineering platform modeled on the **GHMC 6-Zone / 30-Circle / 150-Ward** administrative framework and real public **OpenStreetMap** South India civic infrastructure (`southern-zone-latest.osm.pbf`). *(Note: GHMC subsequently reorganized beyond 6 zones / 150 wards; this deployment remains aligned to the 6-zone / 30-circle / 150-ward model.)* It is **not** an official GHMC, Government of Telangana, or state-government deployment.
 
+## Live Cloud Deployment
+
+| Component | Service / URL |
+|---|---|
+| **Production App** | [`https://civictrust.onrender.com`](https://civictrust.onrender.com) *(Render)* |
+| **Cloud Database** | **Neon PostgreSQL** (`ap-southeast-1`, SSL required, pooled connection via `DATABASE_URL`) |
+| **Spatial Reference DB** | `data/south-india-civic.db` *(read-only, bundled — 14,241 real South India offices & 150 GHMC wards)* |
+| **ML Forensics Runtime** | `models/civic_forensics_model.json` *(pure Node.js/TypeScript inference, zero Python runtime)* |
+
+> Schema applied via `scripts/migrate.ts` (`schema.sql`) and staff accounts provisioned via `scripts/seed-accounts.ts`. All connection strings and secrets are configured strictly as environment variables — never committed to source control.
+
 ---
 
 ## Live Governance Command Interface

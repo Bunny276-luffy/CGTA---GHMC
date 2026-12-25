@@ -103,8 +103,24 @@ export class PostgresRepository implements DatabaseRepository {
   async createUser(user: Omit<User, 'id' | 'created_at' | 'updated_at'>): Promise<User> {
     const pool = getPool();
     const res = await pool.query(
-      'INSERT INTO users (name, email, role, password_hash) VALUES ($1, $2, $3, $4) RETURNING *',
-      [user.name, user.email, user.role, user.password_hash]
+      `INSERT INTO users
+         (name, email, role, password_hash, phone, staff_id, municipality_code, ward_id, ward_name, office_id, office_name, default_anonymous)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+       RETURNING *`,
+      [
+        user.name,
+        user.email,
+        user.role,
+        user.password_hash,
+        user.phone || null,
+        user.staff_id || null,
+        user.municipality_code || null,
+        user.ward_id || null,
+        user.ward_name || null,
+        user.office_id || null,
+        user.office_name || null,
+        Boolean(user.default_anonymous),
+      ]
     );
     return res.rows[0] as User;
   }
@@ -130,8 +146,8 @@ export class PostgresRepository implements DatabaseRepository {
           const compRes = await client.query(
             `INSERT INTO complaints
               (tracking_id, title, description, category, status, latitude, longitude, address, severity, anonymous, before_photo_url, created_by_id,
-               intake_channel, state_code, municipality_name, zone_id, circle_id, ward_id, ward_name, nearest_office_name, before_after_delta, auditor_verdict)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22)
+               intake_channel, state_code, municipality_name, zone_id, circle_id, ward_id, ward_name, nearest_office_name, parent_office_name, whistleblower_pseudonym, before_after_delta, auditor_verdict)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24)
              RETURNING *`,
             [
               tracking_id,
@@ -143,7 +159,7 @@ export class PostgresRepository implements DatabaseRepository {
               complaint.longitude,
               complaint.address,
               complaint.severity,
-              complaint.anonymous || false,
+              Boolean(complaint.anonymous),
               complaint.before_photo_url || null,
               complaint.created_by_id,
               complaint.intake_channel || 'WEB_APP',
@@ -154,6 +170,8 @@ export class PostgresRepository implements DatabaseRepository {
               complaint.ward_id || null,
               complaint.ward_name || null,
               complaint.nearest_office_name || null,
+              complaint.parent_office_name || null,
+              complaint.whistleblower_pseudonym || null,
               complaint.before_after_delta || null,
               complaint.auditor_verdict || null
             ]
@@ -223,6 +241,31 @@ export class PostgresRepository implements DatabaseRepository {
     return res.rows as Complaint[];
   }
 
+  async getComplaintsByOfficerScope(
+    officerId: string,
+    wardId?: string | null,
+    officeName?: string | null
+  ): Promise<Complaint[]> {
+    const pool = getPool();
+    const clauses: string[] = ['assigned_officer_id = $1'];
+    const params: any[] = [officerId];
+    let idx = 2;
+    if (wardId && wardId.trim()) {
+      clauses.push(`ward_id = $${idx++}`);
+      params.push(wardId.trim());
+    }
+    if (officeName && officeName.trim()) {
+      clauses.push(`(lower(nearest_office_name) = lower($${idx}) OR lower(parent_office_name) = lower($${idx}))`);
+      params.push(officeName.trim());
+      idx++;
+    }
+    const res = await pool.query(
+      `SELECT * FROM complaints WHERE (${clauses.join(' OR ')}) ORDER BY created_at DESC`,
+      params
+    );
+    return res.rows as Complaint[];
+  }
+
   async updateComplaintStatus(
     complaintId: string,
     status: string,
@@ -232,6 +275,8 @@ export class PostgresRepository implements DatabaseRepository {
       rejectionCount?: number;
       citizenConfirmed?: boolean;
       closedByTpa?: boolean;
+      beforeAfterDelta?: string;
+      auditorVerdict?: string;
     }
   ): Promise<void> {
     const pool = getPool();
@@ -259,6 +304,14 @@ export class PostgresRepository implements DatabaseRepository {
       sets.push(`closed_by_tpa = $${idx++}`);
       params.push(options.closedByTpa);
     }
+    if (options?.beforeAfterDelta !== undefined) {
+      sets.push(`before_after_delta = $${idx++}`);
+      params.push(options.beforeAfterDelta);
+    }
+    if (options?.auditorVerdict !== undefined) {
+      sets.push(`auditor_verdict = $${idx++}`);
+      params.push(options.auditorVerdict);
+    }
 
     params.push(complaintId);
     await pool.query(
@@ -270,7 +323,7 @@ export class PostgresRepository implements DatabaseRepository {
   async listUsers(limit = 200): Promise<User[]> {
     const pool = getPool();
     const res = await pool.query(
-      'SELECT id, email, name, role, created_at, updated_at FROM users ORDER BY created_at DESC LIMIT $1',
+      'SELECT id, email, name, role, phone, staff_id, municipality_code, ward_id, ward_name, office_id, office_name, default_anonymous, created_at, updated_at FROM users ORDER BY created_at DESC LIMIT $1',
       [limit]
     );
     return res.rows as User[];

@@ -27,6 +27,14 @@ CREATE TABLE IF NOT EXISTS users (
     password_hash VARCHAR(255) NOT NULL,
     name VARCHAR(255) NOT NULL,
     role user_role DEFAULT 'CITIZEN'::user_role,
+    phone VARCHAR(32),
+    staff_id VARCHAR(64),
+    municipality_code VARCHAR(64),
+    ward_id VARCHAR(32),
+    ward_name VARCHAR(128),
+    office_id VARCHAR(64),
+    office_name VARCHAR(200),
+    default_anonymous BOOLEAN DEFAULT FALSE,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
@@ -58,9 +66,11 @@ CREATE TABLE IF NOT EXISTS complaints (
     ward_id VARCHAR(32),
     ward_name VARCHAR(128),
     nearest_office_name VARCHAR(160),
+    parent_office_name VARCHAR(200),
+    whistleblower_pseudonym VARCHAR(128),
     -- Before/After repair verification & TPA
-    before_after_delta VARCHAR(64), -- perceptual hash / luminance delta summary
-    auditor_verdict VARCHAR(64), -- e.g. VERIFIED, PAPER_RESOLUTION_SUSPECTED, TPA_REVIEW
+    before_after_delta TEXT, -- perceptual hash / luminance delta JSON summary
+    auditor_verdict TEXT, -- auditor verdict JSON summary
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     created_by_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -156,7 +166,19 @@ ALTER TABLE complaints ADD COLUMN IF NOT EXISTS circle_id VARCHAR(32);
 ALTER TABLE complaints ADD COLUMN IF NOT EXISTS ward_id VARCHAR(32);
 ALTER TABLE complaints ADD COLUMN IF NOT EXISTS ward_name VARCHAR(128);
 ALTER TABLE complaints ADD COLUMN IF NOT EXISTS nearest_office_name VARCHAR(160);
-ALTER TABLE complaints ADD COLUMN IF NOT EXISTS before_after_delta VARCHAR(64);
-ALTER TABLE complaints ADD COLUMN IF NOT EXISTS auditor_verdict VARCHAR(64);
+ALTER TABLE complaints ADD COLUMN IF NOT EXISTS parent_office_name VARCHAR(200);
+ALTER TABLE complaints ADD COLUMN IF NOT EXISTS whistleblower_pseudonym VARCHAR(128);
+ALTER TABLE complaints ADD COLUMN IF NOT EXISTS before_after_delta TEXT;
+ALTER TABLE complaints ADD COLUMN IF NOT EXISTS auditor_verdict TEXT;
+ALTER TABLE complaints ALTER COLUMN before_after_delta TYPE TEXT;
+ALTER TABLE complaints ALTER COLUMN auditor_verdict TYPE TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS phone VARCHAR(32);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS staff_id VARCHAR(64);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS municipality_code VARCHAR(64);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS ward_id VARCHAR(32);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS ward_name VARCHAR(128);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS office_id VARCHAR(64);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS office_name VARCHAR(200);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS default_anonymous BOOLEAN DEFAULT FALSE;
 ALTER TABLE audit_logs ADD COLUMN IF NOT EXISTS prev_hash VARCHAR(64);
 ALTER TABLE audit_logs ADD COLUMN IF NOT EXISTS record_hash VARCHAR(64);
