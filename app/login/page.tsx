@@ -77,7 +77,6 @@ function LoginInner() {
       const role = String(data.user?.role || "").toUpperCase();
       const home = ROLE_HOME[role] || "/citizen";
 
-      // Honor ?next= only if safe internal path and role matches
       const safeNext =
         nextPath.startsWith("/") && !nextPath.startsWith("//") ? nextPath : "";
       const allowedTarget =
@@ -97,22 +96,22 @@ function LoginInner() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0E14] text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col">
       <CommandHeader />
       <main className="flex-1 flex items-center justify-center px-4 py-10">
-        <div className="w-full max-w-md rounded-xl border border-[#1E2633] bg-[#12161F] p-6 sm:p-8 space-y-6 text-left">
-          <div className="flex items-start gap-3 border-b border-[#1E2633] pb-5">
-            <div className="h-10 w-10 rounded-lg border border-indigo-500/30 bg-indigo-950/40 flex items-center justify-center text-indigo-400 flex-shrink-0">
+        <div className="w-full max-w-md rounded-xl border border-[#CBD5E1] bg-white p-6 sm:p-8 space-y-6 text-left shadow-sm">
+          <div className="flex items-start gap-3 border-b border-slate-200 pb-5">
+            <div className="h-10 w-10 rounded-lg border border-blue-300 bg-blue-50 flex items-center justify-center text-[#1D4ED8] flex-shrink-0">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-indigo-400 font-semibold">
+              <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#1D4ED8] font-bold">
                 Unified Portal Authentication
               </p>
-              <h1 className="text-xl font-bold text-slate-100 tracking-tight mt-0.5">
+              <h1 className="text-xl font-extrabold text-[#0F172A] tracking-tight mt-0.5">
                 Sign In to CivicTrust
               </h1>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-slate-600 mt-1">
                 {nextPath && ROUTE_HINT[nextPath]
                   ? `Sign in to continue to ${ROUTE_HINT[nextPath]}.`
                   : "Single sign-in for Citizens, Ward Officers, Dept Heads, Auditors, and Admins."}
@@ -121,15 +120,15 @@ function LoginInner() {
           </div>
 
           {error && (
-            <div className="p-3.5 rounded-lg border border-rose-500/40 bg-rose-950/30 flex items-start gap-2.5 text-xs text-rose-200">
-              <AlertCircle className="h-4 w-4 text-rose-400 flex-shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-lg border border-red-300 bg-red-50 flex items-start gap-2.5 text-xs font-semibold text-[#DC2626]">
+              <AlertCircle className="h-4 w-4 text-[#DC2626] flex-shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+              <label className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                 Email Address
               </label>
               <div className="relative">
@@ -140,13 +139,13 @@ function LoginInner() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@domain.gov.in"
-                  className="w-full min-h-[44px] pl-10 pr-3.5 rounded-lg border border-[#1E2633] bg-[#0B0E14] text-slate-100 placeholder:text-slate-600 text-xs outline-none focus:border-indigo-500"
+                  className="w-full min-h-[44px] pl-10 pr-3.5 rounded-lg border border-[#CBD5E1] bg-white text-[#0F172A] placeholder:text-slate-400 text-xs outline-none focus:border-[#1D4ED8]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+              <label className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                 Password
               </label>
               <div className="relative">
@@ -157,12 +156,12 @@ function LoginInner() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="w-full min-h-[44px] pl-10 pr-10 rounded-lg border border-[#1E2633] bg-[#0B0E14] text-slate-100 placeholder:text-slate-600 text-xs outline-none focus:border-indigo-500"
+                  className="w-full min-h-[44px] pl-10 pr-10 rounded-lg border border-[#CBD5E1] bg-white text-[#0F172A] placeholder:text-slate-400 text-xs outline-none focus:border-[#1D4ED8]"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-3.5 text-slate-500 hover:text-slate-300"
+                  className="absolute right-3.5 top-3.5 text-slate-500 hover:text-[#0F172A]"
                   aria-label="Toggle password visibility"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -180,21 +179,21 @@ function LoginInner() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full min-h-[44px] rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold uppercase tracking-wider transition-colors disabled:opacity-50"
+              className="w-full min-h-[44px] rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold uppercase tracking-wider transition-colors disabled:opacity-50"
             >
               {loading ? "Authenticating..." : "Sign In"}
             </button>
           </form>
 
-          <div className="pt-4 border-t border-[#1E2633] flex flex-col gap-2 text-center">
+          <div className="pt-4 border-t border-slate-200 flex flex-col gap-2 text-center">
             <Link
               href={nextPath ? `/register?next=${encodeURIComponent(nextPath)}` : "/register"}
-              className="w-full min-h-[40px] rounded-lg border border-[#2A3446] bg-[#0B0E14] hover:bg-[#192131] text-slate-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+              className="w-full min-h-[40px] rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] hover:bg-blue-50 hover:border-[#1D4ED8] text-[#0F172A] text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
             >
-              <UserPlus className="h-3.5 w-3.5 text-indigo-400" />
+              <UserPlus className="h-3.5 w-3.5 text-[#1D4ED8]" />
               Create Citizen or Staff Account
             </Link>
-            <p className="text-[10px] font-mono text-slate-500">
+            <p className="text-[10px] font-mono text-slate-600">
               HMAC-SHA256 HttpOnly Session · scrypt Salted Passwords
             </p>
           </div>
@@ -208,7 +207,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#0B0E14] flex items-center justify-center text-xs font-mono text-slate-400">
+        <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center text-xs font-mono text-slate-600">
           Loading authentication console...
         </div>
       }

@@ -45,6 +45,13 @@ data/ocr/
 data/*.db-shm
 data/*.db-wal
 
+# Large raw curated training dataset (keep ml/dataset_samples/, ml/dataset_contact_sheet.jpg, and JSON model tracked)
+ml/dataset/
+!ml/dataset_samples/
+!ml/dataset_contact_sheet.jpg
+!ml/civic_forensics_model.json
+!ml/calibration_report.json
+
 # Build info & IDE files
 *.tsbuildinfo
 .zcodeignore

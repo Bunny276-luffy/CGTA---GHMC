@@ -543,14 +543,14 @@ export default function CitizenDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0B0E14] text-slate-100 flex flex-col workstation-dark">
+    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col">
       <CommandHeader />
-      <div className="border-b border-[#1E2633] bg-[#0B0E14] px-4 py-2.5 flex items-center justify-between gap-3">
+      <div className="border-b border-[#CBD5E1] bg-white px-4 py-2.5 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-300">
+          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#1D4ED8]">
             Citizen Omnichannel Desk
           </span>
-          <span className="text-[10px] font-mono text-slate-500 hidden sm:inline">
+          <span className="text-[10px] font-mono text-slate-600 hidden sm:inline">
             Web App · Keypad SMS · WhatsApp · Voice · Offline Outbox
           </span>
         </div>
@@ -560,23 +560,23 @@ export default function CitizenDashboard() {
               type="button"
               onClick={syncOfflineOutbox}
               disabled={syncingOutbox || isOffline}
-              className="px-2.5 py-1 rounded-md border border-amber-500/40 bg-amber-950/40 text-amber-200 text-[10px] font-mono font-semibold flex items-center gap-1.5"
+              className="px-2.5 py-1 rounded-md border border-yellow-400 bg-yellow-50 text-[#CA8A04] text-[10px] font-mono font-bold flex items-center gap-1.5"
             >
               <WifiOff className="h-3 w-3" />
               {isOffline ? "OFFLINE" : `SYNC (${outboxCount})`}
             </button>
           )}
-          <div className="flex items-center gap-1 bg-[#12161F] px-2 py-0.5 rounded-md border border-[#1E2633] text-xs">
-            <Globe className="h-3 w-3 text-slate-400" />
+          <div className="flex items-center gap-1 bg-[#F8FAFC] px-2 py-0.5 rounded-md border border-[#CBD5E1] text-xs">
+            <Globe className="h-3 w-3 text-[#1D4ED8]" />
             <select
               value={lang}
               onChange={(e) => setLang(e.target.value as SupportedLanguage)}
-              className="bg-transparent text-white text-[11px] font-mono font-semibold outline-none cursor-pointer"
+              className="bg-transparent text-[#0F172A] text-[11px] font-mono font-bold outline-none cursor-pointer"
               aria-label={t("nav.language", lang)}
             >
-              <option value="en" className="bg-slate-900 text-white">EN</option>
-              <option value="hi" className="bg-slate-900 text-white">HI</option>
-              <option value="te" className="bg-slate-900 text-white">TE</option>
+              <option value="en" className="bg-white text-[#0F172A]">EN</option>
+              <option value="hi" className="bg-white text-[#0F172A]">HI</option>
+              <option value="te" className="bg-white text-[#0F172A]">TE</option>
             </select>
           </div>
         </div>
@@ -586,12 +586,12 @@ export default function CitizenDashboard() {
       <main className="flex-1 px-4 sm:px-6 py-6 max-w-7xl mx-auto w-full pb-28">
 
         {/* Omnichannel Selector */}
-        <div className="mb-5 grid grid-cols-3 gap-2 p-1 rounded-xl bg-[#0F172A] border border-slate-800">
+        <div className="mb-5 grid grid-cols-3 gap-2 p-1 rounded-xl bg-white border border-[#CBD5E1] shadow-sm">
           <button
             type="button"
             onClick={() => setChannel("web")}
-            className={`py-2.5 px-3 rounded-lg text-[11px] font-mono font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors ${
-              channel === "web" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-slate-200"
+            className={`py-2.5 px-3 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors ${
+              channel === "web" ? "bg-[#1D4ED8] text-white" : "text-slate-700 hover:bg-blue-50 hover:text-[#1D4ED8]"
             }`}
           >
             <ShieldCheck className="h-3.5 w-3.5" />
@@ -600,8 +600,8 @@ export default function CitizenDashboard() {
           <button
             type="button"
             onClick={() => setChannel("sms")}
-            className={`py-2.5 px-3 rounded-lg text-[11px] font-mono font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors ${
-              channel === "sms" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-slate-200"
+            className={`py-2.5 px-3 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors ${
+              channel === "sms" ? "bg-[#1D4ED8] text-white" : "text-slate-700 hover:bg-blue-50 hover:text-[#1D4ED8]"
             }`}
           >
             <Smartphone className="h-3.5 w-3.5" />
@@ -610,8 +610,8 @@ export default function CitizenDashboard() {
           <button
             type="button"
             onClick={() => setChannel("whatsapp")}
-            className={`py-2.5 px-3 rounded-lg text-[11px] font-mono font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors ${
-              channel === "whatsapp" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-slate-200"
+            className={`py-2.5 px-3 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors ${
+              channel === "whatsapp" ? "bg-[#1D4ED8] text-white" : "text-slate-700 hover:bg-blue-50 hover:text-[#1D4ED8]"
             }`}
           >
             <MessageSquare className="h-3.5 w-3.5" />
@@ -885,7 +885,7 @@ export default function CitizenDashboard() {
                         className={`px-2.5 py-1 rounded-md text-[11px] font-bold flex items-center gap-1 border ${
                           isListening
                             ? "bg-rose-600 text-white border-rose-700"
-                            : "bg-slate-900 text-white border-slate-700 hover:bg-slate-800"
+                            : "bg-blue-50 text-[#1D4ED8] border-blue-300 hover:bg-blue-100"
                         }`}
                       >
                         {isListening ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
@@ -907,20 +907,20 @@ export default function CitizenDashboard() {
                 </div>
 
                 {/* Anonymous Whistleblower Mode Toggle */}
-                <label className="p-4 rounded-xl bg-[#0F172A] border border-slate-700 text-slate-100 flex items-start gap-3 cursor-pointer">
+                <label className="p-4 rounded-xl bg-blue-50 border border-blue-300 text-[#0F172A] flex items-start gap-3 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={anonymous}
                     onChange={(e) => setAnonymous(e.target.checked)}
-                    className="mt-1 h-4 w-4 accent-indigo-500"
+                    className="mt-1 h-4 w-4 accent-[#1D4ED8]"
                   />
                   <div className="space-y-0.5">
-                    <span className="text-xs font-bold flex items-center gap-1.5 text-slate-100">
-                      <EyeOff className="h-3.5 w-3.5 text-indigo-400" />
+                    <span className="text-xs font-bold flex items-center gap-1.5 text-[#0F172A]">
+                      <EyeOff className="h-3.5 w-3.5 text-[#1D4ED8]" />
                       Anonymous Whistleblower Mode
                     </span>
-                    <span className="text-[11px] text-slate-400 block leading-relaxed">
-                      Masks your identity even from assigned Ward Officers using a non-reversible HMAC-SHA256 pseudonym. Public feeds display only <code className="text-indigo-300">CIT-XXXX</code>.
+                    <span className="text-[11px] text-slate-700 block leading-relaxed">
+                      Masks your identity even from assigned Ward Officers using a non-reversible HMAC-SHA256 pseudonym. Public feeds display only <code className="font-mono font-bold text-[#1D4ED8]">CIT-XXXX</code>.
                     </span>
                   </div>
                 </label>

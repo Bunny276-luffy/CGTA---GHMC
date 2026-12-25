@@ -5,7 +5,7 @@ import PWARegister from "../components/PWARegister";
 import { ErrorBoundary } from "../components/ErrorBoundary";
 
 export const viewport: Viewport = {
-  themeColor: "#1e3a8a",
+  themeColor: "#1D4ED8",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,

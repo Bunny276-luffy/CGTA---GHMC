@@ -264,25 +264,25 @@ export default function OfficerDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0B0E14] text-slate-100 flex flex-col workstation-dark">
+    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col">
       <CommandHeader />
-      <div className="border-b border-[#1E2633] bg-[#0B0E14] px-4 py-2.5 flex items-center justify-between gap-3">
+      <div className="border-b border-[#CBD5E1] bg-white px-4 py-2.5 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-300">
+          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#15803D]">
             Ward Officer Field Workspace
           </span>
           {(currentUser as any)?.wardName && (
-            <span className="px-2 py-0.5 rounded bg-[#12161F] border border-[#1E2633] text-[10px] font-mono text-slate-300">
+            <span className="px-2 py-0.5 rounded bg-green-50 border border-green-300 text-[10px] font-mono font-bold text-[#15803D]">
               Scope: {(currentUser as any).wardName}
             </span>
           )}
           {(currentUser as any)?.officeName && !(currentUser as any)?.wardName && (
-            <span className="px-2 py-0.5 rounded bg-[#12161F] border border-[#1E2633] text-[10px] font-mono text-slate-300">
+            <span className="px-2 py-0.5 rounded bg-green-50 border border-green-300 text-[10px] font-mono font-bold text-[#15803D]">
               Scope: {(currentUser as any).officeName}
             </span>
           )}
         </div>
-        <span className="text-[11px] font-mono text-slate-500 tabular-nums">
+        <span className="text-[11px] font-mono font-semibold text-slate-600 tabular-nums">
           GPS: {officerLat ?? "--"}, {officerLng ?? "--"} · Limit &lt;=80m
         </span>
       </div>
@@ -303,14 +303,14 @@ export default function OfficerDashboard() {
           <div className="lg:col-span-5 space-y-4">
 
             <div className="flex flex-col gap-2.5">
-              <h2 className="text-sm font-bold text-slate-100 uppercase tracking-wider font-mono">{t("officer.tasks", lang)} ({filteredTickets.length})</h2>
+              <h2 className="text-sm font-bold text-[#0F172A] uppercase tracking-wider font-mono">{t("officer.tasks", lang)} ({filteredTickets.length})</h2>
               <div className="flex flex-wrap gap-1.5">
                 {(["ALL", "EMERGENCY", "IN_PROGRESS", "RESOLVED"] as const).map(f => (
                   <button
                     key={f}
                     onClick={() => setFilter(f)}
-                    className={`px-2.5 py-1 rounded-md text-[10px] font-mono font-semibold uppercase transition-colors min-h-[32px] border ${
-                      filter === f ? "bg-indigo-600 text-white border-indigo-500" : "bg-[#12161F] border-[#1E2633] text-slate-400 hover:text-slate-200"
+                    className={`px-2.5 py-1 rounded-md text-[10px] font-mono font-bold uppercase transition-colors min-h-[32px] border ${
+                      filter === f ? "bg-[#1D4ED8] text-white border-[#1E40AF]" : "bg-white border-[#CBD5E1] text-slate-700 hover:bg-blue-50 hover:text-[#1D4ED8]"
                     }`}
                   >
                     {f}

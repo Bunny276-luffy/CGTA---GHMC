@@ -35,7 +35,9 @@ export async function GET(req: Request) {
     const southIndia = getSouthIndiaOfficeSummary();
     let modelCalibration: any = null;
     try {
-      const reportPath = path.join(process.cwd(), "models", "calibration_report.json");
+      const primaryReport = path.join(process.cwd(), "ml", "calibration_report.json");
+      const fallbackReport = path.join(process.cwd(), "models", "calibration_report.json");
+      const reportPath = fs.existsSync(primaryReport) ? primaryReport : fallbackReport;
       if (fs.existsSync(reportPath)) {
         modelCalibration = JSON.parse(fs.readFileSync(reportPath, "utf-8"));
       }

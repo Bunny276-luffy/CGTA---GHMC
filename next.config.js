@@ -9,9 +9,12 @@ const nextConfig = {
   outputFileTracingIncludes: {
     '/api/**': [
       './data/south-india-civic.db',
+      './database/south-india-civic.db',
       './data/boundaries/ghmc-boundary.json',
       './config/ghmc-wards.json',
       './config/south-india-municipalities.json',
+      './ml/civic_forensics_model.json',
+      './ml/calibration_report.json',
       './models/civic_forensics_model.json',
       './models/calibration_report.json',
     ],

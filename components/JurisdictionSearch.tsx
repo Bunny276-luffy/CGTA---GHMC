@@ -91,7 +91,7 @@ export function JurisdictionSearch({
         <select
           value={stateCode}
           onChange={(e) => setStateCode(e.target.value)}
-          className="sm:w-44 min-h-[42px] px-3 rounded-lg border border-slate-700 bg-slate-950 text-slate-200 text-xs outline-none focus:border-indigo-500"
+          className="sm:w-44 min-h-[42px] px-3 rounded-lg border border-[#CBD5E1] bg-white text-[#0F172A] text-xs font-medium outline-none focus:border-[#1D4ED8]"
         >
           {STATES.map((s) => (
             <option key={s.code} value={s.code}>
@@ -107,7 +107,7 @@ export function JurisdictionSearch({
             onFocus={() => hasResults && setOpen(true)}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search city, GHMC ward, office, or 6-digit PIN code (e.g. Kukatpally, 560001, Kochi)..."
-            className="w-full min-h-[42px] pl-9 pr-3 rounded-lg border border-slate-700 bg-slate-950 text-slate-100 placeholder:text-slate-600 text-xs outline-none focus:border-indigo-500"
+            className="w-full min-h-[42px] pl-9 pr-3 rounded-lg border border-[#CBD5E1] bg-white text-[#0F172A] placeholder:text-slate-400 text-xs outline-none focus:border-[#1D4ED8]"
           />
           {loading && (
             <span className="absolute right-3 top-3 text-[10px] font-mono text-slate-500">Searching...</span>
@@ -116,7 +116,7 @@ export function JurisdictionSearch({
       </div>
 
       {open && hasResults && (
-        <div className="absolute z-30 left-0 right-0 mt-1 rounded-xl border border-slate-700 bg-[#0F172A] shadow-2xl max-h-72 overflow-y-auto divide-y divide-slate-800/80 text-xs">
+        <div className="absolute z-30 left-0 right-0 mt-1 rounded-xl border border-[#CBD5E1] bg-white shadow-xl max-h-72 overflow-y-auto divide-y divide-slate-200 text-xs">
           {results.wards.map((w) => (
             <button
               type="button"
@@ -124,14 +124,14 @@ export function JurisdictionSearch({
               onClick={() =>
                 chooseCoords(`GHMC Ward ${w.wardNumber}: ${w.name} (${w.zone})`, w.lat, w.lng, "TS")
               }
-              className="w-full px-4 py-2.5 text-left hover:bg-slate-800/70 flex items-center justify-between gap-2"
+              className="w-full px-4 py-2.5 text-left hover:bg-blue-50 flex items-center justify-between gap-2"
             >
-              <span className="flex items-center gap-2 text-slate-100">
-                <MapPin className="h-3.5 w-3.5 text-indigo-400 flex-shrink-0" />
+              <span className="flex items-center gap-2 text-[#0F172A] font-medium">
+                <MapPin className="h-3.5 w-3.5 text-[#1D4ED8] flex-shrink-0" />
                 Ward {w.wardNumber}: {w.name}
-                <span className="text-slate-500">({w.zone} · {w.circleName})</span>
+                <span className="text-slate-500 font-normal">({w.zone} · {w.circleName})</span>
               </span>
-              <span className="text-[10px] font-mono text-indigo-300">GHMC</span>
+              <span className="text-[10px] font-mono font-bold text-[#1D4ED8]">GHMC</span>
             </button>
           ))}
           {results.offices.map((o) => (
@@ -141,13 +141,13 @@ export function JurisdictionSearch({
               onClick={() =>
                 chooseCoords(`${o.name}${o.city ? `, ${o.city}` : ""}`, o.latitude, o.longitude, o.stateCode)
               }
-              className="w-full px-4 py-2.5 text-left hover:bg-slate-800/70 flex items-center justify-between gap-2"
+              className="w-full px-4 py-2.5 text-left hover:bg-blue-50 flex items-center justify-between gap-2"
             >
-              <span className="flex items-center gap-2 text-slate-200">
-                <Building2 className={`h-3.5 w-3.5 flex-shrink-0 ${o.tier === "MAJOR" ? "text-amber-400" : "text-emerald-400"}`} />
+              <span className="flex items-center gap-2 text-[#0F172A] font-medium">
+                <Building2 className={`h-3.5 w-3.5 flex-shrink-0 ${o.tier === "MAJOR" ? "text-[#EA580C]" : "text-[#15803D]"}`} />
                 <span className="line-clamp-1">{o.name}</span>
               </span>
-              <span className="text-[10px] font-mono text-slate-400 flex-shrink-0">
+              <span className="text-[10px] font-mono font-bold text-slate-600 flex-shrink-0">
                 {o.tier} · {o.stateCode}
               </span>
             </button>
@@ -159,34 +159,34 @@ export function JurisdictionSearch({
               onClick={() =>
                 chooseCoords(`${p.name}, ${p.state}${p.pincode ? ` (${p.pincode})` : ""}`, p.latitude, p.longitude, p.stateCode)
               }
-              className="w-full px-4 py-2.5 text-left hover:bg-slate-800/70 flex items-center justify-between gap-2"
+              className="w-full px-4 py-2.5 text-left hover:bg-blue-50 flex items-center justify-between gap-2"
             >
-              <span className="flex items-center gap-2 text-slate-300">
+              <span className="flex items-center gap-2 text-slate-800">
                 <MapPin className="h-3.5 w-3.5 text-slate-500 flex-shrink-0" />
                 {p.name} <span className="text-slate-500">· {p.state}</span>
               </span>
-              <span className="text-[10px] font-mono text-slate-500">{p.placeType}</span>
+              <span className="text-[10px] font-mono text-slate-600">{p.placeType}</span>
             </button>
           ))}
         </div>
       )}
 
       {resolved && (
-        <div className="rounded-lg border border-emerald-500/25 bg-emerald-950/20 p-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px]">
+        <div className="rounded-lg border border-green-300 bg-green-50 p-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px]">
           <div className="flex items-start gap-2">
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 mt-0.5 flex-shrink-0" />
+            <CheckCircle2 className="h-3.5 w-3.5 text-[#15803D] mt-0.5 flex-shrink-0" />
             <div>
-              <span className="font-mono uppercase text-[9px] text-slate-400 block">Minor Local Office</span>
-              <span className="text-slate-100 font-medium">
+              <span className="font-mono font-bold uppercase text-[9px] text-[#15803D] block">Minor Local Office</span>
+              <span className="text-[#0F172A] font-semibold">
                 {resolved.nearestMinorOffice?.name || resolved.ward?.name || "Nearest local ward"}
               </span>
             </div>
           </div>
           <div className="flex items-start gap-2">
-            <Building2 className="h-3.5 w-3.5 text-indigo-400 mt-0.5 flex-shrink-0" />
+            <Building2 className="h-3.5 w-3.5 text-[#1D4ED8] mt-0.5 flex-shrink-0" />
             <div>
-              <span className="font-mono uppercase text-[9px] text-slate-400 block">Parent Major Office</span>
-              <span className="text-slate-100 font-medium">
+              <span className="font-mono font-bold uppercase text-[9px] text-[#1D4ED8] block">Parent Major Office</span>
+              <span className="text-[#0F172A] font-semibold">
                 {resolved.nearestMajorOffice?.name || resolved.municipalityName}
               </span>
             </div>

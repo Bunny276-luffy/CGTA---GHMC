@@ -1,38 +1,34 @@
 @import "tailwindcss";
 
-/* Class-based dark mode: the dashboards toggle .dark/.light on <html>,
-   so the dark: variant must follow the class, not the OS color scheme. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ------------------------------------------------------------------
-   CivicTrust "Civic Ledger" design system v2 — professional
-   Ink-navy elevation ladder · indigo primary · hairline borders
-   · restrained motion (150–200ms, no glow, no bounce)
+   CivicTrust Institutional Municipal Governance Light Theme
+   Base: Pure White (#FFFFFF), Off-White (#F8FAFC), Slate Border (#CBD5E1), Black Ink (#0F172A)
+   Semantic Palette:
+     Blue   (#1D4ED8) — Primary actions & navigation
+     Green  (#15803D) — Verified, resolved, HMAC hash-chain intact
+     Yellow (#CA8A04) — Pending & triage warning
+     Orange (#EA580C) — SLA escalation & TPA_REVIEW queue
+     Red    (#DC2626) — Emergency, tamper & paper-resolution fraud alert
    ------------------------------------------------------------------ */
 :root {
   --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --background: 247 249 252;      /* cool paper */
-  --foreground: 15 23 42;         /* slate-900 ink */
-  --surface: 255 255 255;         /* card */
-  --surface-raised: 255 255 255;  /* raised card (shadow distinguishes) */
-  --surface-sunken: 241 245 249;  /* wells, code strips */
-  --hairline: 226 232 240;        /* slate-200 */
-  --hairline-strong: 203 213 225; /* slate-300 */
-  --brand: 79 70 229;             /* indigo-600 */
-  --brand-strong: 67 56 202;      /* indigo-700 */
-  --accent: 217 119 6;            /* amber-600 — institutional, not neon */
-  --focus-ring: 165 180 252;      /* indigo-300 */
-}
-
-html.dark {
-  --background: 11 14 20;          /* #0B0E14 obsidian slate canvas */
-  --foreground: 226 232 240;       /* slate-200 */
-  --surface: 18 22 31;             /* #12161F elevated panel */
-  --surface-raised: 24 30 43;      /* #181E2B raised panel */
-  --surface-sunken: 11 14 20;      /* #0B0E14 sunken well */
-  --hairline: 30 38 51;            /* #1E2633 hairline border */
-  --hairline-strong: 42 52 70;     /* #2A3446 strong border */
+  --background: 248 250 252;      /* #F8FAFC off-white canvas */
+  --foreground: 15 23 42;         /* #0F172A deep black/charcoal ink */
+  --surface: 255 255 255;         /* #FFFFFF pure white panel */
+  --surface-raised: 255 255 255;  /* #FFFFFF */
+  --surface-sunken: 241 245 249;  /* #F1F5F9 sunken well */
+  --hairline: 203 213 225;        /* #CBD5E1 crisp institutional border */
+  --hairline-strong: 148 163 184; /* #94A3B8 */
+  --brand: 29 78 216;             /* #1D4ED8 Blue 700 */
+  --brand-strong: 30 64 175;      /* #1E40AF Blue 800 */
+  --semantic-green: 21 128 61;    /* #15803D Green 700 */
+  --semantic-yellow: 202 138 4;   /* #CA8A04 Yellow 600 */
+  --semantic-orange: 234 88 12;   /* #EA580C Orange 600 */
+  --semantic-red: 220 38 38;      /* #DC2626 Red 600 */
+  --focus-ring: 29 78 216;
 }
 
 /* Accessibility Font Resizing Classes */
@@ -42,22 +38,20 @@ html.text-scale-xlarge { font-size: 20px; }
 
 /* Government High Contrast Mode */
 html.gov-high-contrast {
-  filter: contrast(125%) saturate(110%);
+  filter: contrast(125%);
 }
 html.gov-high-contrast body {
-  background-color: #000000 !important;
-  color: #ffffff !important;
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
 }
-html.gov-high-contrast .glass-panel,
-html.gov-high-contrast .glass-panel-glow,
 html.gov-high-contrast .ct-panel {
-  background: #000000 !important;
-  border-color: #ffffff !important;
+  background: #FFFFFF !important;
+  border-color: #000000 !important;
 }
 
 body {
-  background-color: rgb(var(--background));
-  color: rgb(var(--foreground));
+  background-color: #F8FAFC;
+  color: #0F172A;
   font-family: var(--font-body), 'Inter', system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
 }
@@ -68,57 +62,47 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: rgb(var(--background));
+  background: #F8FAFC;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(99, 102, 241, 0.35);
-  border-radius: 9px;
+  background: #CBD5E1;
+  border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.6);
+  background: #94A3B8;
 }
 
 ::selection {
-  background: rgba(99, 102, 241, 0.25);
+  background: #DBEAFE;
+  color: #0F172A;
 }
 
-/* ------------------------------------------------------------------
-   Shared component classes — restrained, institutional
-   ------------------------------------------------------------------ */
-
-/* Panel: card surface with hairline border and a single soft shadow */
+/* Shared institutional panel classes */
 .ct-panel {
-  background: rgb(var(--surface));
-  border: 1px solid rgb(var(--hairline));
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
   border-radius: 0.75rem;
-  box-shadow: 0 1px 2px rgba(2, 8, 20, 0.05);
-}
-html.dark .ct-panel {
-  box-shadow: 0 1px 3px rgba(2, 6, 16, 0.35);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
-/* Raised panel: sits above ct-panel in the elevation ladder */
 .ct-panel-raised {
-  background: rgb(var(--surface-raised));
-  border: 1px solid rgb(var(--hairline-strong));
+  background: #FFFFFF;
+  border: 1px solid #94A3B8;
   border-radius: 0.75rem;
-  box-shadow: 0 4px 16px rgba(2, 8, 20, 0.08);
-}
-html.dark .ct-panel-raised {
-  box-shadow: 0 6px 20px rgba(2, 6, 16, 0.45);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
 }
 
-/* Sunken well: code strips, telemetry rows, meta blocks */
 .ct-well {
-  background: rgb(var(--surface-sunken));
-  border: 1px solid rgb(var(--hairline));
-  border-radius: 0.6rem;
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-radius: 0.5rem;
 }
 
-/* Buttons — flat institutional styling; motion limited to color shifts */
+/* Buttons — flat high-contrast institutional styling */
 .ct-btn {
   display: inline-flex;
   align-items: center;
@@ -126,83 +110,76 @@ html.dark .ct-panel-raised {
   gap: 0.5rem;
   min-height: 44px;
   padding: 0 1.1rem;
-  border-radius: 0.65rem;
+  border-radius: 0.5rem;
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  transition: background-color .16s ease-out, border-color .16s ease-out, color .16s ease-out;
+  transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out;
   cursor: pointer;
 }
-.ct-btn:active { transform: none; }
 
 .ct-btn-primary {
-  background: rgb(var(--brand));
-  color: #ffffff;
-  border: 1px solid rgb(var(--brand-strong));
+  background: #1D4ED8;
+  color: #FFFFFF;
+  border: 1px solid #1E40AF;
 }
-.ct-btn-primary:hover { background: rgb(var(--brand-strong)); }
+.ct-btn-primary:hover { background: #1E40AF; }
 
 .ct-btn-outline {
-  background: rgb(var(--surface));
-  color: rgb(var(--foreground));
-  border: 1px solid rgb(var(--hairline));
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid #CBD5E1;
 }
-.ct-btn-outline:hover { border-color: rgb(var(--brand)); color: rgb(var(--brand)); }
+.ct-btn-outline:hover { border-color: #1D4ED8; color: #1D4ED8; background: #EFF6FF; }
 
 .ct-btn-ghost {
   background: transparent;
-  color: rgb(var(--foreground));
+  color: #0F172A;
   border: 1px solid transparent;
 }
-.ct-btn-ghost:hover { background: rgba(99, 102, 241, 0.09); color: rgb(var(--brand)); }
+.ct-btn-ghost:hover { background: #EFF6FF; color: #1D4ED8; }
 
-/* Chips / status tags */
 .ct-chip {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   padding: 0.2rem 0.6rem;
   border-radius: 9999px;
-  border: 1px solid rgb(var(--hairline));
-  font-family: var(--font-body), monospace;
+  border: 1px solid #CBD5E1;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-/* Inputs */
 .ct-input {
   width: 100%;
-  min-height: 46px;
-  padding: 0.65rem 0.9rem;
-  border-radius: 0.65rem;
-  border: 1px solid rgb(var(--hairline-strong));
-  background: rgb(var(--surface));
-  color: rgb(var(--foreground));
-  font-size: 0.8rem;
+  min-height: 44px;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.5rem;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 0.85rem;
   outline: none;
   transition: border-color .15s ease-out, box-shadow .15s ease-out;
 }
-.ct-input::placeholder { color: rgba(100, 116, 139, 0.8); }
+.ct-input::placeholder { color: #64748B; }
 .ct-input:focus {
-  border-color: rgb(var(--brand));
-  box-shadow: 0 0 0 3px rgba(165, 180, 252, 0.22);
+  border-color: #1D4ED8;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
 }
 
-/* Focus visibility for keyboard users */
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 2px solid rgb(var(--focus-ring));
+  outline: 2px solid #1D4ED8;
   outline-offset: 2px;
 }
 
-/* Touch Targets for Mobile Devices */
 button, a, input, select, textarea {
   touch-action: manipulation;
 }
 
-/* Accessibility: honour the OS reduced-motion preference (GIGW/WCAG) */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -212,115 +189,21 @@ button, a, input, select, textarea {
   }
 }
 
-/* ------------------------------------------------------------------
-   Legacy surface classes — repointed to the new panel language so every
-   existing usage inherits the redesign.
-   ------------------------------------------------------------------ */
-.glass-panel {
-  background: rgb(var(--surface));
-  border: 1px solid rgb(var(--hairline));
-  box-shadow: 0 1px 2px rgba(2, 8, 20, 0.05);
-}
-
+.glass-panel,
 .glass-panel-glow {
-  background: rgb(var(--surface));
-  border: 1px solid rgb(var(--hairline));
-  box-shadow: 0 1px 2px rgba(2, 8, 20, 0.05);
-}
-html.dark .glass-panel-glow {
-  box-shadow: 0 8px 28px rgba(2, 8, 20, 0.45);
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
 
-/* Text glow filters — retired with the neon look */
-.text-glow-blue, .text-glow-cyan {
-  text-shadow: none;
-}
-
-/* Slide Up Animation */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.delay-100 { animation-delay: 100ms; }
-.delay-200 { animation-delay: 200ms; }
-.delay-300 { animation-delay: 300ms; }
-
-/* Unified Dark Slate Governance Workstation Overrides (#0B0E14 / #12161F / #1E2633)
-   Ensures all legacy inner cards, tables, and form controls on /citizen, /officer,
-   /dept-head, /admin, /track, and / render as cohesive, high-contrast dark slate panels. */
-.workstation-dark .bg-white,
-.workstation-dark .bg-slate-50 {
-  background-color: #12161F !important;
-  color: #E2E8F0 !important;
-}
-.workstation-dark .bg-slate-100,
-.workstation-dark .bg-slate-200 {
-  background-color: #0B0E14 !important;
-  color: #CBD5E1 !important;
-}
-.workstation-dark .border-slate-200,
-.workstation-dark .border-slate-300,
-.workstation-dark .border-slate-400 {
-  border-color: #1E2633 !important;
-}
-.workstation-dark .text-slate-900,
-.workstation-dark .text-slate-800 {
-  color: #F1F5F9 !important;
-}
-.workstation-dark .text-slate-700,
-.workstation-dark .text-slate-600 {
-  color: #94A3B8 !important;
-}
-.workstation-dark input:not([type="checkbox"]):not([type="radio"]),
-.workstation-dark textarea,
-.workstation-dark select {
-  background-color: #0B0E14 !important;
-  color: #F1F5F9 !important;
-  border-color: #2A3446 !important;
-}
-.workstation-dark input::placeholder,
-.workstation-dark textarea::placeholder {
-  color: #64748B !important;
-}
-.workstation-dark .bg-blue-50,
-.workstation-dark .bg-blue-50\/50 {
-  background-color: rgba(79, 70, 229, 0.12) !important;
-  border-color: rgba(99, 102, 241, 0.35) !important;
-  color: #C7D2FE !important;
-}
-.workstation-dark .text-blue-900,
-.workstation-dark .text-blue-800,
-.workstation-dark .text-blue-700 {
-  color: #A5B4FC !important;
-}
-.workstation-dark .bg-emerald-50 {
-  background-color: rgba(16, 185, 129, 0.12) !important;
-  border-color: rgba(16, 185, 129, 0.35) !important;
-  color: #A7F3D0 !important;
-}
-.workstation-dark .bg-amber-50 {
-  background-color: rgba(245, 158, 11, 0.12) !important;
-  border-color: rgba(245, 158, 11, 0.35) !important;
-  color: #FDE68A !important;
-}
-.workstation-dark .bg-rose-50 {
-  background-color: rgba(244, 63, 94, 0.12) !important;
-  border-color: rgba(244, 63, 94, 0.35) !important;
-  color: #FECDD3 !important;
-}
-.workstation-dark .tabular-nums,
-.workstation-dark td,
-.workstation-dark .font-mono {
+.tabular-nums,
+td,
+.font-mono {
   font-variant-numeric: tabular-nums;
+}
+
+/* Institutional light theme safeguard — replaces legacy workstation-dark wrappers */
+.workstation-dark {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
 }

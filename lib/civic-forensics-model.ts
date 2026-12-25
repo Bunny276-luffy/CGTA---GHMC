@@ -68,7 +68,9 @@ export function loadCivicForensicsModel(): CivicForensicsModelJson | null {
   if (loadAttempted) return cachedModel;
   loadAttempted = true;
   try {
-    const modelPath = path.join(process.cwd(), "models", "civic_forensics_model.json");
+    const primaryPath = path.join(process.cwd(), "ml", "civic_forensics_model.json");
+    const fallbackPath = path.join(process.cwd(), "models", "civic_forensics_model.json");
+    const modelPath = fs.existsSync(primaryPath) ? primaryPath : fallbackPath;
     if (fs.existsSync(modelPath)) {
       cachedModel = JSON.parse(fs.readFileSync(modelPath, "utf-8")) as CivicForensicsModelJson;
       return cachedModel;
@@ -272,6 +274,59 @@ export async function extractForensicFeatures(imageBuffer: Buffer): Promise<numb
   }
   const elaP95Block = percentile(blockMeans, 95);
 
+  // 6 Spatial Road-Surface ROI features (lower half + center crop)
+  let topGraySum = 0, botGraySum = 0, botGraySqSum = 0;
+  let botAsphaltCount = 0;
+  const halfN = 64 * 128;
+  const botGray = new Float32Array(halfN);
+  let bi = 0;
+  for (let y = 0; y < 64; y++) {
+    for (let x = 0; x < 128; x++) {
+      topGraySum += gray[y * w + x];
+    }
+  }
+  for (let y = 64; y < 128; y++) {
+    for (let x = 0; x < 128; x++) {
+      const idx = y * w + x;
+      const gv = gray[idx];
+      botGray[bi++] = gv;
+      botGraySum += gv;
+      botGraySqSum += gv * gv;
+      if (satArr[idx] < 0.22 && valArr[idx] >= 0.18 && valArr[idx] <= 0.68) {
+        botAsphaltCount++;
+      }
+    }
+  }
+  const topGrayMean = topGraySum / halfN;
+  const botGrayMean = botGraySum / halfN;
+  const botVar = Math.max(0, botGraySqSum / halfN - botGrayMean * botGrayMean);
+  const botStd = Math.sqrt(botVar);
+  const darkThresh = botGrayMean - 1.15 * botStd;
+  let botDarkCavityCount = 0;
+  for (let i = 0; i < halfN; i++) {
+    if (botGray[i] < darkThresh) botDarkCavityCount++;
+  }
+
+  let botLapSum = 0, botLapSq = 0, botLapN = 0;
+  let ctrLapSum = 0, ctrLapSq = 0, ctrLapN = 0;
+  for (let y = 1; y < h - 1; y++) {
+    for (let x = 1; x < w - 1; x++) {
+      const idx = y * w + x;
+      const lap = gray[idx - w] + gray[idx + w] + gray[idx - 1] + gray[idx + 1] - 4 * gray[idx];
+      if (y >= 63) {
+        botLapSum += lap; botLapSq += lap * lap; botLapN++;
+      }
+      if (y >= 33 && y < 97 && x >= 33 && x < 97) {
+        ctrLapSum += lap; ctrLapSq += lap * lap; ctrLapN++;
+      }
+    }
+  }
+  const botLapMean = botLapN ? botLapSum / botLapN : 0;
+  const botLapVar = botLapN ? Math.max(0, botLapSq / botLapN - botLapMean * botLapMean) : 0;
+  const ctrLapMean = ctrLapN ? ctrLapSum / ctrLapN : 0;
+  const ctrLapVar = ctrLapN ? Math.max(0, ctrLapSq / ctrLapN - ctrLapMean * ctrLapMean) : 0;
+  const lapDenom = Math.max(1.0, laplacianVar);
+
   return [
     rMean, gMean, bMean,
     rStd, gStd, bStd,
@@ -282,6 +337,12 @@ export async function extractForensicFeatures(imageBuffer: Buffer): Promise<numb
     asphaltCount / n, brownCount / n, greenCount / n,
     waterCount / n, highSatCount / n,
     elaMean, elaStd, elaP95Block,
+    botAsphaltCount / halfN,
+    botDarkCavityCount / halfN,
+    botVar,
+    botGrayMean / Math.max(1.0, topGrayMean),
+    botLapVar / lapDenom,
+    ctrLapVar / lapDenom,
   ];
 }
 

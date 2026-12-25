@@ -1,108 +1,79 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ShieldCheck, ArrowLeft } from "lucide-react";
+import { CommandHeader } from "../../components/CommandHeader";
 
 export const metadata: Metadata = {
   title: "Privacy Notice | CivicTrust (CGTA)",
   description: "What information CivicTrust collects, why, and how it is handled."
 };
 
-/**
- * Privacy notice — written to the standard of India's DPDP Act 2023
- * explanatory principles: clear, standalone, understandable (master report §46/§48).
- */
 export default function PrivacyPage() {
   const sections: { title: string; body: string[] }[] = [
     {
       title: "What information is collected",
       body: [
-        "Account details you provide at registration: name, email address, and a scrypt-hashed password (never the password itself).",
+        "Account details you provide at registration: name, email address, optional mobile number, and a scrypt-hashed password (never the password itself).",
         "Grievance content you submit: description, category, severity, address/landmark text, GPS coordinates, and the photo evidence you attach.",
-        "Technical records required for the workflow: timestamps, the audit trail of actions taken on your grievances, and — where applicable — the field officer's GPS location when they verify a resolution.",
+        "Technical records required for the workflow: timestamps, the HMAC-SHA256 hash-chained audit trail of actions taken on your grievances, and — where applicable — the field officer's GPS location when they verify a resolution.",
+      ],
+    },
+    {
+      title: "Encryption & Anonymous Whistleblower Protection",
+      body: [
+        "Sensitive citizen fields (phone, email, name, exact coordinates) are encrypted at rest inside the Privacy Vault using AES-256-GCM with per-field 96-bit random IVs and 128-bit authentication tags.",
+        "When Anonymous Whistleblower Mode is enabled, even assigned Ward Officers see only a non-reversible HMAC-SHA256 pseudonym (WB-*). Public feeds expose only CIT-XXXX masked IDs and rounded locations.",
       ],
     },
     {
       title: "Why it is collected",
       body: [
-        "Location, photo evidence and timestamps exist so the verification engine can assess whether evidence is geographically consistent, within the configured jurisdiction, and free of duplicate or manipulation signals. Without them, the accountability chain cannot function.",
-        "Account details exist to authenticate you, link your grievances to your account, and notify you of workflow progress.",
-      ],
-    },
-    {
-      title: "How it is used and shared",
-      body: [
-        "Grievance content is visible to authorised municipal staff (field officers, department heads, administrators) responsible for acting on it.",
-        "Public pages show only aggregate statistics and tracking-ID lifecycle information. Private citizen identity is never published on public pages.",
-        "Nothing is sold, advertised against, or shared with third parties for non-civic purposes.",
-      ],
-    },
-    {
-      title: "Data minimisation",
-      body: [
-        "Only information required for the grievance workflow is collected. The platform does not read your contacts, does not track continuous location history, and does not access unrelated files or photographs.",
+        "Location, photo evidence and timestamps exist so the 18-stage verification engine can assess whether evidence is geographically consistent (<=250m), fresh (<=48h), and free of duplicate (dHash <=6) or ELA splice signals.",
+        "Account details exist to authenticate you, enforce strict South India ward/office RBAC isolation, and notify you of workflow progress.",
       ],
     },
     {
       title: "Retention and security",
       body: [
-        "Grievances and their audit trails are retained as the accountability record of the workflow. Passwords are stored only as scrypt hashes with per-user salts.",
-        "Sessions use signed HttpOnly cookies; all role-gated actions are authorised server-side and recorded.",
+        "Grievances and their audit trails are retained as the tamper-evident accountability record of the workflow. Passwords are stored only as scrypt hashes with per-user salts.",
+        "Sessions use HMAC-SHA256 signed HttpOnly cookies; all role-gated actions are authorised server-side and recorded.",
       ],
     },
     {
       title: "Prototype notice",
       body: [
-        "CivicTrust is a project implementation modelled on the GHMC civic structure. It is not an official government deployment, and no government identity verification (OTP / official identity) is currently connected — that integration slot is reserved and documented in INTEGRATIONS.md.",
+        "CivicTrust is an independent civic accountability prototype modelled on the GHMC civic structure and South India OpenStreetMap office directory. It is not an official government deployment.",
       ],
     },
   ];
 
   return (
-    <div className="relative min-h-screen bg-[#0A0F1E] text-slate-100 flex flex-col">
-      <header className="border-b border-white/5 bg-[#0A0F1E]/75 backdrop-blur-md sticky top-0 z-50">
-        <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-4">
-            <Link
-              href="/"
-              className="h-9 w-9 bg-slate-900 border border-white/5 hover:border-indigo-500/20 text-slate-400 hover:text-white rounded-lg flex items-center justify-center transition-all"
-              aria-label="Back to home"
-            >
-              <ArrowLeft className="h-4 w-4" />
-            </Link>
-            <div className="flex items-center gap-2">
-              <div className="h-7 w-7 rounded bg-indigo-600 flex items-center justify-center">
-                <ShieldCheck className="h-4 w-4 text-white" />
-              </div>
-              <span className="text-sm font-black tracking-wider text-white">
-                CIVIC<span className="text-indigo-400">TRUST</span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </header>
+    <div className="relative min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col">
+      <CommandHeader />
 
-      <main className="flex-grow mx-auto max-w-4xl px-6 py-12 w-full space-y-8 text-left">
-        <div>
-          <h1 className="text-2xl md:text-3xl font-black text-white">Privacy Notice</h1>
-          <p className="text-xs text-slate-400 mt-2 leading-relaxed">
-            This notice explains what personal information CivicTrust handles, why, and how —
-            written to be clear and standalone, consistent with the principles of India's
-            Digital Personal Data Protection Act, 2023.
+      <main className="flex-grow mx-auto max-w-4xl px-6 py-12 w-full space-y-6 text-left">
+        <div className="border-b border-[#CBD5E1] pb-5">
+          <h1 className="text-2xl md:text-3xl font-extrabold text-[#0F172A]">Privacy Notice</h1>
+          <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+            Clear, standalone explanation of what personal information CivicTrust handles, why, and how — consistent with India&apos;s Digital Personal Data Protection Act, 2023 principles.
           </p>
         </div>
 
         {sections.map((s) => (
-          <section key={s.title} className="space-y-2.5">
-            <h2 className="text-sm font-bold text-indigo-300 uppercase tracking-wider">{s.title}</h2>
+          <section key={s.title} className="rounded-xl border border-[#CBD5E1] bg-white p-5 space-y-2 shadow-sm">
+            <h2 className="text-xs font-bold text-[#1D4ED8] uppercase tracking-wider">{s.title}</h2>
             {s.body.map((p, i) => (
-              <p key={i} className="text-xs text-slate-300 leading-relaxed">{p}</p>
+              <p key={i} className="text-xs text-slate-700 leading-relaxed">{p}</p>
             ))}
           </section>
         ))}
+
+        <Link href="/" className="inline-block text-xs font-bold text-[#1D4ED8] hover:underline">
+          &larr; Back to Governance Portal
+        </Link>
       </main>
 
-      <footer className="border-t border-white/5 py-6 text-center text-[10px] font-mono text-slate-500 uppercase tracking-wider">
-        CivicTrust (CGTA) — project implementation. Not affiliated with GHMC.
+      <footer className="border-t border-[#CBD5E1] bg-white py-6 text-center text-[10px] font-mono font-semibold text-slate-600 uppercase tracking-wider">
+        CivicTrust (CGTA) — independent prototype. Not affiliated with GHMC.
       </footer>
     </div>
   );

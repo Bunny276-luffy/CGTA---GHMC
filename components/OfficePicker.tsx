@@ -75,7 +75,7 @@ export function OfficePicker({
         <select
           value={stateCode}
           onChange={(e) => setStateCode(e.target.value)}
-          className="sm:w-40 min-h-[42px] px-3 rounded-lg border border-[#1E2633] bg-[#0B0E14] text-slate-200 text-xs outline-none focus:border-indigo-500"
+          className="sm:w-40 min-h-[42px] px-3 rounded-lg border border-[#CBD5E1] bg-white text-[#0F172A] text-xs font-medium outline-none focus:border-[#1D4ED8]"
         >
           {STATES.map((s) => (
             <option key={s.code} value={s.code}>
@@ -99,7 +99,7 @@ export function OfficePicker({
                 ? "Search 14,241 Major/Minor offices or 150 GHMC wards..."
                 : "Search city, GHMC ward, or 6-digit PIN code...")
             }
-            className="w-full min-h-[42px] pl-9 pr-3 rounded-lg border border-[#1E2633] bg-[#0B0E14] text-slate-100 placeholder:text-slate-600 text-xs outline-none focus:border-indigo-500"
+            className="w-full min-h-[42px] pl-9 pr-3 rounded-lg border border-[#CBD5E1] bg-white text-[#0F172A] placeholder:text-slate-400 text-xs outline-none focus:border-[#1D4ED8]"
           />
           {loading && (
             <span className="absolute right-3 top-3 text-[10px] font-mono text-slate-500">
@@ -110,7 +110,7 @@ export function OfficePicker({
       </div>
 
       {open && hasResults && (
-        <div className="absolute z-40 left-0 right-0 mt-1 rounded-lg border border-[#2A3446] bg-[#12161F] shadow-2xl max-h-64 overflow-y-auto divide-y divide-[#1E2633] text-xs">
+        <div className="absolute z-40 left-0 right-0 mt-1 rounded-lg border border-[#CBD5E1] bg-white shadow-xl max-h-64 overflow-y-auto divide-y divide-slate-200 text-xs">
           {results.wards.map((w) => {
             const label = `GHMC Ward ${w.wardNumber}: ${w.name} (${w.zone})`;
             return (
@@ -129,13 +129,13 @@ export function OfficePicker({
                   setQuery(label);
                   setOpen(false);
                 }}
-                className="w-full px-3.5 py-2.5 text-left hover:bg-[#192131] flex items-center justify-between gap-2"
+                className="w-full px-3.5 py-2.5 text-left hover:bg-blue-50 flex items-center justify-between gap-2"
               >
-                <span className="flex items-center gap-2 text-slate-100">
-                  <MapPin className="h-3.5 w-3.5 text-indigo-400 flex-shrink-0" />
+                <span className="flex items-center gap-2 text-[#0F172A] font-medium">
+                  <MapPin className="h-3.5 w-3.5 text-[#1D4ED8] flex-shrink-0" />
                   <span>{label}</span>
                 </span>
-                <span className="text-[10px] font-mono text-indigo-300">WARD</span>
+                <span className="text-[10px] font-mono font-bold text-[#1D4ED8]">WARD</span>
               </button>
             );
           })}
@@ -157,17 +157,17 @@ export function OfficePicker({
                   setQuery(label);
                   setOpen(false);
                 }}
-                className="w-full px-3.5 py-2.5 text-left hover:bg-[#192131] flex items-center justify-between gap-2"
+                className="w-full px-3.5 py-2.5 text-left hover:bg-blue-50 flex items-center justify-between gap-2"
               >
-                <span className="flex items-center gap-2 text-slate-200 min-w-0">
+                <span className="flex items-center gap-2 text-[#0F172A] min-w-0 font-medium">
                   <Building2
                     className={`h-3.5 w-3.5 flex-shrink-0 ${
-                      o.tier === "MAJOR" ? "text-amber-400" : "text-emerald-400"
+                      o.tier === "MAJOR" ? "text-[#EA580C]" : "text-[#15803D]"
                     }`}
                   />
                   <span className="truncate">{o.name}</span>
                 </span>
-                <span className="text-[10px] font-mono text-slate-400 flex-shrink-0">
+                <span className="text-[10px] font-mono font-bold text-slate-600 flex-shrink-0">
                   {o.tier} · {o.stateCode}
                 </span>
               </button>
@@ -192,13 +192,13 @@ export function OfficePicker({
                     setQuery(label);
                     setOpen(false);
                   }}
-                  className="w-full px-3.5 py-2.5 text-left hover:bg-[#192131] flex items-center justify-between gap-2"
+                  className="w-full px-3.5 py-2.5 text-left hover:bg-blue-50 flex items-center justify-between gap-2"
                 >
-                  <span className="flex items-center gap-2 text-slate-300">
+                  <span className="flex items-center gap-2 text-slate-800">
                     <MapPin className="h-3.5 w-3.5 text-slate-500 flex-shrink-0" />
                     <span>{label}</span>
                   </span>
-                  <span className="text-[10px] font-mono text-slate-500 uppercase">
+                  <span className="text-[10px] font-mono text-slate-600 uppercase">
                     {p.placeType}
                   </span>
                 </button>
@@ -208,8 +208,8 @@ export function OfficePicker({
       )}
 
       {value && (
-        <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-emerald-500/30 bg-emerald-950/20 text-[11px] text-emerald-200">
-          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 flex-shrink-0" />
+        <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-green-300 bg-green-50 text-[11px] font-semibold text-[#15803D]">
+          <CheckCircle2 className="h-3.5 w-3.5 text-[#15803D] flex-shrink-0" />
           <span className="truncate">Assigned scope: {value.label}</span>
         </div>
       )}

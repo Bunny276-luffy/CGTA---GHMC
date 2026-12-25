@@ -168,13 +168,13 @@ export default function DeptHeadDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0B0E14] text-slate-100 flex flex-col workstation-dark">
+    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col">
       <CommandHeader />
-      <div className="border-b border-[#1E2633] bg-[#0B0E14] px-5 py-2.5 flex items-center justify-between gap-3">
-        <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-300">
+      <div className="border-b border-[#CBD5E1] bg-white px-5 py-2.5 flex items-center justify-between gap-3">
+        <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#CA8A04]">
           Department Head Oversight · SLA &amp; Escalations
         </span>
-        <span className="text-[11px] font-mono text-slate-500">
+        <span className="text-[11px] font-mono text-slate-600">
           {currentUser?.name || "Department Head"}
         </span>
       </div>

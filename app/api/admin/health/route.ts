@@ -98,7 +98,7 @@ export async function GET(req: Request) {
       objectDetection: { status: yolosStatus, name: "YOLOS ONNX Vision Transformer" },
       gisBoundary: { status: gisStatus, name: "GHMC Municipal GIS Boundaries" },
       storage: { status: storageStatus, name: "Evidence File Storage Ledger" },
-      verification: { status: "HEALTHY", name: "13-Stage Forensic Engine" }
+      verification: { status: "HEALTHY", name: "18-Stage Forensic Engine" }
     },
     systemErrors
   });

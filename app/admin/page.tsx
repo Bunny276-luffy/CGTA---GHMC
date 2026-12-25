@@ -246,13 +246,13 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0B0E14] text-slate-100 flex flex-col workstation-dark">
+    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col">
       <CommandHeader />
-      <div className="border-b border-[#1E2633] bg-[#0B0E14] px-5 py-2.5 flex items-center justify-between gap-3">
-        <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-300">
+      <div className="border-b border-[#CBD5E1] bg-white px-5 py-2.5 flex items-center justify-between gap-3">
+        <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#DC2626]">
           Municipal Admin Console · Security &amp; Directory
         </span>
-        <span className="text-[11px] font-mono text-slate-500">
+        <span className="text-[11px] font-mono text-slate-600">
           {currentUser?.name || "Administrator"}
         </span>
       </div>
@@ -319,15 +319,15 @@ export default function AdminDashboard() {
             </div>
 
             {/* REAL System Health Control Center */}
-            <div className="p-5 rounded-xl bg-slate-900 text-white border border-slate-800 shadow-lg space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div className="p-5 rounded-xl bg-white text-[#0F172A] border border-[#CBD5E1] shadow-sm space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
                 <div className="flex items-center gap-2">
-                  <Terminal className="h-5 w-5 text-blue-400" />
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-slate-100">System Health & Diagnostic Center</h3>
+                  <Terminal className="h-5 w-5 text-[#1D4ED8]" />
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-[#0F172A]">System Health &amp; Diagnostic Center</h3>
                 </div>
                 <button
                   onClick={fetchHealth}
-                  className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-bold text-xs flex items-center gap-1.5"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                   <span>Refresh Health</span>
@@ -337,26 +337,26 @@ export default function AdminDashboard() {
               {healthData ? (
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs">
                   {Object.entries(healthData.services || {}).map(([key, service]: [string, any]) => (
-                    <div key={key} className="p-3 rounded-lg bg-slate-800 border border-slate-700 space-y-1">
+                    <div key={key} className="p-3 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-slate-300 capitalize">{key}</span>
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                          service.status === "HEALTHY" ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30" :
-                          service.status === "DEGRADED" ? "bg-amber-500/20 text-amber-400 border border-amber-500/30" :
-                          "bg-rose-500/20 text-rose-400 border border-rose-500/30"
+                        <span className="font-bold text-[#0F172A] capitalize">{key}</span>
+                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
+                          service.status === "HEALTHY" ? "bg-green-50 text-[#15803D] border-green-300" :
+                          service.status === "DEGRADED" ? "bg-orange-50 text-[#EA580C] border-orange-300" :
+                          "bg-red-50 text-[#DC2626] border-red-300"
                         }`}>
                           {service.status}
                         </span>
                       </div>
-                      <span className="text-[11px] text-slate-400 block truncate">{service.name || key}</span>
+                      <span className="text-[11px] text-slate-700 block truncate">{service.name || key}</span>
                       {service.latencyMs !== undefined && (
-                        <span className="text-[10px] font-mono text-slate-500 block">Latency: {service.latencyMs}ms ({service.provider})</span>
+                        <span className="text-[10px] font-mono text-slate-600 block">Latency: {service.latencyMs}ms ({service.provider})</span>
                       )}
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="text-xs text-slate-400 font-medium">Click Refresh Health to fetch live diagnostic telemetry.</div>
+                <div className="text-xs text-slate-600 font-medium">Click Refresh Health to fetch live diagnostic telemetry.</div>
               )}
             </div>
 

@@ -16,14 +16,16 @@
 |---|---|
 | **Production App** | [`https://civictrust.onrender.com`](https://civictrust.onrender.com) *(Render)* |
 | **Cloud Database** | **Neon PostgreSQL** (`ap-southeast-1`, SSL required, pooled connection via `DATABASE_URL`) |
-| **Spatial Reference DB** | `data/south-india-civic.db` *(read-only, bundled — 14,241 real South India offices & 150 GHMC wards)* |
-| **ML Forensics Runtime** | `models/civic_forensics_model.json` *(pure Node.js/TypeScript inference, zero Python runtime)* |
+| **Spatial Reference DB** | `data/south-india-civic.db` & `database/south-india-civic.db` *(read-only, bundled — 14,241 real South India offices & 150 GHMC wards)* |
+| **ML Forensics Runtime** | `ml/civic_forensics_model.json` *(pure Node.js/TypeScript inference, zero Python runtime)* |
 
-> Schema applied via `scripts/migrate.ts` (`schema.sql`) and staff accounts provisioned via `scripts/seed-accounts.ts`. All connection strings and secrets are configured strictly as environment variables — never committed to source control.
+> Schema applied via `scripts/migrate.ts` (`database/schema.sql`) and staff accounts provisioned via `scripts/seed-accounts.ts`. All connection strings and secrets are configured strictly as environment variables — never committed to source control.
 
 ---
 
-## Live Governance Command Interface
+## Institutional Governance Interface (High-Contrast Light UI)
+
+Built on a strict **White (`#FFFFFF`) / Off-White (`#F8FAFC`) / Charcoal (`#0F172A`)** municipal palette with semantic status colors: **Blue (`#1D4ED8`)** primary/navigation, **Green (`#15803D`)** verified/resolved/hash-intact, **Yellow (`#CA8A04`)** pending/triage warning, **Orange (`#EA580C`)** SLA escalation/`TPA_REVIEW`, and **Red (`#DC2626`)** emergency/tamper/paper-resolution fraud alert. Zero neon gradients, zero emojis, zero demo quick-fill buttons.
 
 ![Landing & Unified Role Gateway](docs/screenshots/01-landing.png)
 
@@ -35,7 +37,7 @@
 | :---: | :---: |
 | ![Public Ledger](docs/screenshots/04-public-ledger.png) | ![Citizen Omnichannel Portal](docs/screenshots/05-citizen-portal.png) |
 
-| Ward Officer Console (`/officer`) | Independent Third-Party Auditor (`/auditor`) |
+| Ward Officer Console (`/officer` — Real Pothole Photo) | Independent Third-Party Auditor (`/auditor`) |
 | :---: | :---: |
 | ![Ward Officer Console](docs/screenshots/06-officer-portal.png) | ![Third-Party Auditor Console](docs/screenshots/08-auditor-portal.png) |
 
@@ -56,7 +58,7 @@ flowchart LR
   end
 
   subgraph Verify["18-Stage Verification & Forensics"]
-    M["Trained JSON RandomForest\ncivic-forensics-bench-v3.0\n(Zero Python Runtime)"]
+    M["Calibrated JSON RandomForest\ncivic-forensics-verified-v4.0\n(Zero Python Runtime)"]
     V["lib/verification-engine.ts\nEXIF <=250m & <=48h, dHash <=6,\nELA Splice, Tesseract OCR, YOLOS-Tiny,\nSingle-Use Token Lock"]
     PV["lib/privacy-vault.ts\nAES-256-GCM PII Vault\nWB-* Whistleblower Pseudonym\nCIT-XXXX Public Redaction"]
   end
@@ -91,9 +93,75 @@ flowchart LR
 
 ---
 
-## 1. Real South India Municipal Infrastructure (`14,241` OSM Offices)
+## 1. Complete 18-Stage Algorithms & Cryptography Inventory
 
-Extracted directly from `southern-zone-latest.osm.pbf` (**536.3 MB**) using C++ `pyosmium` two-pass `KeyFilter` + `IdFilter` streaming in **[scripts/ingest-south-india-civic.py](scripts/ingest-south-india-civic.py)** (**24.3s scan**), stored in `data/south-india-civic.db` (**7.61 MB** read-only lookup bundled directly via `outputFileTracingIncludes`):
+| Stage | Verification / Security Layer | Exact Algorithm / Primitive | Module |
+|---:|---|---|---|
+| **1** | File Signature Validation | Magic-byte inspection (JPEG `FF D8 FF`, PNG `89 50 4E 47`, WebP) | `lib/verification-engine.ts` |
+| **2** | Image Quality & Resolution | Luminance mean/variance, aspect-ratio & blur check via Laplacian variance | `lib/verification-engine.ts` |
+| **3** | EXIF Metadata Forensics | Binary APP1/TIFF EXIF parser (`exif-parser`) + editing software tag scan + timezone offset (`0x9010–0x9012`) | `lib/verification-engine.ts` |
+| **4** | Splice / Tamper Detection | **JPEG Error Level Analysis (ELA)** at Q75 + 16×16 block residual 95th percentile + trained **ELA `RandomForestClassifier`** (32 trees) | `lib/verification-engine.ts`, `lib/civic-forensics-model.ts` |
+| **5** | EXIF GPS Consistency | **Haversine** great-circle distance (`<= 250m` strict tolerance; missing EXIF requires live browser GPS + officer on-site check) | `lib/verification-engine.ts` |
+| **6** | Jurisdiction Geofencing | **Ray-Casting Point-in-Polygon** + collinear segment check against GHMC boundary (`data/boundaries/ghmc-boundary.json`) | `lib/verification-engine.ts` |
+| **7** | EXIF Timestamp Freshness | Temporal delta validation (`<= 120m` tight match, `<= 48h` hard cap, rejects future-dated & stale recycled photos) | `lib/verification-engine.ts` |
+| **8** | Evidence Text Extraction | **Tesseract.js** OCR for street signs, landmark boards & timestamps | `lib/verification-engine.ts` |
+| **9** | Civic Defect Classification | **32-feature** (26 global color/HSV/Sobel/Laplacian/patch/ELA + **6 spatial lower-half road-surface ROI** features) + **`CalibratedClassifierCV(RandomForestClassifier, sigmoid, cv=3, balanced)`** (60 trees) + **Split Conformal Prediction (`q90`)** + optional YOLOS-Tiny | `lib/civic-forensics-model.ts`, `ml/train_civic_forensics.py` |
+| **10** | Duplicate / Recycled Blocker | **64-bit Perceptual `dHash`** + **Hamming distance (`<= 6`)** across complaints (`DUPLICATE_EVIDENCE` lock) | `lib/verification-engine.ts` |
+| **11** | Context Cross-Correlation | Multi-signal consistency scoring across category, defect prediction, location, and text | `lib/verification-engine.ts` |
+| **12** | Weighted Trust Score | Deterministic 0–100 composite trust score (capped penalties for ELA/duplicate/EXIF anomalies) | `lib/verification-engine.ts` |
+| **13** | Explainable Verification Report | Human-readable structured forensic report (`explainable_report`) with full signal provenance | `lib/verification-engine.ts` |
+| **14** | Single-Use Replay Guard | CSPRNG **192-bit verification token (`crypto.randomBytes(24)`)**, atomically burned on submit + **SHA-256** evidence digest | `lib/verification-engine.ts`, `lib/repositories/` |
+| **15** | Dual-Tier Spatial Routing | Nearest-neighbor **Haversine** index over **14,241 real OSM offices** + **19,562 places** + **150 GHMC wards** + PIN/landmark resolver | `lib/jurisdiction-config.ts` |
+| **16** | Before-vs-After Fraud Blocker | Officer **live GPS (`<= 80m`)** + **perceptual `dHash` distance (`> 6`)** + **structural luminance delta (`>= 8.0`)** → failure locks straight to `TPA_REVIEW` (`PAPER_RESOLUTION_SUSPECTED`) | `lib/verification-engine.ts` |
+| **17** | After-Photo Timestamp Lock | Rejects resolution photos whose EXIF capture timestamp precedes complaint creation | `lib/verification-engine.ts` |
+| **18** | Closure Gate & Tamper-Evident Audit | Mandatory Citizen confirmation or Third-Party Auditor verdict + **HMAC-SHA256 hash-chained `audit_logs` (`prev_hash → record_hash`)** + **AES-256-GCM PII Vault** (96-bit IV, 128-bit GCM tag, HKDF-SHA256, non-reversible `WB-*` pseudonym) + **`scrypt`** salted password hashing | `lib/privacy-vault.ts`, `lib/repositories/sqlite.ts` |
+
+---
+
+## 2. Verified Indian Civic Datasets & Zero-Leakage Benchmarks (`civic-forensics-india-v5.1`)
+
+Trained in **[ml/train_civic_forensics.py](ml/train_civic_forensics.py)** using strictly `F:\` temp/cache directories (`TEMP`, `TMP`, `HF_HOME` redirected to `F:\CIVICTRUST_SOUTH_INDIA_DATA\...`), storing the **29.27 MB** curated dataset at `ml/dataset/` (gitignored). **10 real sample photos per class** live inside **[ml/dataset_samples/](ml/dataset_samples/)** (including both **Indian `RDD2022`** and **`IVCNZ`** potholes) and the full visual contact sheet is tracked at **[ml/dataset_contact_sheet.jpg](ml/dataset_contact_sheet.jpg)**:
+
+![Verified Indian Civic Dataset Contact Sheet](ml/dataset_contact_sheet.jpg)
+
+### Indian Civic Dataset Provenance & Honest Availability Audit
+
+| Source Repository / Dataset | Status | Real Images Used | Provenance / Audit Notes |
+|---|---|---:|---|
+| **[`ashmeera/rdd2022-yolo` (India Subset)](https://huggingface.co/datasets/ashmeera/rdd2022-yolo/tree/main/India)** | **DOWNLOADED LIVE** | **95** (`35` damaged + `60` intact) | Authentic Delhi, Gurugram & non-metro Indian roads (`D40` potholes, `D20` alligator cracks, empty-label intact Indian roads). |
+| **[`jaygala24/pothole-detection` (IVCNZ v1.0.0)](https://github.com/jaygala24/pothole-detection/releases/download/v1.0.0/Pothole.Dataset.IVCNZ.zip)** | **DOWNLOADED LIVE** | **25** | 173.5 MB GitHub release zip extracted via `F:\` temp (1,243 diverse/India pothole images + YOLO labels). |
+| **[`Shynuaa/Street-garbage`](https://huggingface.co/datasets/Shynuaa/Street-garbage)** | **DOWNLOADED LIVE** | **60** | Real outdoor street waste & litter RGB scenes (`26` duplicate bytes + `14` flat graphics rejected). |
+| **[`delima87/manhole_covers_dataset`](https://huggingface.co/datasets/delima87/manhole_covers_dataset)** | **DOWNLOADED LIVE** | **60** | Urban manhole & drainage cover RGB scenes (`125` flat graphics rejected). *Note: visual audit spotted occasional negative-class tiles in the HF dataset.* |
+| **[Wikimedia Commons Modern Flooding](https://commons.wikimedia.org/wiki/Category:Flooded_streets) & [Night Streets](https://commons.wikimedia.org/wiki/Category:Streets_at_night)** | **DOWNLOADED LIVE** | **120** (`60` + `60`) | Open-licensed modern color photos (`4` historical/sepia flood scans filtered out). |
+| **[`Sshanu/civic_issue_dataset` (WWW 2019)](https://github.com/Sshanu/civic_issue_dataset)** | *Metadata Only* | 0 | 4 COCO annotation JSONs are live on GitHub, but the linked Google Drive image folder returns **HTTP 404**. |
+| **[`Aniruthan-0709/Pothole-Detection-Using-Deep-Learning-YOLO`](https://github.com/Aniruthan-0709/Pothole-Detection-Using-Deep-Learning-YOLO)** | *Paper Only* | 0 | GitHub repo contains `Pothole detection.pdf` & README describing 1,500 Coimbatore/Idukki images; raw image archive is not hosted in the repo. |
+| **[`deepan2003/civic-issue-classifier`](https://github.com/deepan2003/civic-issue-classifier)** | *Code Only* | 0 | GitHub repo contains CNN scripts & Kaggle/RDD2022 setup guide; no images committed. |
+
+### Honest Held-Out Unseen Test Metrics (`ml/calibration_report.json`)
+
+> **Zero-Leakage Evaluation Protocol:** Stratified **grouped-by-base-image 80/20 split** — `288` base training images (`576` with horizontal flip applied **only** to train) and **`72` completely unseen real base test images** (`12` per class). Because `POTHOLE_ROAD_DAMAGE` and `CLEAN_REPAIRED_ROAD` share the exact same Indian dashcam domain (`ashmeera/rdd2022-yolo/India`), this is a realistic same-domain benchmark with zero shortcut leakage.
+
+- **Defect Classifier:** `CalibratedClassifierCV(RandomForestClassifier, sigmoid, cv=3, class_weight=balanced)` — **60 trees, 32 global + spatial road-surface ROI features** (`ml/civic_forensics_model.json`, **375.7 KB**)
+  - **Accuracy:** **`69.44%`** | **Macro-Precision:** **`71.30%`** | **Macro-Recall:** **`69.40%`** | **Macro-F1:** **`67.13%`**
+  - **Multi-Class OvR ROC-AUC:** **`0.9183` (91.83%)** | **Conformal `q90` (`alpha=0.10`):** **`0.8802`**
+  - *Engineering finding:* Adding 6 lower-half road-surface ROI features lifted unseen accuracy from `65.28%` → `69.44%` and `POTHOLE_ROAD_DAMAGE` precision from `0.00` → **`0.667`**.
+- **ELA Tamper Binary Classifier:** `RandomForestClassifier` (32 trees, 32 features, grouped base-image split)
+  - **Accuracy:** **`66.67%`** | **F1:** **`70.00%`** | **ROC-AUC:** **`0.8042`** *(supporting forensic signal, never standalone proof of fraud)*
+
+| Civic Defect Class | Precision | Recall | F1-Score | Unseen Test Support |
+|---|---:|---:|---:|---:|
+| `OPEN_MANHOLE` | 91.70% | 91.70% | **91.70%** | 12 |
+| `STREETLIGHT_OUTAGE` | 73.30% | 91.70% | **81.50%** | 12 |
+| `CLEAN_REPAIRED_ROAD` | 71.40% | 83.30% | **76.90%** | 12 |
+| `GARBAGE_OVERFLOW` | 80.00% | 66.70% | **72.70%** | 12 |
+| `WATERLOGGING` | 44.40% | 66.70% | **53.30%** | 12 |
+| `POTHOLE_ROAD_DAMAGE` | 66.70% | 16.70% | **26.70%** | 12 |
+
+---
+
+## 3. Real South India Municipal Infrastructure (`14,241` OSM Offices)
+
+Extracted directly from `southern-zone-latest.osm.pbf` (**536.3 MB**) using C++ `pyosmium` two-pass `KeyFilter` + `IdFilter` streaming in **[scripts/ingest-south-india-civic.py](scripts/ingest-south-india-civic.py)** (**24.3s scan**), stored in `data/south-india-civic.db` & `database/south-india-civic.db` (**7.61 MB** read-only lookup bundled via `outputFileTracingIncludes`):
 
 | State / UT | Major Offices | Minor Local Offices | Total Real Offices |
 |---|---:|---:|---:|
@@ -106,64 +174,40 @@ Extracted directly from `southern-zone-latest.osm.pbf` (**536.3 MB**) using C++ 
 | **South India Total** | **1,345 Major** | **12,896 Minor** | **14,241** |
 
 - **Gazetteer Index:** **19,562** real cities, towns, suburbs, neighbourhoods, and pincode-mapped places.
-- **150 Official GHMC Wards:** **6 Zones** (`LB Nagar`, `Charminar`, `Khairatabad`, `Serilingampally`, `Kukatpally`, `Secunderabad`) × **30 Circles** × **5 Wards** in `config/ghmc-wards.json`, each linked to its nearest real minor & major OSM office.
-- **Dual-Tier Routing (`lib/jurisdiction-config.ts`):** Every complaint routes simultaneously to both the **Nearest Minor Local Office** (`ward_office`, `town_panchayat`, `municipal_sub_office`, `engineering_depot`, `sanitation_ward`, `village_secretariat` — MeeSeva / Grama & Ward Sachivalayam / Nadakacheri / Akshaya / e-Sevai) AND its **Parent Major Office** (`municipal_corporation_hq`, `zonal_office`, `circle_office`, `district_collectorate`, `water_board_division` — HMWSSB/BWSSB/CMWSSB/KWA, `discom_division` — TGSPDCL/APSPDCL/BESCOM/TANGEDCO/KSEB). India Post locations are explicitly excluded from civic routing.
+- **150 Official GHMC Wards:** **6 Zones** (`LB Nagar`, `Charminar`, `Khairatabad`, `Serilingampally`, `Kukatpally`, `Secunderabad`) × **30 Circles** × **5 Wards** in `config/ghmc-wards.json`.
+- **Dual-Tier Routing (`lib/jurisdiction-config.ts`):** Every complaint routes simultaneously to both the **Nearest Minor Local Office** (`ward_office`, `town_panchayat`, `municipal_sub_office`, `engineering_depot`, `sanitation_ward`, `village_secretariat`) AND its **Parent Major Office** (`municipal_corporation_hq`, `zonal_office`, `circle_office`, `district_collectorate`, `water_board_division`, `discom_division`). India Post locations are explicitly excluded.
 
 ---
 
-## 2. Benchmark-Trained 18-Stage Classifier (`civic-forensics-bench-v3.0`)
+## 4. Clean Modular Repository Structure
 
-Trained in **[scripts/train_civic_forensics.py](scripts/train_civic_forensics.py)** on **240 real open-source civic photographs** (**40 per class × 6 classes, 0 fallback textures**), exported as pure JSON decision trees (**`models/civic_forensics_model.json`, 232.5 KB**) and executed natively in Node.js/TypeScript (**[lib/civic-forensics-model.ts](lib/civic-forensics-model.ts)**) with **zero Python runtime dependency**.
-
-### Dataset Provenance
-
-| Source Dataset | Class Coverage | License / Access | Real Images Used |
-|---|---|---|---:|
-| [`biankatpas/Cracks-and-Potholes-in-Road-Images-Dataset`](https://github.com/biankatpas/Cracks-and-Potholes-in-Road-Images-Dataset) | `POTHOLE_ROAD_DAMAGE` | Open GitHub benchmark | 20 |
-| [`pedropro/TACO` (Trash Annotations in Context)](https://github.com/pedropro/TACO) | `GARBAGE_OVERFLOW` | Open-source litter benchmark | 20 |
-| [Wikimedia Commons Curated Civic Categories](https://commons.wikimedia.org/wiki/Category:Potholes) | All 6 defect classes | CC-BY / CC0 / Public Domain | 200 |
-| Paired Authentic vs. Double-JPEG Spliced ELA Corpus | `ELA_TAMPER` | Derived from real base photos | 216 pairs |
-
-### Held-Out Test Benchmarks (`models/calibration_report.json`)
-
-- **Model:** `RandomForestClassifier` (40 trees, depth 8 — selected over `ExtraTreesClassifier` on Macro-F1: `0.8180` vs `0.8062`)
-- **Overall Accuracy:** **`81.94%`** | **Macro-F1:** **`81.80%`** | **Macro-Precision:** **`82.05%`** | **Macro-Recall:** **`81.94%`**
-- **Multi-Class OvR ROC-AUC:** **`0.9612` (96.12%)** | **Conformal `q90` (`alpha=0.10`):** **`0.7597`**
-- **ELA Tamper Binary (`RandomForestClassifier`, 32 trees, depth 8):** **ROC-AUC `0.7253`** | **F1 `67.86%`** | **Accuracy `66.67%`** *(supporting forensic signal, never standalone proof of fraud)*
-
-| Civic Defect Class | Precision | Recall | F1-Score | Test Support |
-|---|---:|---:|---:|---:|
-| `POTHOLE_ROAD_DAMAGE` | 87.50% | 87.50% | **87.50%** | 24 |
-| `GARBAGE_OVERFLOW` | 84.00% | 87.50% | **85.71%** | 24 |
-| `CLEAN_REPAIRED_ROAD` | 78.57% | 91.67% | **84.62%** | 24 |
-| `STREETLIGHT_OUTAGE` | 83.33% | 83.33% | **83.33%** | 24 |
-| `OPEN_MANHOLE` | 85.00% | 70.83% | **77.27%** | 24 |
-| `WATERLOGGING` | 73.91% | 70.83% | **72.34%** | 24 |
-
-### Security, Anti-Fraud & Privacy Invariants
-
-- **Single-Use Cryptographic Verification Tokens:** `crypto.randomBytes(24)`, atomically burned upon submit.
-- **Strict Spatio-Temporal Locks:** `dHash` duplicate blocker (`Hamming distance <= 6`), EXIF GPS consistency (`<= 250m`; missing EXIF flags mandatory on-site officer verification), EXIF timestamp freshness (`<= 120m` tight match, `<= 48h` hard cap, rejects future-dated photos).
-- **Strict Paper-Resolution Blocker (`verifyBeforeAfterRepair`):** Officer resolution requires live GPS `<= 80m`, post-complaint EXIF timestamp (when present), and `dHash > 6` + structural luminance delta `>= 8.0`. Failure automatically locks the case into `TPA_REVIEW`.
-- **AES-256-GCM PII Vault (`lib/privacy-vault.ts`):** Random 96-bit IV + GCM auth tag encrypting citizen PII & exact coordinates; **Anonymous Whistleblower Mode** exposes only non-reversible `WB-*` HMAC-SHA256 pseudonyms even to Ward Officers; public feeds show only **`CIT-XXXX`** masked IDs.
-- **HMAC-SHA256 Hash-Chained Audit Ledger:** Chronological (`rowid ASC`) `prev_hash` → `record_hash` verified live at `GET /api/auditor/verify-chain`.
-- **Zero Demo Clutter:** No `"Use demo"` / `"Demo credentials"` quick-fill buttons anywhere in the UI. `ADMIN` self-registration is strictly blocked (`HTTP 403`).
+```text
+CGTA---GHMC-main/
+├── app/                  # Next.js App Router pages (Light UI) & REST API routes
+├── components/           # CommandHeader, OfficePicker, OmnichannelConsole, sections/
+├── lib/                  # Backend verification engine, privacy vault, pure-TS RF model, repositories/
+├── ml/                   # train_civic_forensics.py, civic_forensics_model.json, calibration_report.json, dataset_samples/
+├── database/             # schema.sql, schema.sqlite.sql, south-india-civic.db, boundaries/ghmc-boundary.json
+├── config/               # ghmc-wards.json, south-india-municipalities.json
+├── scripts/              # Automated test suites, DB migrations, account seeding, OSM ingestion
+└── docs/screenshots/     # Live 1440×900 Institutional Light UI screenshots (real civic photos)
+```
 
 ---
 
-## 3. Governance Portals & Local Test Accounts
+## 5. Governance Portals & Local Test Accounts
 
 | Portal | Route | Role | Primary Capabilities |
 |---|---|---|---|
-| **Landing & Gateway** | `/` | Public | Dark slate executive command overview, 6-panel Unified Role Gateway, 18-stage workflow |
+| **Landing & Gateway** | `/` | Public | Institutional Light UI overview, 6-panel Unified Role Gateway, 18-stage workflow |
 | **Unified Sign In** | `/login` | Public | Single authentication gateway with safe `?next=` return redirects |
-| **Citizen & Staff Sign Up** | `/register` | Public | Citizen Sign-Up (`+91` mobile, ward, whistleblower toggle) & Staff Sign-Up (`OFFICER`, `DEPT_HEAD`, `THIRD_PARTY_AUDITOR`) with searchable 14,241-office `OfficePicker` & `STF-*` Staff ID |
+| **Citizen & Staff Sign Up** | `/register` | Public | Citizen Sign-Up & Staff Sign-Up (`OFFICER`, `DEPT_HEAD`, `THIRD_PARTY_AUDITOR`) with searchable 14,241-office `OfficePicker` & `STF-*` Staff ID |
 | **Citizen / Omnichannel** | `/citizen` | `CITIZEN` | `Web App` \| `Keypad SMS` \| `WhatsApp`, `EN/TE/HI` voice dictation, `IndexedDB` offline outbox, South India search, whistleblower mode |
 | **Ward Officer** | `/officer` | `OFFICER` | Ward-scoped RBAC queue, `<=80m` GPS check, before/after fraud lock |
 | **Dept Head** | `/dept-head` | `DEPT_HEAD` | Workload balancing, SLA overdue monitoring, officer assignments |
 | **Third-Party Auditor** | `/auditor` | `THIRD_PARTY_AUDITOR` | Locked `TPA_REVIEW` queue, side-by-side Before/After forensic diff, HMAC chain verifier, binding Approve/Reject verdict |
-| **Admin Console** | `/admin` | `ADMIN` | All 6 subsystem health checks, audit logs, staff directory, policy governance |
-| **Public Ledger** | `/public-stats` | Public | Live SQLite aggregates, South India coverage table, `CIT-XXXX` feed, HMAC chain badge |
+| **Admin Console** | `/admin` | `ADMIN` | Subsystem health checks, audit logs, staff directory, policy governance |
+| **Public Ledger** | `/public-stats` | Public | Live ledger aggregates, South India coverage table, `CIT-XXXX` feed, HMAC chain badge |
 | **Public Tracker** | `/track` | Public | Track any `CGTA-YYYY-XXXXXX` ticket with dual-tier office routing |
 
 ### Local Operational Accounts (Documentation Only — Not in UI)
@@ -178,15 +222,15 @@ Trained in **[scripts/train_civic_forensics.py](scripts/train_civic_forensics.py
 
 ---
 
-## 4. Cloud Production Deployment (`Vercel` + `Supabase PostgreSQL`)
+## 6. Cloud Production Deployment (`Render` / `Vercel` + `Neon PostgreSQL`)
 
-CivicTrust enforces strict production safety (`lib/db.ts` forbids SQLite when `NODE_ENV=production`) while keeping `data/south-india-civic.db` bundled via `outputFileTracingIncludes` in `next.config.js` as a **read-only spatial reference lookup** with **zero `F:\` path dependency**.
+CivicTrust forbids SQLite when `NODE_ENV=production` (`lib/db.ts`) while bundling `data/south-india-civic.db` & `database/south-india-civic.db` via `outputFileTracingIncludes` in `next.config.js` as a **read-only spatial reference lookup** with **zero `F:\` path dependency**.
 
-### Required Production Environment Variables (see `.env.example`)
+Required environment variables (see `.env.example`):
 
 ```env
 DATABASE_PROVIDER=postgres
-DATABASE_URL=postgresql://postgres.[ref]:[password]@aws-0-[region].pooler.supabase.com:5432/postgres
+DATABASE_URL=postgresql://<user>:<password>@<neon-host>/neondb?sslmode=require
 DB_POOL_MAX=5
 DATABASE_SSL=true
 DB_REJECT_UNAUTHORIZED=false
@@ -201,7 +245,7 @@ TURNSTILE_SECRET_KEY=<cloudflare-secret-key>
 
 ---
 
-## 5. Local Verification Commands
+## 7. Local Verification Commands
 
 ```bash
 # Type-check & production build
@@ -213,9 +257,11 @@ npx tsx scripts/test-model-and-rbac.ts
 npx tsx scripts/test-south-india-strict.ts
 npx tsx scripts/test-e2e-workflow.ts
 npx tsx scripts/test-seed-accounts.ts
+npx tsx scripts/test-complaint-status-persistence.ts
+npx tsx scripts/test-ai-trust-score-persistence.ts
 
-# Re-train civic forensics model on open-source benchmarks
-python -u scripts/train_civic_forensics.py
+# Re-train verified civic forensics model (purges masks/junk, writes ml/dataset_samples/)
+python -u ml/train_civic_forensics.py
 
 # Re-run South India OSM ingestion (requires southern-zone-latest.osm.pbf)
 python -u scripts/ingest-south-india-civic.py

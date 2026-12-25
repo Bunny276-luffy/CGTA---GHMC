@@ -13,7 +13,6 @@ import {
   EyeOff,
   AlertCircle,
   CheckCircle2,
-  EyeOff as AnonIcon,
   Building2,
 } from "lucide-react";
 import { CommandHeader } from "@/components/CommandHeader";
@@ -35,10 +34,10 @@ function passwordStrength(pw: string): { score: number; label: string; color: st
   if (pw.length >= 12) score++;
   if (/[A-Za-z]/.test(pw) && /\d/.test(pw)) score++;
   if (/[^A-Za-z0-9]/.test(pw)) score++;
-  if (score <= 1) return { score, label: "Weak", color: "bg-rose-500" };
-  if (score === 2) return { score, label: "Fair", color: "bg-amber-500" };
-  if (score === 3) return { score, label: "Good", color: "bg-indigo-500" };
-  return { score, label: "Strong", color: "bg-emerald-500" };
+  if (score <= 1) return { score, label: "Weak", color: "bg-[#DC2626]" };
+  if (score === 2) return { score, label: "Fair", color: "bg-[#EA580C]" };
+  if (score === 3) return { score, label: "Good", color: "bg-[#1D4ED8]" };
+  return { score, label: "Strong", color: "bg-[#15803D]" };
 }
 
 function RegisterInner() {
@@ -122,57 +121,56 @@ function RegisterInner() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0E14] text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col">
       <CommandHeader />
       <main className="flex-1 flex items-center justify-center px-4 py-10">
-        <div className="w-full max-w-xl rounded-xl border border-[#1E2633] bg-[#12161F] p-6 sm:p-8 space-y-6 text-left">
-          <div className="flex items-start gap-3 border-b border-[#1E2633] pb-5">
-            <div className="h-10 w-10 rounded-lg border border-indigo-500/30 bg-indigo-950/40 flex items-center justify-center text-indigo-400 flex-shrink-0">
+        <div className="w-full max-w-xl rounded-xl border border-[#CBD5E1] bg-white p-6 sm:p-8 space-y-6 text-left shadow-sm">
+          <div className="flex items-start gap-3 border-b border-slate-200 pb-5">
+            <div className="h-10 w-10 rounded-lg border border-blue-300 bg-blue-50 flex items-center justify-center text-[#1D4ED8] flex-shrink-0">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-indigo-400 font-semibold">
+              <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#1D4ED8] font-bold">
                 Verified Account Provisioning
               </p>
-              <h1 className="text-xl font-bold text-slate-100 tracking-tight mt-0.5">
+              <h1 className="text-xl font-extrabold text-[#0F172A] tracking-tight mt-0.5">
                 Create CivicTrust Account
               </h1>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-slate-600 mt-1">
                 Real scrypt-hashed accounts with strict South India ward &amp; office RBAC isolation.
               </p>
             </div>
           </div>
 
           {createdStaffInfo ? (
-            <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-6 text-center space-y-3">
-              <CheckCircle2 className="h-10 w-10 text-emerald-400 mx-auto" />
-              <h2 className="text-base font-bold text-emerald-200">
+            <div className="rounded-xl border border-green-300 bg-green-50 p-6 text-center space-y-3">
+              <CheckCircle2 className="h-10 w-10 text-[#15803D] mx-auto" />
+              <h2 className="text-base font-bold text-[#15803D]">
                 Staff Account Provisioned
               </h2>
-              <p className="text-xs text-slate-300">
-                Role: <span className="font-mono font-bold text-white">{createdStaffInfo.role}</span>
+              <p className="text-xs text-slate-700">
+                Role: <span className="font-mono font-bold text-[#0F172A]">{createdStaffInfo.role}</span>
               </p>
-              <div className="inline-block px-4 py-2 rounded-lg border border-emerald-500/30 bg-[#0B0E14] font-mono text-sm font-bold text-emerald-300">
+              <div className="inline-block px-4 py-2 rounded-lg border border-green-400 bg-white font-mono text-sm font-bold text-[#15803D]">
                 Staff ID: {createdStaffInfo.staffId}
               </div>
-              <p className="text-[11px] font-mono text-slate-400">
+              <p className="text-[11px] font-mono text-slate-600">
                 Redirecting to {createdStaffInfo.dest}...
               </p>
             </div>
           ) : (
             <>
-              {/* Account Mode Tabs */}
-              <div className="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-[#0B0E14] border border-[#1E2633]">
+              <div className="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">
                 <button
                   type="button"
                   onClick={() => {
                     setMode("citizen");
                     setError(null);
                   }}
-                  className={`py-2.5 px-3 rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+                  className={`py-2.5 px-3 rounded-md text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
                     mode === "citizen"
-                      ? "bg-indigo-600 text-white"
-                      : "text-slate-400 hover:text-slate-200"
+                      ? "bg-[#1D4ED8] text-white"
+                      : "text-slate-700 hover:text-[#0F172A]"
                   }`}
                 >
                   <User className="h-3.5 w-3.5" />
@@ -184,10 +182,10 @@ function RegisterInner() {
                     setMode("staff");
                     setError(null);
                   }}
-                  className={`py-2.5 px-3 rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+                  className={`py-2.5 px-3 rounded-md text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
                     mode === "staff"
-                      ? "bg-indigo-600 text-white"
-                      : "text-slate-400 hover:text-slate-200"
+                      ? "bg-[#1D4ED8] text-white"
+                      : "text-slate-700 hover:text-[#0F172A]"
                   }`}
                 >
                   <Building2 className="h-3.5 w-3.5" />
@@ -196,8 +194,8 @@ function RegisterInner() {
               </div>
 
               {error && (
-                <div className="p-3.5 rounded-lg border border-rose-500/40 bg-rose-950/30 flex items-start gap-2.5 text-xs text-rose-200">
-                  <AlertCircle className="h-4 w-4 text-rose-400 flex-shrink-0 mt-0.5" />
+                <div className="p-3.5 rounded-lg border border-red-300 bg-red-50 flex items-start gap-2.5 text-xs font-semibold text-[#DC2626]">
+                  <AlertCircle className="h-4 w-4 text-[#DC2626] flex-shrink-0 mt-0.5" />
                   <span>{error}</span>
                 </div>
               )}
@@ -205,7 +203,7 @@ function RegisterInner() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 {mode === "staff" && (
                   <div>
-                    <label className="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+                    <label className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                       Official Governance Role
                     </label>
                     <div className="grid grid-cols-3 gap-2">
@@ -220,10 +218,10 @@ function RegisterInner() {
                           key={r.id}
                           type="button"
                           onClick={() => setStaffRole(r.id)}
-                          className={`min-h-[40px] px-2 rounded-lg border text-[11px] font-semibold transition-colors ${
+                          className={`min-h-[40px] px-2 rounded-lg border text-[11px] font-bold transition-colors ${
                             staffRole === r.id
-                              ? "border-indigo-500 bg-indigo-950/50 text-indigo-200"
-                              : "border-[#1E2633] bg-[#0B0E14] text-slate-400 hover:text-slate-200"
+                              ? "border-[#1D4ED8] bg-blue-50 text-[#1D4ED8]"
+                              : "border-[#CBD5E1] bg-white text-slate-700 hover:bg-slate-50"
                           }`}
                         >
                           {r.label}
@@ -235,7 +233,7 @@ function RegisterInner() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+                    <label className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                       Full Legal Name
                     </label>
                     <div className="relative">
@@ -246,12 +244,12 @@ function RegisterInner() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Enter full name"
-                        className="w-full min-h-[42px] pl-9 pr-3 rounded-lg border border-[#1E2633] bg-[#0B0E14] text-slate-100 placeholder:text-slate-600 text-xs outline-none focus:border-indigo-500"
+                        className="w-full min-h-[42px] pl-9 pr-3 rounded-lg border border-[#CBD5E1] bg-white text-[#0F172A] placeholder:text-slate-400 text-xs outline-none focus:border-[#1D4ED8]"
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+                    <label className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                       Mobile Number (+91)
                     </label>
                     <div className="relative">
@@ -261,14 +259,14 @@ function RegisterInner() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+919848012345"
-                        className="w-full min-h-[42px] pl-9 pr-3 rounded-lg border border-[#1E2633] bg-[#0B0E14] text-slate-100 placeholder:text-slate-600 text-xs font-mono outline-none focus:border-indigo-500"
+                        className="w-full min-h-[42px] pl-9 pr-3 rounded-lg border border-[#CBD5E1] bg-white text-[#0F172A] placeholder:text-slate-400 text-xs font-mono outline-none focus:border-[#1D4ED8]"
                       />
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+                  <label className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     {mode === "staff" ? "Official Email Address" : "Email Address"}
                   </label>
                   <div className="relative">
@@ -279,13 +277,13 @@ function RegisterInner() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={mode === "staff" ? "officer@ghmc.gov.in" : "you@example.com"}
-                      className="w-full min-h-[42px] pl-9 pr-3 rounded-lg border border-[#1E2633] bg-[#0B0E14] text-slate-100 placeholder:text-slate-600 text-xs outline-none focus:border-indigo-500"
+                      className="w-full min-h-[42px] pl-9 pr-3 rounded-lg border border-[#CBD5E1] bg-white text-[#0F172A] placeholder:text-slate-400 text-xs outline-none focus:border-[#1D4ED8]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+                  <label className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     Password (min 8 chars, letters + numbers)
                   </label>
                   <div className="relative">
@@ -296,35 +294,35 @@ function RegisterInner() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Create a strong password"
-                      className="w-full min-h-[42px] pl-9 pr-10 rounded-lg border border-[#1E2633] bg-[#0B0E14] text-slate-100 placeholder:text-slate-600 text-xs outline-none focus:border-indigo-500"
+                      className="w-full min-h-[42px] pl-9 pr-10 rounded-lg border border-[#CBD5E1] bg-white text-[#0F172A] placeholder:text-slate-400 text-xs outline-none focus:border-[#1D4ED8]"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-3 text-slate-500 hover:text-slate-300"
+                      className="absolute right-3 top-3 text-slate-500 hover:text-[#0F172A]"
                     >
                       {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
                   </div>
                   {password.length > 0 && (
                     <div className="mt-2 flex items-center gap-2">
-                      <div className="flex-1 flex gap-1 h-1">
+                      <div className="flex-1 flex gap-1 h-1.5">
                         {[1, 2, 3, 4].map((i) => (
                           <span
                             key={i}
                             className={`flex-1 rounded-full ${
-                              i <= strength.score ? strength.color : "bg-[#1E2633]"
+                              i <= strength.score ? strength.color : "bg-slate-200"
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-[10px] font-mono text-slate-400">{strength.label}</span>
+                      <span className="text-[10px] font-mono font-bold text-slate-600">{strength.label}</span>
                     </div>
                   )}
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+                  <label className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     {mode === "staff"
                       ? "Assigned South India Municipal Office / GHMC Ward (Required)"
                       : "Default South India Ward / Municipality (Optional)"}
@@ -333,16 +331,16 @@ function RegisterInner() {
                 </div>
 
                 {mode === "citizen" && (
-                  <label className="p-3.5 rounded-lg border border-[#1E2633] bg-[#0B0E14] flex items-start gap-2.5 cursor-pointer">
+                  <label className="p-3.5 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] flex items-start gap-2.5 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={defaultAnonymous}
                       onChange={(e) => setDefaultAnonymous(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 accent-indigo-500"
+                      className="mt-0.5 h-4 w-4 accent-[#1D4ED8]"
                     />
-                    <span className="text-[11px] text-slate-300 leading-relaxed">
-                      <strong className="flex items-center gap-1.5 text-slate-100">
-                        <AnonIcon className="h-3.5 w-3.5 text-indigo-400" />
+                    <span className="text-[11px] text-slate-700 leading-relaxed">
+                      <strong className="flex items-center gap-1.5 text-[#0F172A]">
+                        <EyeOff className="h-3.5 w-3.5 text-[#1D4ED8]" />
                         Default Anonymous Whistleblower Mode
                       </strong>
                       Masks your identity even from assigned Ward Officers using a non-reversible HMAC-SHA256 pseudonym.
@@ -360,7 +358,7 @@ function RegisterInner() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full min-h-[44px] rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold uppercase tracking-wider transition-colors disabled:opacity-50"
+                  className="w-full min-h-[44px] rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold uppercase tracking-wider transition-colors disabled:opacity-50"
                 >
                   {loading
                     ? "Provisioning Account..."
@@ -370,10 +368,10 @@ function RegisterInner() {
                 </button>
               </form>
 
-              <div className="pt-3 border-t border-[#1E2633] text-center">
+              <div className="pt-3 border-t border-slate-200 text-center">
                 <Link
                   href="/login"
-                  className="text-xs font-medium text-indigo-400 hover:text-indigo-300 hover:underline"
+                  className="text-xs font-bold text-[#1D4ED8] hover:text-[#1E40AF] hover:underline"
                 >
                   Already have an account? Sign in
                 </Link>
@@ -390,7 +388,7 @@ export default function RegisterPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#0B0E14] flex items-center justify-center text-xs font-mono text-slate-400">
+        <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center text-xs font-mono text-slate-600">
           Loading registration form...
         </div>
       }
